@@ -16,7 +16,7 @@ class User(UserMixin,db.Model):
     id= db.Column(db.Integer, primary_key=True)
     email = db.Column(db.String(120), nullable=False, unique=True)
     password_hash=db.Column(db.String(64))
-    role=db.Column(db.String(20), nullable=False, default='student') #student, company (, admin?)
+    role=db.Column(db.String(20), nullable=False, default='student') #student, company 
 
     def set_password(self,password):
         self.password_hash=generate_password_hash(password)
@@ -36,8 +36,8 @@ class Students(db.Model):
     #bio_text=db.Column(db.String(500), nullable=True) --> optional, vllt später hinzufügen
     #avatar_url=db.Column(db.String(500), nullable=True) --> optional, vllt später hinzufügen
 
-class Business(db.Model):
-    __tablename__ = 'business'
+class Businesses(db.Model):
+    __tablename__ = 'businesses'
 
     id= db.Column(db.Integer, primary_key=True)
     user_id=db.Column(db.Integer, db.ForeignKey('users.id'), nullable=False)
@@ -46,4 +46,3 @@ class Business(db.Model):
     #company_description=db.Column(db.String(500), nullable=True) --> optional, vllt später hinzufügen
     #logo_url=db.Column(db.String(500), nullable=True) --> optional, vllt später hinzufügen
     #website_url=db.Column(db.String(500), nullable=True) --> lässt sich das iwie anders lösen?
-    
