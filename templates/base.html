@@ -18,6 +18,7 @@
         <h3 style="color: var(--bs-blue-800)">Praktikumsportal der HWR Berlin</h3>
       </div>
     </div>
+    {%block navbar%} 
     <nav class="navbar sm:navbar-expand bg-1 fg-2">
       <div class="container-fluid">
         <dialog class="drawer drawer-end" id="navbarNavAltMarkup" aria-labelledby="navbarNavAltMarkupLabel">
@@ -44,6 +45,7 @@
           </dialog>
       </div>
     </nav>
+    {%endblock%}
 <main>
   {% block content %}
   {% endblock %}

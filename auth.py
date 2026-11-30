@@ -1,6 +1,7 @@
 from flask import (Blueprint, render_template, redirect, url_for, flash, request)
-from flask_login import login_user, logout_user, login_required, current_user, generate_password_hash
+from flask_login import login_user, logout_user, login_required, current_user
 from db import db, User, Students, Businesses
+from werkzeug.security import generate_password_hash
 
 bp = Blueprint('auth', __name__)
 
@@ -28,10 +29,10 @@ def register():
             new_user = User(
             email=email, 
             role=role,
-            password_hash = generate_password_hash(password),
-            is_verified = True
+            password_hash = generate_password_hash(password)
             )
             db.session.add(new_user)
+            db.session.flush() #Objekt wird in db geschrieben & erhält sofort eine ID
 
         if role == 'student':
             username = request.form.get('username', '').strip()
@@ -40,6 +41,7 @@ def register():
 
             )
             db.session.add(profile)
+            db.session.flush()
 
         elif role == 'company':
             company_name = request.form.get('company_name','').strip()
@@ -48,6 +50,7 @@ def register():
                 company_name = company_name
             )
             db.session.add(profile)
+            db.session.flush()
 
         db.session.commit() #Objekt wird in db geschrieben & erhält sofort eine ID
         flash('Registrierung erfolgreich!', 'success')
