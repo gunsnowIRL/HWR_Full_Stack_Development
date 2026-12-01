@@ -10,7 +10,7 @@ def register():
     if request.method == 'POST':
         email = request.form.get('email', '').strip()
         password =request.form.get('password', '').strip()
-        role = request.form.get('role', '').strip()
+        role = request.form.get('option', '').strip()
 
         if role not in ['student', 'company']:
             flash('Ungültige Rolle ausgewählt', 'error')
@@ -38,7 +38,6 @@ def register():
             username = request.form.get('username', '').strip()
             profile = Students(
                 user_id = new_user.id,
-
             )
             db.session.add(profile)
             db.session.flush()
