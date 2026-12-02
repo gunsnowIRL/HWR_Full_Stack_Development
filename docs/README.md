@@ -13,6 +13,8 @@ PraFi ist eine Web-Plattform für die HWR Berlin, die Studierende und Unternehme
 - [Design Decisions](design-decisions/README.md)
 - [Product Discovery](product-discovery/README.md)
 - [Contributors](contributors/README.md)
+- [Glossar: Benennungen](glossar-benennungen.md)
+- [Glossar: Buttons](glossar-buttons.md)
 
 ---
 
