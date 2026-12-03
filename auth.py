@@ -1,38 +1,27 @@
 from flask import (Blueprint, render_template, redirect, url_for, flash, request)
 from flask_login import login_user, logout_user, login_required, current_user
 from db import db, User, Students, Businesses
-from werkzeug.security import generate_password_hash
+from werkzeug.security import generate_password_hash, check_password_hash
+
+from forms import LoginForm, RegistrationForm
 
 bp = Blueprint('auth', __name__)
 
 @bp.route('/register', methods=['GET', 'POST'])
 def register():
-    if request.method == 'POST':
-        email = request.form.get('email', '').strip()
-        password =request.form.get('password', '').strip()
-        role = request.form.get('option', '').strip()
+    form = RegistrationForm()
+    if form.validate_on_submit():
+        email = form.email.data.strip()
+        password =form.password.data.strip()
+        role = form.role.data
 
-        if role not in ['student', 'company']:
-            flash('Ungültige Rolle ausgewählt', 'error')
-            return render_template('register.html')
-
-        if role == 'student' and not email.endswith('@stud.hwr-berlin.de'):
-            flash('Studenten müssen eine gültige HWR-Studenten-E-Mail-Adresse verwenden.', 'error')
-            return render_template('register.html')
-
-        if User.query.filter_by(email=email).first(): 
-        #erstes email ist Spalte in der db, zweite ist Variable mit Eingabe aus dem Formular; first--> erster Treffer als Objekt zurückgeben, wenn es existiert, sonst None
-            flash('Diese E-Mail-Adresse ist bereits vergeben.', 'error')
-            return render_template('register.html')
-
-        if role == 'student' or role == 'company':
-            new_user = User(
-            email=email, 
-            role=role,
-            password_hash = generate_password_hash(password)
-            )
-            db.session.add(new_user)
-            db.session.flush() #Objekt wird in db geschrieben & erhält sofort eine ID
+        new_user = User(
+                    email=email, 
+                    role=role,
+                    password_hash = generate_password_hash(password)
+                    )
+        db.session.add(new_user)
+        db.session.flush() #Objekt wird in db geschrieben & erhält sofort eine ID
 
         if role == 'student':
             username = request.form.get('username', '').strip()
@@ -55,4 +44,20 @@ def register():
         flash('Registrierung erfolgreich!', 'success')
         return redirect(url_for('auth.login'))
 
-    return render_template('register.html')
+    return render_template('register.html', form=form)
+
+@bp.route('/login', methods=['GET', 'POST'])
+def login():
+    if current_user.is_authenticated:
+        return redirect(url_for('index'))  # Redirect to the index page if already logged in
+
+    form = LoginForm()
+    if form.validate_on_submit():
+        email = form.email.data.strip()
+        password =form.password.data.strip()
+        user = User.query.filter_by(email=email).first()
+        if  user and check_password_hash(user.password_hash, password):
+            login_user(user)
+            flash('Erfolgreich eingeloggt!', 'success')
+            return redirect(url_for('index')) #soll eig zu stellen weitergeleitet werden, da aber stellen noch nicht gemerged, erstmal auf Startseite weiterleiten
+    return render_template('login.html', form=form)
