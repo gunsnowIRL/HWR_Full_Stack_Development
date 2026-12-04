@@ -1,7 +1,38 @@
 from flask import Flask, render_template
+from db import db, User, Students, Businesses
+from flask_login import LoginManager
 
-app = Flask(__name__)
 
-@app.route('/')
-def index():
-    return render_template('index.html')
+def create_app():
+    app = Flask(__name__)
+
+    app.config['SECRET_KEY']= '8c7ab3e6f14cb59ee85158494d149595ca94d1ff7621c7f6f771ae24f58bb8f7'
+    app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///prafi.sqlite'
+    db.init_app(app)
+
+    login_manager = LoginManager()
+    login_manager.login_view = 'auth.login' #Wohin nicht eingeloggte User weitergeleitet werden
+    login_manager.init_app(app)
+
+    @login_manager.user_loader
+    def load_user(user_id):
+        return db.session.get(User, int(user_id))
+
+    with app.app_context():
+        db.create_all()
+
+    # Blueprints importieren und registrieren
+    #from routes.stellen import bp as stellen_bp
+    from auth import bp as auth_bp
+    app.register_blueprint(auth_bp)
+    #app.register_blueprint(stellen_bp)
+
+    @app.route('/')
+    def index():
+        return render_template('index.html') #temporäre Startseite, bis Stellenanzeigen implementiert sind
+
+    return app
+
+
+if __name__ == "__main__":
+    create_app().run(debug=True)
