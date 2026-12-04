@@ -22,14 +22,14 @@ def create_app():
         db.create_all()
 
     # Blueprints importieren und registrieren
-    #from routes.stellen import bp as stellen_bp
+    from stellen import bp as stellen_bp
     from auth import bp as auth_bp
     app.register_blueprint(auth_bp)
-    #app.register_blueprint(stellen_bp)
+    app.register_blueprint(stellen_bp)
 
-    @app.route('/')
-    def index():
-        return render_template('index.html') #temporäre Startseite, bis Stellenanzeigen implementiert sind
+   # @app.route('/')
+   # def index():
+   #    return render_template('index.html') #temporäre Startseite, bis Stellenanzeigen implementiert sind
 
     return app
 
