@@ -20,16 +20,14 @@ class User(db.Model):
     created_at = db.Column(db.DateTime, default=db.func.current_timestamp())
     updated_at = db.Column(db.DateTime, default=db.func.current_timestamp(), onupdate=db.func.current_timestamp())
 
-    student_profile_id = db.Column(db.Integer, db.ForeignKey('student_profiles.id'), unique=True)
-    company_profile_id = db.Column(db.Integer, db.ForeignKey('company_profiles.id'), unique=True)
-
-    student_profile = db.relationship('StudentProfile')
-    company_profile = db.relationship('CompanyProfile')
+    student_profile = db.relationship('StudentProfile', uselist=False) #1:1 Beziehung zwischen User und StudentProfile durch uselist=False
+    company_profile = db.relationship('CompanyProfile', uselist=False) #1:1 Beziehung zwischen User und CompanyProfile
 
 class StudentProfile(db.Model):
     __tablename__ = 'student_profiles'
 
     id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=False, unique=True)
     first_name = db.Column(db.String, nullable=False)
     last_name = db.Column(db.String, nullable=False)
     phone_number = db.Column(db.String, nullable=False)
@@ -45,6 +43,7 @@ class CompanyProfile(db.Model):
     __tablename__ = 'company_profiles'
 
     id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=False, unique=True)
     company_name = db.Column(db.String, nullable=False)
     contact_person = db.Column(db.String, nullable=False)
     phone_number = db.Column(db.String, nullable=False)
