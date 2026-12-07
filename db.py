@@ -30,10 +30,11 @@ class Students(db.Model):
     id= db.Column(db.Integer, primary_key=True)
     user_id=db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
     study_program_id=db.Column(db.Integer, db.ForeignKey('study_programs.id'), nullable=True)
-    username = db.Column(db.String(120), nullable=False, unique=True) #Fragwürdig: vllt unique=False, Namen kann es ja mehrmals geben
+    username = db.Column(db.String(120), nullable=False, unique=False) 
     phone_number=db.Column(db.String(20), nullable=True)
     semester=db.Column(db.Integer, nullable=True)
-    #bio_text=db.Column(db.String(500), nullable=True) --> optional, vllt später hinzufügen
+    linked_in_url=db.Column(db.String(500), nullable=True)
+    bio_text=db.Column(db.String(500), nullable=True) 
     #avatar_url=db.Column(db.String(500), nullable=True) --> optional, vllt später hinzufügen
 
 class Businesses(db.Model):

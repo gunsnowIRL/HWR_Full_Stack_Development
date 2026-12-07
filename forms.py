@@ -1,6 +1,6 @@
 from flask_wtf import FlaskForm
 from wtforms import StringField, PasswordField, SubmitField, SelectField, EmailField, ValidationError
-from wtforms.validators import DataRequired, Email, Length, EqualTo
+from wtforms.validators import DataRequired, Email, Length, Optional
 from db import User
 
 class StudentRegistrationForm(FlaskForm):
@@ -74,3 +74,35 @@ class LoginForm(FlaskForm):
     )
 
     submit_bttn = SubmitField('Einloggen')
+
+    class StudentProfile(FlaskForm):
+        username = StringField(
+            'Vor- und Nachname',
+            validators=[DataRequired(message="Vor- und Nachname ist erforderlich")]
+        )
+        
+        study_program_id = SelectField(
+            'Studiengang',
+            coerce=int, 
+            validators=[DataRequired(message="Bitte wählen Sie einen Studiengang aus")]
+        )
+
+        phone_number = StringField(
+            'Telefonnummer',
+            validators=[Length(max=20, message="Telefonnummer darf maximal 20 Zeichen lang sein")]
+        )
+
+        semester = StringField(
+            'Semester',
+            validators=[Length(max=10, message="Semester darf maximal 10 Zeichen lang sein")]
+        )
+
+        linked_in_url = StringField(
+            'LinkedIn-Profil',
+            validators=[Length(max=500, message="LinkedIn-Profil darf maximal 500 Zeichen lang sein")]
+        )
+
+        bio_text = StringField(
+            'Biografie',
+            validators=[Length(max=500, message="Biografie darf maximal 500 Zeichen lang sein")]
+        )
