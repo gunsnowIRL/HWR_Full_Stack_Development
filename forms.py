@@ -3,7 +3,7 @@ from wtforms import StringField, PasswordField, SubmitField, SelectField, EmailF
 from wtforms.validators import DataRequired, Email, Length, EqualTo
 from db import User
 
-class RegistrationForm(FlaskForm):
+class StudentRegistrationForm(FlaskForm):
     email = EmailField(
         'E-Mail-Adresse', 
         validators = [DataRequired(message="E-Mail-Adresse ist erforderlich"), 
@@ -11,28 +11,55 @@ class RegistrationForm(FlaskForm):
     )
 
     password = PasswordField(
-        'Passwort', 
-        validators = [DataRequired(message="Passwort ist erforderlich"), 
-                      Length(min=8, max=20, message="Passwort muss mindestens 8 und maximal 20 Zeichen lang sein")]
-    )
+            'Passwort', 
+            validators = [DataRequired(message="Passwort ist erforderlich"), 
+                          Length(min=8, max=20, message="Passwort muss mindestens 8 und maximal 20 Zeichen lang sein")]
+        )
 
-    role = SelectField(
-        'Ich registriere mich als',
-        choices=[('student', 'Student*in der HWR Berlin'), ('company', 'Unternehmen')],
-        validators=[DataRequired(message="Bitte wählen Sie eine Rolle aus")]
+    username = StringField(
+        'Vor- und Nachname',
+        validators=[DataRequired(message="Vor- und Nachname ist erforderlich")]
     )
-
-    username = StringField('Vor- und Nachname')
-    company_name = StringField('Firmenname')
-    submit_bttn = SubmitField('Registrieren')
+    
+    #study_program_id = SelectField(
+    #   'Studiengang',
+    #    coerce=int, 
+    #    validators=[DataRequired(message="Bitte wählen Sie einen Studiengang aus")]
+    #)
+    #submit_bttn = SubmitField('Registrieren')
 
     def validate_email(self, email):
         email=email.data.strip()
         if User.query.filter_by(email=email).first(): #erstes email ist Spalte in der db, zweite ist Variable mit Eingabe aus dem Formular; first--> erster Treffer als Objekt zurückgeben, wenn es existiert, sonst None
             raise ValidationError('Diese E-Mail-Adresse ist bereits vergeben.')
 
-        if self.role.data == 'student' and not email.endswith('@stud.hwr-berlin.de'):
+        if not email.endswith('@stud.hwr-berlin.de'):
             raise ValidationError('Studenten müssen eine gültige HWR-Studenten-E-Mail-Adresse verwenden.')
+
+class CompanyRegistrationForm(FlaskForm):
+    email = EmailField(
+        'E-Mail-Adresse', 
+        validators = [DataRequired(message="E-Mail-Adresse ist erforderlich"), 
+                      Email(message="Ungültige E-Mail-Adresse")]
+    )
+
+    password = PasswordField(
+            'Passwort', 
+            validators = [DataRequired(message="Passwort ist erforderlich"), 
+                          Length(min=8, max=20, message="Passwort muss mindestens 8 und maximal 20 Zeichen lang sein")]
+        )
+
+    company_name = StringField(
+        'Firmenname',
+        validators=[DataRequired(message="Firmenname ist erforderlich")]
+    )
+
+    submit_bttn = SubmitField('Registrieren')
+
+    def validate_email(self, email):
+        email=email.data.strip()
+        if User.query.filter_by(email=email).first(): #erstes email ist Spalte in der db, zweite ist Variable mit Eingabe aus dem Formular; first--> erster Treffer als Objekt zurückgeben, wenn es existiert, sonst None
+            raise ValidationError('Diese E-Mail-Adresse ist bereits vergeben.')
 
 class LoginForm(FlaskForm):
     email = EmailField(

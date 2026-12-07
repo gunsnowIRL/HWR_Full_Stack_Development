@@ -29,7 +29,7 @@ class Students(db.Model):
 
     id= db.Column(db.Integer, primary_key=True)
     user_id=db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
-    study_program_id=db.Column(db.Integer, db.ForeignKey('study_programs.id'), nullable=False)
+    study_program_id=db.Column(db.Integer, db.ForeignKey('study_programs.id'), nullable=True)
     username = db.Column(db.String(120), nullable=False, unique=True) #Fragwürdig: vllt unique=False, Namen kann es ja mehrmals geben
     phone_number=db.Column(db.String(20), nullable=True)
     semester=db.Column(db.Integer, nullable=True)
