@@ -42,3 +42,10 @@ def api_stellen():
     gewaehlte_orte = request.args.getlist('ort')
     #return jsonify(STELLEN)
     return jsonify(stellen_filtern(gewaehlte_orte))
+
+@bp.route('/api/stellen/<int:stelle_id>')
+def api_stelle(stelle_id):
+    for stelle in STELLEN:
+        if stelle['id'] == stelle_id:
+            return jsonify(stelle)
+    return jsonify({'fehler': 'Stelle nicht gefunden'}), 404
