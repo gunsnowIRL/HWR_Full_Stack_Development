@@ -70,7 +70,7 @@ class JobPosts(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     title = db.Column(db.String, nullable=False)
     description = db.Column(db.Text, nullable=False)
-    company_id = db.Column(db.Integer, db.ForeignKey('company_profiles.id'), nullable=False)
+    company_id = db.Column(db.Integer, db.ForeignKey('company_profiles.user_id'), nullable=False)
     requirements = db.Column(db.Text, nullable=False)
     employment_type = db.Column(db.String, nullable=False)
     created_at = db.Column(db.DateTime, default=db.func.current_timestamp())
@@ -80,7 +80,7 @@ class JobPosts(db.Model):
     duration_months = db.Column(db.Integer)
     study_program_id = db.Column(db.Integer, db.ForeignKey('study_programs.id'), nullable=False)
 
-    company = db.relationship('CompanyProfile', backref='job_posts')
+    company = db.relationship('Businesses', backref='job_posts')
     study_program = db.relationship('StudyProgram', backref='job_posts')
     
     
@@ -88,10 +88,10 @@ class LikedJobPosts(db.Model):
     __tablename__ = 'liked_job_posts'
 
     id = db.Column(db.Integer, primary_key=True)
-    student_id = db.Column(db.Integer, db.ForeignKey('student_profiles.id'), nullable=False)
+    student_id = db.Column(db.Integer, db.ForeignKey('student_profiles.user_id'), nullable=False)
     job_post_id = db.Column(db.Integer, db.ForeignKey('job_posts.id'), nullable=False)
 
-    student = db.relationship('StudentProfile', backref='liked_job_posts')
+    student = db.relationship('Students', backref='liked_job_posts')
     job_post = db.relationship('JobPosts', backref='liked_by_students')
     
     
@@ -99,11 +99,11 @@ class Applicants(db.Model):
     __tablename__ = 'applicants'
 
     id = db.Column(db.Integer, primary_key=True)
-    student_id = db.Column(db.Integer, db.ForeignKey('student_profiles.id'), nullable=False)
+    student_id = db.Column(db.Integer, db.ForeignKey('student_profiles.user_id'), nullable=False)
     job_post_id = db.Column(db.Integer, db.ForeignKey('job_posts.id'), nullable=False)
     application_date = db.Column(db.DateTime, default=db.func.current_timestamp())
     status = db.Column(db.String, default='pending')
     cv_url = db.Column(db.String, nullable=False)
 
-    student = db.relationship('StudentProfile', backref='applications')
+    student = db.relationship('Students', backref='applications')
     job_post = db.relationship('JobPosts', backref='applicants')
