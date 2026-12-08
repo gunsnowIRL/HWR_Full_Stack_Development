@@ -23,36 +23,6 @@ class User(db.Model):
     student_profile = db.relationship('StudentProfile', uselist=False) #1:1 Beziehung zwischen User und StudentProfile durch uselist=False
     company_profile = db.relationship('CompanyProfile', uselist=False) #1:1 Beziehung zwischen User und CompanyProfile
 
-class StudentProfile(db.Model):
-    __tablename__ = 'student_profiles'
-
-    id = db.Column(db.Integer, primary_key=True)
-    user_id = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=False, unique=True)
-    first_name = db.Column(db.String, nullable=False)
-    last_name = db.Column(db.String, nullable=False)
-    phone_number = db.Column(db.String, nullable=False)
-    study_program_id = db.Column(db.Integer, db.ForeignKey('study_programs.id'), nullable=False)
-    semester = db.Column(db.Integer)
-    bio = db.Column(db.Text)
-    avatar_url = db.Column(db.String)
-    cv_url = db.Column(db.String)
-
-    study_program = db.relationship('StudyProgram', backref='student_profiles')
-
-class CompanyProfile(db.Model):
-    __tablename__ = 'company_profiles'
-
-    id = db.Column(db.Integer, primary_key=True)
-    user_id = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=False, unique=True)
-    company_name = db.Column(db.String, nullable=False)
-    contact_person = db.Column(db.String, nullable=False)
-    phone_number = db.Column(db.String, nullable=False)
-    company_description = db.Column(db.Text)
-    industry = db.Column(db.String)
-    logo_url = db.Column(db.String)
-    website_link = db.Column(db.String)
-    certified = db.Column(db.Boolean, default=False)
-    
     
 class Message(db.Model):
     __tablename__ = 'messages'
