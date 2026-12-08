@@ -107,8 +107,8 @@ def edit_student_profile():
     if form.validate_on_submit():
         student_profile.username = form.username.data.strip()
         student_profile.phone_number = form.phone_number.data.strip()
-        student_profile.semester = form.semester.data.strip()
-        student_profile.linked_in_url = form.linked_in_url.data.strip()
+        student_profile.semester = form.semester.data
+        student_profile.linked_in_url = form.linked_in_url.data
         student_profile.bio_text = form.bio_text.data.strip()
 
         db.session.commit()
