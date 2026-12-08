@@ -12,11 +12,25 @@
 {%endif%}
 {%endwith%}
 
+<div class="mx-auto mt-4 p-5" style="max-width: 600px;">
+<h2 class="text-center mb-10">Mein Profil</h2>
+
 <div class="card" style="max-width: 500px;">
-  <div class="card-body">
-    <h4 class="card-title">Name</h4>
-    <p class="card-subtitle fg-3">hier stehen Fachsemester, Studiengang, etc.</p>
-    <p class="card-text">Hier steht die Bio des Studenten</p>
-    <a href="{{ url_for('auth.edit_student_profile') }}">Profil bearbeiten</a>
+<div class="d-flex align-items-center">
+  <img class="avatar-img m-5" src="https://github.com/mdo.png" alt="mdo" width="50" height="50">
+  <h4 class="card-title m-5">{{ student.username }}</h4>
   </div>
-</div>
+  
+  <p class="m-1"> <b>Telefonnummer:</b> {{ student.phone_number }} </p>
+  <p class="m-1"> <b>E-Mail:</b>{{ current_user.email }} </p>
+  <p class="m-1"> <b>Studiengang:</b> {{ student.study_program }} </p>
+  <p class="m-1"> <b>Semester:</b> {{ student.semester }} </p>
+
+  <hr>
+
+  <h5>Über mich</h5>
+    <p class="card-text">{{ student.bio_text }}</p>
+    <a class="btn-outline theme-danger m-3" href="{{ url_for('auth.edit_student_profile') }}">Profil bearbeiten</a>
+    </div>
+  
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{%block content%}
+{%with messages = get_flashed_messages(with_categories=true)%}
+{%if messages%}
+<div class="alert alert-danger" role="alert">
+  <ul class="mb-0">
+    {%for category, message in messages%}
+    <li>{{ message }}</li>
+    {%endfor%}
+  </ul>
+</div>
+{%endif%}
+{%endwith%}
+
+<form method="POST">
+{{ form.hidden_tag() }}
+
+<div class="mx-auto mt-4 p-5" style="max-width: 600px;">
+<h2 class="text-center mb-10">Mein Profil</h2>
+
+<div class="card" style="max-width: 500px;">
+<div class="d-flex align-items-center">
+  <img class="avatar-img m-5" src="https://github.com/mdo.png" alt="mdo" width="50" height="50">
+  <h4 class="card-title m-5">{{ form.username(class="form-control w-100", placeholder='Max Mustermann') }}</h4>
+  </div>
+  
+  <p class="m-1"> <b>Telefonnummer:</b> {{ form.phone_number(class="form-control w-100", placeholder='Telefonnummer') }} </p>
+  <p class="m-1"> <b>E-Mail:</b> {{ current_user.email }} </p>
+  <p class="m-1"> <b>Semester:</b> {{ form.semester(class="form-control w-100", placeholder='Semester') }} </p>
+
+  <hr>
+
+  <h5>Über mich</h5>
+    <p class="card-text">{{ form.bio_text(class="form-control w-100", placeholder='Über mich') }}</p>
+    <button class="btn-outline theme-danger m-3" type="submit">Speichern</button>
+    </div>
+  </form>
+{% endblock %}
