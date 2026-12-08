@@ -33,7 +33,7 @@
                 href="#">Startseite</a>
               <a class="nav-link" href="#">Gespeichert</a>
               <a class="nav-link" href="#">Nachrichten</a>
-              <a class="nav-link" href="#">Profil</a>
+              <a class="nav-link" href="{{ url_for('auth.student_profile') }}">Profil</a>
             </div>
             <form class="d-flex ms-auto" role="search">
               <input class="form-control me-2 shadow p-3 bg-body rounded" type="search"
