@@ -81,8 +81,14 @@ def login():
         if  user and check_password_hash(user.password_hash, password):
             login_user(user)
             flash('Erfolgreich eingeloggt!', 'success')
-            return redirect(url_for('index')) #soll eig zu stellen weitergeleitet werden, da aber stellen noch nicht gemerged, erstmal auf Startseite weiterleiten
+            return redirect(url_for('stellen.index')) #soll eig zu stellen weitergeleitet werden, da aber stellen noch nicht gemerged, erstmal auf Startseite weiterleiten
     return render_template('login.html', form=form)
+
+@bp.route("/logout")
+@login_required
+def logout():
+    logout_user()
+    return redirect(url_for('auth.login'))  # Redirect to the login page after logout
 
 @bp.route('/student_profile')
 @login_required
@@ -90,7 +96,7 @@ def student_profile():
     student_profile = Students.query.filter_by(user_id=current_user.id).first()
     if not student_profile:
         flash('Studentenprofil nicht gefunden.', 'danger')
-        return redirect(url_for('index'))  # Redirect to the index page or any other appropriate page
+        return redirect(url_for('stellen.index'))  # Redirect to the index page or any other appropriate page
 
     return render_template('profile_student.html', student=student_profile)
 
@@ -100,7 +106,7 @@ def edit_student_profile():
     student_profile= Students.query.filter_by(user_id=current_user.id).first()
     if not student_profile:
         flash('Studentenprofil nicht gefunden.', 'danger')
-        return redirect(url_for('index'))  # Redirect to the index page or any other appropriate page
+        return redirect(url_for('stellen.index'))  # Redirect to the index page or any other appropriate page
 
     form = EditStudentProfile(obj=student_profile)
 
