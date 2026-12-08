@@ -11,7 +11,7 @@ class StudyProgram(db.Model):
     name = db.Column(db.String, nullable=False, unique=True)
 
 class User(UserMixin,db.Model):
-    __tablename__ = 'user'
+    __tablename__ = 'users'
 
     id= db.Column(db.Integer, primary_key=True)
     email = db.Column(db.String(120), nullable=False, unique=True)
@@ -25,10 +25,10 @@ class User(UserMixin,db.Model):
         return check_password_hash(self.password_hash,password)
 
 class Students(db.Model):
-    __tablename__ = 'students'
+    __tablename__ = 'student_profiles'
 
     id= db.Column(db.Integer, primary_key=True)
-    user_id=db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
+    user_id=db.Column(db.Integer, db.ForeignKey('users.id'), nullable=False)
     study_program_id=db.Column(db.Integer, db.ForeignKey('study_programs.id'), nullable=True)
     username = db.Column(db.String(120), nullable=False, unique=False) 
     phone_number=db.Column(db.String(20), nullable=True)
@@ -38,10 +38,10 @@ class Students(db.Model):
     #avatar_url=db.Column(db.String(500), nullable=True) --> optional, vllt später hinzufügen
 
 class Businesses(db.Model):
-    __tablename__ = 'businesses'
+    __tablename__ = 'company_profiles'
 
     id= db.Column(db.Integer, primary_key=True)
-    user_id=db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
+    user_id=db.Column(db.Integer, db.ForeignKey('users.id'), nullable=False)
     company_name=db.Column(db.String(120), nullable=False, unique=True)
     industry=db.Column(db.String(120), nullable=True)
     #company_description=db.Column(db.String(500), nullable=True) --> optional, vllt später hinzufügen
