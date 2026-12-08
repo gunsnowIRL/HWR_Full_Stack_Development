@@ -3,48 +3,70 @@ from flask_login import login_user, logout_user, login_required, current_user
 from db import db, User, Students, Businesses
 from werkzeug.security import generate_password_hash, check_password_hash
 
-from forms import LoginForm, RegistrationForm
+from forms import LoginForm, StudentRegistrationForm, CompanyRegistrationForm
 
 bp = Blueprint('auth', __name__)
 
-@bp.route('/register', methods=['GET', 'POST'])
+@bp.route('/register', methods=['POST'])
 def register():
-    form = RegistrationForm()
+    return render_template('register.html')
+
+@bp.route('/register/company', methods=['GET','POST'])
+def register_company():
+    form=CompanyRegistrationForm()
     if form.validate_on_submit():
         email = form.email.data.strip()
         password =form.password.data.strip()
-        role = form.role.data
+        new_user = User(
+                    email=email,
+                    role='company',
+                    password_hash = generate_password_hash(password)
+                    )
+
+        db.session.add(new_user)
+        db.session.flush()
+        
+        profile = Businesses(
+            user_id = new_user.id,
+            company_name = form.company_name.data.strip()
+            )
+        db.session.add(profile)
+        db.session.flush()
+
+        db.session.commit() #Objekt wird in db geschrieben & erhält sofort eine ID
+        flash('Registrierung erfolgreich!', 'success')
+        return redirect(url_for('auth.login'))
+    
+    return render_template('register_company.html', form=form) 
+
+@bp.route('/register/students', methods=['GET','POST'])
+def register_students():
+    form = StudentRegistrationForm()
+    if form.validate_on_submit():
+        email = form.email.data.strip()
+        password =form.password.data.strip()
 
         new_user = User(
                     email=email, 
-                    role=role,
+                    role = 'student',
                     password_hash = generate_password_hash(password)
                     )
         db.session.add(new_user)
         db.session.flush() #Objekt wird in db geschrieben & erhält sofort eine ID
 
-        if role == 'student':
-            username = request.form.get('username', '').strip()
-            profile = Students(
+        profile = Students(
                 user_id = new_user.id,
+                username = form.username.data.strip(),
             )
-            db.session.add(profile)
-            db.session.flush()
-
-        elif role == 'company':
-            company_name = request.form.get('company_name','').strip()
-            profile = Businesses(
-                user_id = new_user.id,
-                company_name = company_name
-            )
-            db.session.add(profile)
-            db.session.flush()
+        db.session.add(profile)
+        db.session.flush()
 
         db.session.commit() #Objekt wird in db geschrieben & erhält sofort eine ID
         flash('Registrierung erfolgreich!', 'success')
         return redirect(url_for('auth.login'))
 
-    return render_template('register.html', form=form)
+    return render_template('register_student.html', form=form)
+
 
 @bp.route('/login', methods=['GET', 'POST'])
 def login():

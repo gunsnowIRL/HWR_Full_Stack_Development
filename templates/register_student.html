@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{%block navbar%}
+{%endblock%}
+{%block content%}
+{%with messages = get_flashed_messages(with_categories=true)%}
+{%if messages%}
+<div class="alert alert-danger" role="alert">
+  <ul class="mb-0">
+    {%for category, message in messages%}
+    <li>{{ message }}</li>
+    {%endfor%}
+  </ul>
+</div>
+{%endif%}
+{%endwith%}
+<div class="mx-auto mt-4" style="max-width: 600px;">
+<h2 class="text-center mb-10">Registrierung</h2>
+
+<form method="POST">
+  {{ form.hidden_tag() }}
+ <div class="form-field mb-10">
+  <label for="fieldName" class="form-label">Vor- und Nachname</label>
+  {{ form.username(type="text", class="form-control w-50", id="fieldName", placeholder="Max Mustermann")}}
+  {% for error in form.username.errors %}
+    <div class="alert alert-danger" role="alert">
+      {{ error }}
+    </div>
+  {% endfor %}
+ </div>
+<!-- hier field für EMail eintragen-->
+<div class="form-field mb-10">
+  <label for="fieldEMail" class="form-label">E-Mail-Addresse</label>
+  {{ form.email(type="email", class="form-control w-50", id="fieldEMail", placeholder="name@stud.hwr-berlin.de")}}
+  {% for error in form.email.errors %}
+    <div class="alert alert-danger" role="alert">
+      {{ error }}
+    </div>
+  {% endfor %}
+  <div class="form-text">
+    Ihre Email Adresse wird nie an Dritte weitergeleitet.
+  </div>
+</div>
+<div class="form-field mb-10">
+  <label for="inputPassword5" class="form-label">Passwort</label>
+  {{ form.password (type="password", id="inputPassword5", class="form-control w-50", aria_describedby="passwordHelpBlock") }}
+  {% for error in form.password.errors %}
+    <div class="alert alert-danger" role="alert">
+      {{ error }}
+    </div>
+  {% endfor %}
+  <div id="passwordHelpBlock" class="form-text">
+    Ihr Passwort muss 8-20 Zeichen lang sein, Buchstaben und Zahlen enthalten und darf keine Leerzeichen, Sonderzeichen oder Emoji enthalten.
+  </div>
+</div>
+<button type="submit" class="btn-outline theme-danger">Registrieren</button>
+</form>
+</div>
+{% endblock %}
