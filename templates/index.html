@@ -27,25 +27,15 @@
   </div>
   
   <!-- hier wurden drei cards erstellt nur als beispiel, bitte löschen und im backend anpassen: jeder neue Praktikumsplatz soll eine neue card bekommen, die dann mit den Daten aus der Datenbank gefüllt wird -->
-  <div class="card w-fit p-3 mx-auto my-3">
-    <div class="card-body">
-      <h4 class="card-title">Praktikumstitel</h4>
-      <p class="card-subtitle fg-3">Hier steht der Name der Firma</p>
-      <p class="card-text">Hier steht eine kurze Beschreibung des Praktikums.</p>
-    </div>
+  {% for stelle in stellen %}
+<div class="card w-fit p-3 mx-auto my-3">
+  <div class="card-body">
+    <h4 class="card-title"><a href="{{ url_for('stellen.detail', stelle_id=stelle.id) }}">{{ stelle.titel }}</a></h4>
+    <p class="card-subtitle fg-3">{{ stelle.firma }} · {{ stelle.ort }}</p>
+    <p class="card-text">{{ stelle.beschreibung }}</p>
   </div>
-  <div class="card w-fit p-3 mx-auto my-3">
-    <div class="card-body">
-      <h4 class="card-title">Praktikumstitel</h4>
-      <p class="card-subtitle fg-3">Hier steht der Name der Firma</p>
-      <p class="card-text">Hier steht eine kurze Beschreibung des Praktikums.</p>
-    </div>
-  </div>
-  <div class="card w-fit p-3 mx-auto my-3">
-    <div class="card-body">
-      <h4 class="card-title">Praktikumstitel</h4>
-      <p class="card-subtitle fg-3">Hier steht der Name der Firma</p>
-      <p class="card-text">Hier steht eine kurze Beschreibung des Praktikums.</p>
-    </div>
-  </div>
+</div>
+{% else %}
+<p class="text-center my-5">Keine Stellen gefunden.</p>
+{% endfor %}
 {%endblock%}

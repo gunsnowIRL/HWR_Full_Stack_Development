@@ -71,7 +71,7 @@ def register_students():
 @bp.route('/login', methods=['GET', 'POST'])
 def login():
     if current_user.is_authenticated:
-        return redirect(url_for('index'))  # Redirect to the index page if already logged in
+        return redirect(url_for('stellen.index'))  # Redirect to the index page if already logged in
 
     form = LoginForm()
     if form.validate_on_submit():
@@ -81,5 +81,5 @@ def login():
         if  user and check_password_hash(user.password_hash, password):
             login_user(user)
             flash('Erfolgreich eingeloggt!', 'success')
-            return redirect(url_for('index')) #soll eig zu stellen weitergeleitet werden, da aber stellen noch nicht gemerged, erstmal auf Startseite weiterleiten
+            return redirect(url_for('stellen.index')) #soll eig zu stellen weitergeleitet werden, da aber stellen noch nicht gemerged, erstmal auf Startseite weiterleiten
     return render_template('login.html', form=form)
