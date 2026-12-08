@@ -71,7 +71,7 @@ def register_students():
 @bp.route('/login', methods=['GET', 'POST'])
 def login():
     if current_user.is_authenticated:
-        return redirect(url_for('index'))  # Redirect to the index page if already logged in
+        return redirect(url_for('stellen.index'))  # Redirect to the index page if already logged in
 
     form = LoginForm()
     if form.validate_on_submit():
