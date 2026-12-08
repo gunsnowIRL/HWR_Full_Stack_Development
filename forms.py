@@ -138,3 +138,47 @@ class EditStudentProfile(FlaskForm):
         'Biografie',
         validators=[Length(max=500, message="Biografie darf maximal 500 Zeichen lang sein")]
     )
+    
+    class jobpostForm(FlaskForm): # Formular für die Erstellung von Stellenanzeigen
+        title = StringField(
+            'Titel der Stellenanzeige',
+            validators=[DataRequired(message="Titel erforderlich")]
+        )
+
+        description = StringField(
+            'Beschreibung der Stellenanzeige',
+            validators=[DataRequired(message="Beschreibung erforderlich")]
+        )
+
+        requirements = StringField(
+            'Anforderungen an Bewerber',
+            validators=[DataRequired(message="Anforderungen erforderlich")]
+        )
+        
+        #employmentType = SelectField( #voerst ausgelassen, da tbd
+         #   'Art der Anstellung',
+          #  choices=[( 'Vollzeit'), ( 'Teilzeit'), ( 'Praktikum')],
+         #   validators=[DataRequired(message="Bitte wählen Sie eine Art der Anstellung aus")]
+        #)
+        
+        salary = StringField(
+            'Gehalt',
+            validators=[Optional()]
+        )
+        
+        duration_months = StringField(
+            'Dauer der Anstellung in Monaten',
+            validators=[Optional()]
+        )   
+        
+        study_program_name = SelectField(
+            'Studiengang',
+            validators=[DataRequired(message="Bitte wählen Sie einen Studiengang aus")]
+        )
+        
+        website_link = StringField(
+            'Link zur Stellenanzeige',
+            validators=[Optional()]
+        )
+        
+        submit_bttn = SubmitField('Stellenanzeige erstellen')
