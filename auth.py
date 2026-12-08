@@ -16,7 +16,7 @@ def register_company():
     form=CompanyRegistrationForm()
     if form.validate_on_submit():
         email = form.email.data.strip()
-        password =form.password.data.strip()
+        password =form.password.data
         new_user = User(
                     email=email,
                     role='company',
@@ -44,7 +44,7 @@ def register_students():
     form = StudentRegistrationForm()
     if form.validate_on_submit():
         email = form.email.data.strip()
-        password =form.password.data.strip()
+        password =form.password.data
 
         new_user = User(
                     email=email, 
@@ -76,7 +76,7 @@ def login():
     form = LoginForm()
     if form.validate_on_submit():
         email = form.email.data.strip()
-        password =form.password.data.strip()
+        password =form.password.data
         user = User.query.filter_by(email=email).first()
         if  user and check_password_hash(user.password_hash, password):
             login_user(user)
