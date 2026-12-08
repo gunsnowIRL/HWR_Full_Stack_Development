@@ -18,6 +18,7 @@
         <h3 style="color: var(--bs-blue-800)">Praktikumsportal der HWR Berlin</h3>
       </div>
     </div>
+    {%block navbar%} 
     <nav class="navbar sm:navbar-expand bg-1 fg-2">
       <div class="container-fluid">
         <dialog class="drawer drawer-end" id="navbarNavAltMarkup" aria-labelledby="navbarNavAltMarkupLabel">
@@ -29,10 +30,11 @@
             <div class="nav nav-pills navbar-nav">
               <!-- aria current muss irgendwie nicht gehardcoded sein -->
               <a class="nav-link active shadow-lg theme-danger" aria-current="page" style=" color: var(--bs-white)"
-                href="#">Startseite</a>
+                href="{{ url_for('stellen.index') }}">Startseite</a>
               <a class="nav-link" href="#">Gespeichert</a>
               <a class="nav-link" href="#">Nachrichten</a>
-              <a class="nav-link" href="#">Profil</a>
+              <a class="nav-link" href="{{ url_for('auth.student_profile') }}">Profil</a>
+              <a class="nav-link" href="{{ url_for('auth.logout') }}">Logout</a>
             </div>
             <form class="d-flex ms-auto" role="search">
               <input class="form-control me-2 shadow p-3 bg-body rounded" type="search"
@@ -44,6 +46,7 @@
           </dialog>
       </div>
     </nav>
+    {%endblock%}
 <main>
   {% block content %}
   {% endblock %}

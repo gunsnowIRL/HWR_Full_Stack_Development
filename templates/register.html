@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{%block navbar%}
+{%endblock%}
+{%block content%}
+{%with messages = get_flashed_messages(with_categories=true)%}
+{%if messages%}
+<div class="alert alert-danger" role="alert">
+  <ul class="mb-0">
+    {%for category, message in messages%}
+    <li>{{ message }}</li>
+    {%endfor%}
+  </ul>
+</div>
+{%endif%}
+{%endwith%}
+
+<div class="mx-auto mt-4" style="max-width: 600px;">
+<h2 class="text-center mb-10">Registrierung</h2>
+
+<div class="d-flex flex-column align-items-center mb-10" >
+<a href="{{ url_for('auth.register_students') }}" type="button" class="btn-outline theme-danger mb-12">Ich registriere mich als Studierender der HWR Berlin</a>
+<a href="{{ url_for('auth.register_company') }}" type="button" class="btn-outline theme-danger">Ich registriere mich als Unternehmen</a>
+</div>
+</div>
+{% endblock %}

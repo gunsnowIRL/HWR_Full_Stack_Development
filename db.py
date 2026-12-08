@@ -1,5 +1,6 @@
 from flask_sqlalchemy import SQLAlchemy
-
+from flask_login import UserMixin
+from werkzeug.security import generate_password_hash, check_password_hash
 db = SQLAlchemy()
 
 
@@ -8,22 +9,47 @@ class StudyProgram(db.Model):
 
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String, nullable=False, unique=True)
+
     
-    
-class User(db.Model):
+class User(UserMixin,db.Model):
     __tablename__ = 'users'
 
-    id = db.Column(db.Integer, primary_key=True)
-    email = db.Column(db.String, nullable=False, unique=True)
-    password_hash = db.Column(db.String, nullable=False)
-    role = db.Column(db.String, nullable=False)
-    created_at = db.Column(db.DateTime, default=db.func.current_timestamp())
-    updated_at = db.Column(db.DateTime, default=db.func.current_timestamp(), onupdate=db.func.current_timestamp())
+    id= db.Column(db.Integer, primary_key=True)
+    email = db.Column(db.String(120), nullable=False, unique=True)
+    password_hash=db.Column(db.String(255), nullable=False)
+    role=db.Column(db.String(20), nullable=False, default='student') #student, company 
 
-    student_profile = db.relationship('StudentProfile', uselist=False) #1:1 Beziehung zwischen User und StudentProfile durch uselist=False
-    company_profile = db.relationship('CompanyProfile', uselist=False) #1:1 Beziehung zwischen User und CompanyProfile
+    def set_password(self,password):
+        self.password_hash=generate_password_hash(password)
+
+    def check_password(self,password):
+        return check_password_hash(self.password_hash,password)
+
+      
+class Students(db.Model):
+    __tablename__ = 'student_profiles'
+
+    user_id = db.Column(db.Integer, db.ForeignKey('users.id'), primary_key=True)
+    study_program_id=db.Column(db.Integer, db.ForeignKey('study_programs.id'), nullable=True)
+    username = db.Column(db.String(120), nullable=False, unique=False) 
+    phone_number=db.Column(db.String(20), nullable=True)
+    semester=db.Column(db.Integer, nullable=True)
+    linked_in_url=db.Column(db.String(500), nullable=True)
+    bio_text=db.Column(db.String(500), nullable=True) 
+    #avatar_url=db.Column(db.String(500), nullable=True) --> optional, vllt später hinzufügen
 
     
+class Businesses(db.Model):
+    __tablename__ = 'company_profiles'
+
+    user_id = db.Column(db.Integer, db.ForeignKey('users.id'), primary_key=True)
+    company_name=db.Column(db.String(120), nullable=False, unique=True)
+    industry=db.Column(db.String(120), nullable=True)
+    #company_description=db.Column(db.String(500), nullable=True) --> optional, vllt später hinzufügen
+    #logo_url=db.Column(db.String(500), nullable=True) --> optional, vllt später hinzufügen
+    #website_url=db.Column(db.String(500), nullable=True) --> lässt sich das iwie anders lösen?
+      
+      
 class Message(db.Model):
     __tablename__ = 'messages'
 
@@ -81,5 +107,3 @@ class Applicants(db.Model):
 
     student = db.relationship('StudentProfile', backref='applications')
     job_post = db.relationship('JobPosts', backref='applicants')
-    
-    
