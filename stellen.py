@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, abort
+from flask import Blueprint, render_template, abort, request, jsonify
 
 bp = Blueprint('stellen', __name__)
 
@@ -10,10 +10,25 @@ STELLEN = [
      'ort': 'Hamburg', 'beschreibung': 'Mitarbeit an Social-Media-Kampagnen.'},
 ]
 
+def stellen_filtern(gewaehlte_orte):
+    if not gewaehlte_orte:
+        return STELLEN
+    ergebnis = []
+    for s in STELLEN:
+        if s['ort'] in gewaehlte_orte:
+            ergebnis.append(s)
+    return ergebnis
 
 @bp.route('/')
 def index():
-    return render_template('index.html', stellen=STELLEN)
+    orte = []
+    for s in STELLEN:
+        if s['ort'] not in orte:
+            orte.append(s['ort'])
+    orte.sort()
+    gewaehlte_orte = request.args.getlist('ort')
+    stellen = stellen_filtern(gewaehlte_orte)
+    return render_template('index.html', stellen=stellen, orte=orte, gewaehlte_orte=gewaehlte_orte)
 
 @bp.route('/stellen/<int:stelle_id>')
 def detail(stelle_id):
@@ -21,3 +36,9 @@ def detail(stelle_id):
         if stelle['id'] == stelle_id:
             return render_template('stelle_detail.html', stelle=stelle)
     abort(404)
+
+@bp.route('/api/stellen/')
+def api_stellen():
+    gewaehlte_orte = request.args.getlist('ort')
+    #return jsonify(STELLEN)
+    return jsonify(stellen_filtern(gewaehlte_orte))
