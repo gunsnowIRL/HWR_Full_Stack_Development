@@ -1,5 +1,5 @@
 from flask import Flask, render_template
-from db import db, User, Students, Businesses
+from db import db, User, Students, Businesses, init_db
 from flask_login import LoginManager
 
 
@@ -13,6 +13,7 @@ def create_app():
     login_manager = LoginManager()
     login_manager.login_view = 'auth.login' #Wohin nicht eingeloggte User weitergeleitet werden
     login_manager.init_app(app)
+    app.cli.add_command(init_db)
 
     @login_manager.user_loader
     def load_user(user_id):
