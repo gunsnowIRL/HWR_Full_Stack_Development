@@ -1,6 +1,9 @@
 from flask_wtf import FlaskForm
 from wtforms import StringField, PasswordField, SubmitField, SelectField, EmailField, FloatField, IntegerField, TextAreaField, ValidationError
 from wtforms.validators import DataRequired, NumberRange,  Email, Length, Optional
+from flask_wtf.file import FileField, FileAllowed
+from wtforms import StringField, PasswordField, SubmitField, SelectField, EmailField, ValidationError
+from wtforms.validators import DataRequired, Email, Length, Optional
 from db import User
 
 class StudentRegistrationForm(FlaskForm):
@@ -103,6 +106,11 @@ class StudentProfile(FlaskForm):
         validators=[Length(max=10, message="Semester darf maximal 10 Zeichen lang sein")]
     )
 
+    avatar = FileField(
+        'Profilbild',
+        validators=[FileAllowed(['jpg', 'png'], message="Nur JPG- und PNG-Dateien sind erlaubt")]
+    )
+
     linked_in_url = StringField(
         'LinkedIn-Profil',
         validators=[Length(max=500, message="LinkedIn-Profil darf maximal 500 Zeichen lang sein")]
@@ -122,6 +130,16 @@ class EditStudentProfile(FlaskForm):
     phone_number = StringField(
         'Telefonnummer',
         validators=[Length(max=20, message="Telefonnummer darf maximal 20 Zeichen lang sein")]
+    )
+    
+    avatar = FileField(
+        'Profilbild',
+        validators=[FileAllowed(['jpg', 'png'], message="Nur JPG- und PNG-Dateien sind erlaubt")]
+    )
+
+    documents = FileField(
+        'Lebenslauf',
+        validators=[FileAllowed(['pdf', 'doc'], message="Nur PDF- und DOC-Dateien sind erlaubt")]
     )
 
     semester = StringField(

@@ -37,8 +37,8 @@ class Students(db.Model):
     semester=db.Column(db.Integer, nullable=True)
     linked_in_url=db.Column(db.String(500), nullable=True)
     bio_text=db.Column(db.String(500), nullable=True) 
-    #avatar_url=db.Column(db.String(500), nullable=True) --> optional, vllt später hinzufügen
-
+    avatar=db.Column(db.String(500), nullable=True) 
+    documents=db.Column(db.String(500), nullable=True) #--> versuche es so zu implemnentieren, dass man mehrere Dokumente hochladen kann
     
 class Businesses(db.Model):
     __tablename__ = 'company_profiles'
@@ -46,10 +46,9 @@ class Businesses(db.Model):
     user_id = db.Column(db.Integer, db.ForeignKey('users.id'), primary_key=True)
     company_name=db.Column(db.String(120), nullable=False, unique=True)
     industry=db.Column(db.String(120), nullable=True)
-    #company_description=db.Column(db.String(500), nullable=True) --> optional, vllt später hinzufügen
-    #logo_url=db.Column(db.String(500), nullable=True) --> optional, vllt später hinzufügen
-    #website_url=db.Column(db.String(500), nullable=True) --> lässt sich das iwie anders lösen?
-      
+    company_description=db.Column(db.String(500), nullable=True)
+    logo_url=db.Column(db.String(500), nullable=True) 
+    website_url=db.Column(db.String(500), nullable=True)
       
 class Message(db.Model):
     __tablename__ = 'messages'

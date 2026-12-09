@@ -17,14 +17,19 @@
 
 <div class="card" style="max-width: 500px;">
 <div class="d-flex align-items-center">
-  <img class="avatar-img m-5" src="https://github.com/mdo.png" alt="mdo" width="50" height="50">
+{% if student.avatar %}
+  <img class="avatar-img m-5" src="{{ url_for('static', filename='images/' + student.avatar) }}" alt="Profilbild" width="50" height="50">
+{% else %}
+  <img class="avatar-img m-5" src="https://github.com/mdo.png" alt="mdo" width="50" height="50"> <!--das Bild erstmal als standard-->
+{% endif %}
   <h4 class="card-title m-5">{{ student.username }}</h4>
   </div>
-  
   <p class="m-1"> <b>Telefonnummer:</b> {{ student.phone_number }} </p>
   <p class="m-1"> <b>E-Mail:</b>{{ current_user.email }} </p>
+  <p class="m-1"> <b>LinkedIn:</b> {{ student.linked_in_url }} </p>
   <p class="m-1"> <b>Studiengang:</b> {{ student.study_program }} </p>
   <p class="m-1"> <b>Semester:</b> {{ student.semester }} </p>
+  <p class="m-1"> <b>Lebenslauf:</b> {{ student.documents }} </p>
 
   <hr>
 
