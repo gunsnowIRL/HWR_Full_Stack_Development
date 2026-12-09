@@ -134,12 +134,12 @@ def insert_sample():
     db.session.add_all([firma1, firma2, student1])
 
     stelle1 = JobPosts(title='Praktikum Data Analytics', ort='Berlin',
-                       description='Dashboards und Datenanalyse im Vertrieb.',
+                       description='Dings, hier, Kaffeekochen',
                        requirements='Erste Erfahrung mit Excel oder Python.',
                        employment_type='Pflichtpraktikum', duration_months=6,
                        company_id=user1.id, study_program_id=wi.id)
     stelle2 = JobPosts(title='Praktikum Marketing', ort='Hamburg',
-                       description='Mitarbeit an Social Media Kampagnen.',
+                       description='Vielleicht kannste hin und wieder mal Aktenschubsen.',
                        requirements='Interesse an Kommunikation.',
                        employment_type='Pflichtpraktikum', duration_months=3,
                        company_id=user2.id, study_program_id=bwl.id)

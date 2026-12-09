@@ -2,8 +2,8 @@
 {% block content %}
 <div class="container my-4">
   <a href="{{ url_for('stellen.index') }}">← Zurück zur Übersicht</a>
-  <h2 class="mt-3">{{ stelle.titel }}</h2>
-  <p class="fg-3">{{ stelle.firma }} , {{ stelle.ort }}</p>
-  <p>{{ stelle.beschreibung }}</p>
+  <h2 class="mt-3">{{ stelle.title }}</h2>
+  <p class="fg-3">{{ stelle.company.company_name }} , {{ stelle.ort }}</p>
+  <p>{{ stelle.description }}</p>
 </div>
 {% endblock %}
