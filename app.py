@@ -27,10 +27,6 @@ def create_app():
     app.register_blueprint(auth_bp)
     app.register_blueprint(stellen_bp)
     
-    #Blueprint für die Stellenanzeigen erstellen
-    from forms import bp as forms_bp
-    app.register_blueprint(forms_bp)
-    
     from stellen_verwalten import bp as stellen_verwalten_bp
     app.register_blueprint(stellen_verwalten_bp)
     
