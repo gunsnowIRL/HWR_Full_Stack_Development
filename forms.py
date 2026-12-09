@@ -4,6 +4,9 @@ from wtforms.validators import DataRequired, NumberRange,  Email, Length, Option
 from flask_wtf.file import FileField, FileAllowed
 from wtforms import StringField, PasswordField, SubmitField, SelectField, EmailField, FloatField, IntegerField, TextAreaField, ValidationError
 from wtforms.validators import DataRequired, NumberRange,  Email, Length, Optional
+from flask_wtf.file import FileField, FileAllowed
+from wtforms import StringField, PasswordField, SubmitField, SelectField, EmailField, ValidationError
+from wtforms.validators import DataRequired, Email, Length, Optional
 from db import User
 
 class StudentRegistrationForm(FlaskForm):
