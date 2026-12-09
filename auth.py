@@ -1,13 +1,16 @@
-from flask import (Blueprint, render_template, redirect, url_for, flash, request)
+import os
+
+from flask import (Blueprint, current_app, render_template, redirect, url_for, flash, request)
 from flask_login import login_user, logout_user, login_required, current_user
 from db import db, User, Students, Businesses
 from werkzeug.security import generate_password_hash, check_password_hash
+from werkzeug.utils import secure_filename
 
 from forms import LoginForm, StudentRegistrationForm, CompanyRegistrationForm, EditStudentProfile, StudentProfile
 
 bp = Blueprint('auth', __name__)
 
-@bp.route('/register', methods=['POST'])
+@bp.route('/register')
 def register():
     return render_template('register.html')
 
@@ -110,12 +113,31 @@ def edit_student_profile():
 
     form = EditStudentProfile(obj=student_profile)
 
+    
     if form.validate_on_submit():
         student_profile.username = form.username.data.strip()
         student_profile.phone_number = form.phone_number.data.strip()
         student_profile.semester = form.semester.data
         student_profile.linked_in_url = form.linked_in_url.data
         student_profile.bio_text = form.bio_text.data.strip()
+
+# nicht vergessen: https://flask-wtf.readthedocs.io/en/1.2.x/form/ hier infomiert für FileUpload mit WTForms für Avatar und Dokumente
+        avatar_file = form.avatar.data 
+        if avatar_file and hasattr(avatar_file, 'filename') and avatar_file.filename:
+            avatar_name = secure_filename(avatar_file.filename)  # Sicherstellen, dass der Dateiname sicher ist
+            avatar_file.save(os.path.join(
+                current_app.root_path, 'static', 'images', avatar_name 
+            ))  # Speichern der Datei im gewünschten Verzeichnis
+            student_profile.avatar = avatar_name  # Speichern des Avatar-Dateinamens in der Datenbank
+        #wenn zeit ist überlegen ob nicht doch MultipleFileField möglich ist, um mehrere Dokumente hochzuladen
+        documents_file = form.documents.data 
+        #https://stackabuse.com/bytes/check-if-an-object-has-an-attribute-in-python/ wenn man nicht überprüft ob documents_file.filename existiert, kommt es zu einem AttributError, wenn kein Dokument hochgeladen wurde + Rheinfolge von abfragen beachten, sonst kommt auch eine AttrubuteError
+        if documents_file and hasattr(documents_file, 'filename') and documents_file.filename : 
+            documents_name = secure_filename(documents_file.filename)  # Sicherstellen, dass der Dateiname sicher ist
+            documents_file.save(os.path.join(
+                current_app.root_path, 'static', 'documents_upload', documents_name 
+            ))  # Speichern der Datei im gewünschten Verzeichnis
+            student_profile.documents = documents_name  # Speichern des Dokument-Dateinamens in der Datenbank
 
         db.session.commit()
         flash('Profil erfolgreich aktualisiert!', 'success')
