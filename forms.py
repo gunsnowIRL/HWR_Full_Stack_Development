@@ -155,11 +155,11 @@ class jobpostForm(FlaskForm): # Formular für die Erstellung von Stellenanzeigen
         validators=[DataRequired(message="Anforderungen erforderlich")]
     )
         
-        #employmentType = SelectField( #voerst ausgelassen, da tbd
-         #   'Art der Anstellung',
-          #  choices=[( 'Vollzeit'), ( 'Teilzeit'), ( 'Praktikum')],
-         #   validators=[DataRequired(message="Bitte wählen Sie eine Art der Anstellung aus")]
-        #)
+    employmentType = SelectField( #voerst ausgelassen, da tbd
+            'Art der Anstellung',
+            choices=[( 'Pflichtpraktikum'), ( 'frewilliges Praktikum')],
+            validators=[DataRequired(message="Bitte wählen Sie eine Art der Anstellung aus")]
+        )
         
     salary = StringField(
         'Gehalt',
