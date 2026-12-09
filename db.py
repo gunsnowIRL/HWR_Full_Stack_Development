@@ -88,6 +88,7 @@ class JobPosts(db.Model):
     study_program_id = db.Column(db.Integer, db.ForeignKey('study_programs.id'), nullable=False)
     status = db.Column(db.String, nullable=False, default='active') 
     location = db.Column(db.String, nullable=False) 
+    ort = db.Column(db.String(120), nullable=False)
 
     company = db.relationship('Businesses', backref='job_posts')
     study_program = db.relationship('StudyProgram', backref='job_posts')
@@ -147,6 +148,49 @@ def insert_sample():
                        employment_type='Pflichtpraktikum', duration_months=6,
                        company_id=user1.id, study_program_id=wi.id)
     stelle2 = JobPosts(title='Praktikum Marketing', location='Hamburg',
+                       description='Mitarbeit an Social Media Kampagnen.',
+                       requirements='Interesse an Kommunikation.',
+                       employment_type='Pflichtpraktikum', duration_months=3,
+                       company_id=user2.id, study_program_id=bwl.id)
+    db.session.add_all([stelle1, stelle2])
+    db.session.commit()
+
+@click.command('init-db')
+def init_db():
+    db.drop_all()
+    db.create_all()
+    insert_sample()
+    click.echo('DB neu angelegt und mit Testdaten befüllt.')
+#Beispieldatensatz, damit wir nicht jedes Mal die prafi.sqlite löschen müssen, wenn wir die Datenbankstruktur ändern.
+#Kann bei Final Release gelöscht werden, Ausnahme bilden die Datenn für Unternehmen, diese werden ja immer händisch eingegeben in die Datenbank
+
+def insert_sample():
+    wi = StudyProgram(name='Wirtschaftsinformatik')
+    bwl = StudyProgram(name='BWL')
+    db.session.add_all([wi, bwl])
+
+    #Testuser für Unternehmen
+    user1 = User(email='kontakt@muster-gmbh.de', role='company')
+    user1.set_password('test1234')
+    user2 = User(email='jobs@beispiel-ag.de', role='company')
+    user2.set_password('test1234')
+    #Testuser für Studenten
+    user3 = User(email='max@stud.hwr-berlin.de', role='student')
+    user3.set_password('test1234')
+    db.session.add_all([user1, user2, user3])
+    db.session.flush()
+
+    firma1 = Businesses(user_id=user1.id, company_name='Muster GmbH', industry='IT')
+    firma2 = Businesses(user_id=user2.id, company_name='Beispiel AG', industry='Marketing')
+    student1 = Students(user_id=user3.id, username='Max Mustermann', study_program_id=wi.id, semester=4)
+    db.session.add_all([firma1, firma2, student1])
+
+    stelle1 = JobPosts(title='Praktikum Data Analytics', ort='Berlin',
+                       description='Dashboards und Datenanalyse im Vertrieb.',
+                       requirements='Erste Erfahrung mit Excel oder Python.',
+                       employment_type='Pflichtpraktikum', duration_months=6,
+                       company_id=user1.id, study_program_id=wi.id)
+    stelle2 = JobPosts(title='Praktikum Marketing', ort='Hamburg',
                        description='Mitarbeit an Social Media Kampagnen.',
                        requirements='Interesse an Kommunikation.',
                        employment_type='Pflichtpraktikum', duration_months=3,
