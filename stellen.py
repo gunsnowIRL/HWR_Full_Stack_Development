@@ -44,9 +44,10 @@ def api_stellen():
     #return jsonify(STELLEN)
     return jsonify(stellen_filtern(gewaehlte_orte))
 
+#hier holen wir die Daten jetzt aus der DB, statt aus dem Beispieldatensatz
 @bp.route('/api/stellen/<int:stelle_id>')
 def api_stelle(stelle_id):
-    for stelle in STELLEN:
-        if stelle['id'] == stelle_id:
-            return jsonify(stelle)
-    return jsonify({'fehler': 'Stelle nicht gefunden'}), 404
+    stelle = db.session.get(JobPosts, stelle_id)
+    if stelle is None:
+        return jsonify({'fehler': 'Stelle nicht gefunden'}), 404
+    return jsonify(stelle.to_dict())
