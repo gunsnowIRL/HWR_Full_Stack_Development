@@ -1,7 +1,9 @@
 {% extends "base.html" %}
 {% block content %}
-<a href="{{ url_for('stellen_verwalten.stellen_erstellen') }}" class="btn btn-primary mb-3">Neue Stellenanzeige erstellen</a>
-<h2>Aktive Stellenanzeigen</h2>
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Aktive Stellenanzeigen</h2>
+    <a href="{{ url_for('stellen_verwalten.stellen_erstellen') }}" class="btn btn-primary mb-3">Neue Stellenanzeige erstellen</a>
+</div>
 {% if aktive_stellen %}
 <table class="table">
     <thead>
@@ -27,4 +29,37 @@
 {% else %}
 <p>Keine aktiven Stellenanzeigen gefunden.</p>
 {% endif %}
-{%endblock %}
+<h2 class="mt-4 mb-3">Archivierte Stellenanzeigen</h2>
+
+{% if archivierte_stellen %}
+    <table class="table">
+        <thead>
+            <tr>
+                <th scope="col">Titel</th>
+                <th scope="col">Aktionen</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for stelle in archivierte_stellen %}
+                <tr>
+                    <td>{{ stelle.title }}</td>
+                    <td>
+                        <form action="{{ url_for('stellen_verwalten.stellen_wiederherstellen', stellen_id=stelle.id) }}"
+                              method="post"
+                              style="display:inline;">
+
+                            <button type="submit" class="btn btn-success">
+                                Wiederherstellen
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>Keine archivierten Stellenanzeigen gefunden.</p>
+{% endif %}
+
+{% endblock %}

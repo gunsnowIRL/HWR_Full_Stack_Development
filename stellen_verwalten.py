@@ -25,7 +25,7 @@ def meine_stellen():
         'meine_stellen.html',
         aktive_stellen=aktive_stellen,
         archivierte_stellen=archivierte_stellen
-    )
+    )    
     
 @bp.route('/neu', methods=['GET', 'POST'])
 @login_required
@@ -57,10 +57,10 @@ def stellen_erstellen():
         flash('Stellenanzeige erfolgreich erstellt.', 'success')
 
         return redirect(url_for('stellen_verwalten.meine_stellen'))
-
+    print("Formularfehler:", form.errors)
     return render_template('stellen_erstellen.html', form=form)
 
-@bp.route('/int:stellen_id/bearbeiten', methods=['GET', 'POST'])
+@bp.route('/<int:stellen_id>/bearbeiten', methods=['GET', 'POST'])
 @login_required
 def stellen_bearbeiten(stellen_id):
     if current_user.role != 'company':
@@ -85,7 +85,7 @@ def stellen_bearbeiten(stellen_id):
 
     return render_template('stellen_bearbeiten.html', form=form, stellen_id=stellen_id)
 
-@bp.route('/int:stellen_id/archivieren', methods=['POST'])
+@bp.route('/<int:stellen_id>/archivieren', methods=['POST'])
 @login_required
 def stellen_archivieren(stellen_id):
     if current_user.role != 'company':
@@ -98,7 +98,7 @@ def stellen_archivieren(stellen_id):
     
     return redirect(url_for('stellen_verwalten.meine_stellen'))
 
-@bp.route('/int:stellen_id/wiederherstellen', methods=['POST'])
+@bp.route('/<int:stellen_id>/wiederherstellen', methods=['POST'])
 @login_required
 def stellen_wiederherstellen(stellen_id):
     if current_user.role != 'company':
