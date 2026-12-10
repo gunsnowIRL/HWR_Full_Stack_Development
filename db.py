@@ -141,12 +141,12 @@ def insert_sample():
     student1 = Students(user_id=user3.id, username='Max Mustermann', study_program_id=wi.id, semester=4)
     db.session.add_all([firma1, firma2, student1])
 
-    stelle1 = JobPosts(title='Praktikum Data Analytics', ort='Berlin',
+    stelle1 = JobPosts(title='Praktikum Data Analytics', location='Berlin',
                        description='Dashboards und Datenanalyse im Vertrieb.',
                        requirements='Erste Erfahrung mit Excel oder Python.',
                        employment_type='Pflichtpraktikum', duration_months=6,
                        company_id=user1.id, study_program_id=wi.id)
-    stelle2 = JobPosts(title='Praktikum Marketing', ort='Hamburg',
+    stelle2 = JobPosts(title='Praktikum Marketing', location='Hamburg',
                        description='Mitarbeit an Social Media Kampagnen.',
                        requirements='Interesse an Kommunikation.',
                        employment_type='Pflichtpraktikum', duration_months=3,
