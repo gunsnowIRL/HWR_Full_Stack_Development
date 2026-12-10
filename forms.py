@@ -156,6 +156,58 @@ class EditStudentProfile(FlaskForm):
         'Biografie',
         validators=[Length(max=500, message="Biografie darf maximal 500 Zeichen lang sein")]
     )
+
+class CompanyProfile(FlaskForm):
+    company_name = StringField(
+        'Unternehmensname',
+        validators=[DataRequired(message="Unternehmensname ist erforderlich")]
+    )
+
+    industry = StringField(
+        'Branche des Unternehmens',
+        validators=[DataRequired(message="Unternehmensbranche ist erforderlich")]
+    )
+
+    website_url = StringField(
+        'Webseite',
+        validators=[Length(max=500, message="Webseiten-Link darf maximal 500 Zeichen lang sein")]
+    )
+
+    company_description = StringField(
+        'Über das Unternehmen',
+        validators=[Length(max=500,message="Unternehmensbeschreibung darf maximal 500 Zeichen lang sein")]
+    )
+
+    avatar = FileField(
+        'Profilbild',
+        validators=[FileAllowed(['jpg', 'png'], message="Nur JPG- und PNG-Dateien sind erlaubt")]
+    )
+
+class EditCompanyProfile(FlaskForm):
+    company_name = StringField(
+        'Unternehmensname',
+        validators=[DataRequired(message="Unternehmensname ist erforderlich")]
+    )
+
+    industry = StringField(
+        'Branche des Unternehmens',
+        validators=[DataRequired(message="Unternehmensbranche ist erforderlich")]
+    )
+
+    website_url = StringField(
+        'Webseite',
+        validators=[Length(max=500, message="Webseiten-Link darf maximal 500 Zeichen lang sein")]
+    )
+
+    company_description = StringField(
+        'Über das Unternehmen',
+        validators=[Length(max=500,message="Unternehmensbeschreibung darf maximal 500 Zeichen lang sein")]
+    )
+
+    avatar = FileField(
+        'Profilbild',
+        validators=[FileAllowed(['jpg', 'png'], message="Nur JPG- und PNG-Dateien sind erlaubt")]
+    )
     
 class JobPostForm(FlaskForm): # Formular für die Erstellung von Stellenanzeigen
     title = StringField(
