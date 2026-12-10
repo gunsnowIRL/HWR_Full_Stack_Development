@@ -104,7 +104,7 @@ class Applicants(db.Model):
     job_post_id = db.Column(db.Integer, db.ForeignKey('job_posts.id'), nullable=False)
     application_date = db.Column(db.DateTime, default=db.func.current_timestamp())
     status = db.Column(db.String, default='pending')
-    cv_url = db.Column(db.String, nullable=False)
+    cv_url = db.Column(db.String, nullable=True)
 
     student = db.relationship('Students', backref='applications')
     job_post = db.relationship('JobPosts', backref='applicants')
