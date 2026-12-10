@@ -99,6 +99,7 @@ class StudentProfile(FlaskForm):
                       Email(message="Ungültige E-Mail-Adresse")]
     )
 
+
     semester = StringField(
         'Semester',
         validators=[Length(max=10, message="Semester darf maximal 10 Zeichen lang sein")]
