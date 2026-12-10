@@ -66,6 +66,13 @@ class Message(db.Model):
 
 class JobPosts(db.Model):
     __tablename__ = 'job_posts'
+    
+    __table_args__ = (
+        db.CheckConstraint(
+            "status IN ('active', 'archived')",
+            name='check_job_post_status'
+        ),
+    )
 
     id = db.Column(db.Integer, primary_key=True)
     title = db.Column(db.String, nullable=False)
@@ -79,6 +86,8 @@ class JobPosts(db.Model):
     website_link = db.Column(db.String)
     duration_months = db.Column(db.Integer)
     study_program_id = db.Column(db.Integer, db.ForeignKey('study_programs.id'), nullable=False)
+    status = db.Column(db.String, nullable=False, default='active') 
+    location = db.Column(db.String, nullable=False) 
 
     company = db.relationship('Businesses', backref='job_posts')
     study_program = db.relationship('StudyProgram', backref='job_posts')

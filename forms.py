@@ -1,6 +1,6 @@
 from flask_wtf import FlaskForm
-from wtforms import StringField, PasswordField, SubmitField, SelectField, EmailField, ValidationError
-from wtforms.validators import DataRequired, Email, Length, Optional
+from wtforms import StringField, PasswordField, SubmitField, SelectField, EmailField, FloatField, IntegerField, TextAreaField, ValidationError
+from wtforms.validators import DataRequired, NumberRange,  Email, Length, Optional
 from db import User
 
 class StudentRegistrationForm(FlaskForm):
@@ -139,41 +139,42 @@ class EditStudentProfile(FlaskForm):
         validators=[Length(max=500, message="Biografie darf maximal 500 Zeichen lang sein")]
     )
     
-class jobpostForm(FlaskForm): # Formular für die Erstellung von Stellenanzeigen
+class JobPostForm(FlaskForm): # Formular für die Erstellung von Stellenanzeigen
     title = StringField(
         'Titel der Stellenanzeige',
         validators=[DataRequired(message="Titel erforderlich")]
     )
 
-    description = StringField(
+    description = TextAreaField(
         'Beschreibung der Stellenanzeige',
         validators=[DataRequired(message="Beschreibung erforderlich")]
     )
 
-    requirements = StringField(
+    requirements = TextAreaField(
         'Anforderungen an Bewerber',
         validators=[DataRequired(message="Anforderungen erforderlich")]
     )
         
-    employmentType = SelectField( #voerst ausgelassen, da tbd
+    employment_type = SelectField( #voerst ausgelassen, da tbd
             'Art der Anstellung',
-            choices=[( 'Pflichtpraktikum'), ( 'frewilliges Praktikum')],
+            choices=[( 'Pflichtpraktikum'), ( 'Freiwilliges Praktikum')],
             validators=[DataRequired(message="Bitte wählen Sie eine Art der Anstellung aus")]
         )
         
-    salary = StringField(
+    salary = FloatField(
         'Gehalt',
         validators=[Optional()]
     )
         
-    duration_months = StringField(
+    duration_months = IntegerField(
         'Dauer der Anstellung in Monaten',
         validators=[Optional()]
     )   
         
-    study_program_name = SelectField(
-        'Studiengang',
-        validators=[DataRequired(message="Bitte wählen Sie einen Studiengang aus")]
+    study_program_id = SelectField(
+    'Studiengang',
+    coerce=int,
+    validators=[DataRequired(message="Bitte wählen Sie einen Studiengang aus")]
     )
         
     website_link = StringField(
