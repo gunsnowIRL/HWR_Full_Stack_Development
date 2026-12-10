@@ -18,7 +18,7 @@
 <div class="card" style="max-width: 500px;">
 <div class="d-flex align-items-center">
 {% if student.avatar %}
-  <img class="avatar-img m-5" src="{{ url_for('static', filename='images/' + student.avatar) }}" alt="Profilbild" width="50" height="50">
+  <img class="avatar-img m-5" src="{{ url_for('static', filename='images/' + company.avatar) }}" alt="Profilbild" width="50" height="50">
 {% else %}
   <img class="avatar-img m-5" src="https://github.com/mdo.png" alt="mdo" width="50" height="50"> <!--das Bild erstmal als standard-->
 {% endif %}
