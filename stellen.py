@@ -5,9 +5,9 @@ bp = Blueprint('stellen', __name__)
 #Testdaten, um die Business Logik auszutesten. Werden später durch echte Datenbankeinnträge ersetzt.
 STELLEN = [
     {'id': 1, 'titel': 'Praktikum Data Analytics', 'firma': 'Muster GmbH',
-     'ort': 'Berlin', 'beschreibung': 'Dashboards und Datenanalyse im Vertrieb.'},
+     'location': 'Berlin', 'beschreibung': 'Dashboards und Datenanalyse im Vertrieb.'},
     {'id': 2, 'titel': 'Praktikum Marketing', 'firma': 'Beispiel AG',
-     'ort': 'Hamburg', 'beschreibung': 'Mitarbeit an Social-Media-Kampagnen.'},
+     'location': 'Hamburg', 'beschreibung': 'Mitarbeit an Social-Media-Kampagnen.'},
 ]
 
 def stellen_filtern(gewaehlte_orte):
@@ -15,7 +15,7 @@ def stellen_filtern(gewaehlte_orte):
         return STELLEN
     ergebnis = []
     for s in STELLEN:
-        if s['ort'] in gewaehlte_orte:
+        if s['location'] in gewaehlte_orte:
             ergebnis.append(s)
     return ergebnis
 
@@ -23,10 +23,10 @@ def stellen_filtern(gewaehlte_orte):
 def index():
     orte = []
     for s in STELLEN:
-        if s['ort'] not in orte:
-            orte.append(s['ort'])
+        if s['location'] not in orte:
+            orte.append(s['location'])
     orte.sort()
-    gewaehlte_orte = request.args.getlist('ort')
+    gewaehlte_orte = request.args.getlist('location')
     stellen = stellen_filtern(gewaehlte_orte)
     return render_template('index.html', stellen=stellen, orte=orte, gewaehlte_orte=gewaehlte_orte)
 
@@ -39,7 +39,7 @@ def detail(stelle_id):
 
 @bp.route('/api/stellen/')
 def api_stellen():
-    gewaehlte_orte = request.args.getlist('ort')
+    gewaehlte_orte = request.args.getlist('location')
     #return jsonify(STELLEN)
     return jsonify(stellen_filtern(gewaehlte_orte))
 

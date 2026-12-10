@@ -1,4 +1,6 @@
 from flask_wtf import FlaskForm
+from wtforms import StringField, PasswordField, SubmitField, SelectField, EmailField, FloatField, IntegerField, TextAreaField, ValidationError
+from wtforms.validators import DataRequired, NumberRange,  Email, Length, Optional
 from flask_wtf.file import FileField, FileAllowed
 from wtforms import StringField, PasswordField, SubmitField, SelectField, EmailField, ValidationError
 from wtforms.validators import DataRequired, Email, Length, Optional
@@ -154,3 +156,53 @@ class EditStudentProfile(FlaskForm):
         'Biografie',
         validators=[Length(max=500, message="Biografie darf maximal 500 Zeichen lang sein")]
     )
+    
+class JobPostForm(FlaskForm): # Formular für die Erstellung von Stellenanzeigen
+    title = StringField(
+        'Titel der Stellenanzeige',
+        validators=[DataRequired(message="Titel erforderlich")]
+    )
+
+    description = TextAreaField(
+        'Beschreibung der Stellenanzeige',
+        validators=[DataRequired(message="Beschreibung erforderlich")]
+    )
+
+    requirements = TextAreaField(
+        'Anforderungen an Bewerber',
+        validators=[DataRequired(message="Anforderungen erforderlich")]
+    )
+        
+    employment_type = SelectField( #voerst ausgelassen, da tbd
+            'Art der Anstellung',
+            choices=[( 'Pflichtpraktikum'), ( 'Freiwilliges Praktikum')],
+            validators=[DataRequired(message="Bitte wählen Sie eine Art der Anstellung aus")]
+        )
+        
+    salary = FloatField(
+        'Gehalt',
+        validators=[Optional()]
+    )
+        
+    duration_months = IntegerField(
+        'Dauer der Anstellung in Monaten',
+        validators=[Optional()]
+    )   
+        
+    study_program_id = SelectField(
+    'Studiengang',
+    coerce=int,
+    validators=[DataRequired(message="Bitte wählen Sie einen Studiengang aus")]
+    )
+        
+    website_link = StringField(
+        'Link zur Stellenanzeige',
+        validators=[Optional()]
+    )
+        
+    location = StringField(
+        'Ort der Anstellung',
+        validators=[DataRequired(message="Ort erforderlich")]
+    )
+        
+    submit_bttn = SubmitField('Stellenanzeige erstellen')
