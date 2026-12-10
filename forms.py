@@ -1,4 +1,6 @@
 from flask_wtf import FlaskForm
+from wtforms import StringField, PasswordField, SubmitField, SelectField, EmailField, FloatField, IntegerField, TextAreaField, ValidationError
+from wtforms.validators import DataRequired, NumberRange,  Email, Length, Optional
 from flask_wtf.file import FileField, FileAllowed
 from wtforms import StringField, PasswordField, SubmitField, SelectField, EmailField, ValidationError
 from wtforms.validators import DataRequired, Email, Length, Optional
@@ -99,7 +101,6 @@ class StudentProfile(FlaskForm):
                       Email(message="Ungültige E-Mail-Adresse")]
     )
 
-
     semester = StringField(
         'Semester',
         validators=[Length(max=10, message="Semester darf maximal 10 Zeichen lang sein")]
@@ -148,62 +149,60 @@ class EditStudentProfile(FlaskForm):
 
     linked_in_url = StringField(
         'LinkedIn-Profil',
-        validators=[Length(max=500, message="LinkedIn-Profil-Link darf maximal 500 Zeichen lang sein")]
+        validators=[Length(max=500, message="LinkedIn-Profil darf maximal 500 Zeichen lang sein")]
     )
 
     bio_text = StringField(
         'Biografie',
         validators=[Length(max=500, message="Biografie darf maximal 500 Zeichen lang sein")]
     )
-
-class CompanyProfile(FlaskForm):
-    company_name = StringField(
-        'Unternehmensname',
-        validators=[DataRequired(message="Unternehmensname ist erforderlich")]
+    
+class JobPostForm(FlaskForm): # Formular für die Erstellung von Stellenanzeigen
+    title = StringField(
+        'Titel der Stellenanzeige',
+        validators=[DataRequired(message="Titel erforderlich")]
     )
 
-    industry = StringField(
-        'Branche des Unternehmens',
-        validators=[DataRequired(message="Unternehmensbranche ist erforderlich")]
+    description = TextAreaField(
+        'Beschreibung der Stellenanzeige',
+        validators=[DataRequired(message="Beschreibung erforderlich")]
     )
 
-    website_url = StringField(
-        'Webseite',
-        validators=[Length(max=500, message="Webseiten-Link darf maximal 500 Zeichen lang sein")]
+    requirements = TextAreaField(
+        'Anforderungen an Bewerber',
+        validators=[DataRequired(message="Anforderungen erforderlich")]
     )
-
-    company_description = StringField(
-        'Über das Unternehmen',
-        validators=[Length(max=500,message="Unternehmensbeschreibung darf maximal 500 Zeichen lang sein")]
+        
+    employment_type = SelectField( #voerst ausgelassen, da tbd
+            'Art der Anstellung',
+            choices=[( 'Pflichtpraktikum'), ( 'Freiwilliges Praktikum')],
+            validators=[DataRequired(message="Bitte wählen Sie eine Art der Anstellung aus")]
+        )
+        
+    salary = FloatField(
+        'Gehalt',
+        validators=[Optional()]
     )
-
-    avatar = FileField(
-        'Profilbild',
-        validators=[FileAllowed(['jpg', 'png'], message="Nur JPG- und PNG-Dateien sind erlaubt")]
+        
+    duration_months = IntegerField(
+        'Dauer der Anstellung in Monaten',
+        validators=[Optional()]
+    )   
+        
+    study_program_id = SelectField(
+    'Studiengang',
+    coerce=int,
+    validators=[DataRequired(message="Bitte wählen Sie einen Studiengang aus")]
     )
-
-class EditCompanyProfile(FlaskForm):
-    company_name = StringField(
-        'Unternehmensname',
-        validators=[DataRequired(message="Unternehmensname ist erforderlich")]
+        
+    website_link = StringField(
+        'Link zur Stellenanzeige',
+        validators=[Optional()]
     )
-
-    industry = StringField(
-        'Branche des Unternehmens',
-        validators=[DataRequired(message="Unternehmensbranche ist erforderlich")]
+        
+    location = StringField(
+        'Ort der Anstellung',
+        validators=[DataRequired(message="Ort erforderlich")]
     )
-
-    website_url = StringField(
-        'Webseite',
-        validators=[Length(max=500, message="Webseiten-Link darf maximal 500 Zeichen lang sein")]
-    )
-
-    company_description = StringField(
-        'Über das Unternehmen',
-        validators=[Length(max=500,message="Unternehmensbeschreibung darf maximal 500 Zeichen lang sein")]
-    )
-
-    avatar = FileField(
-        'Profilbild',
-        validators=[FileAllowed(['jpg', 'png'], message="Nur JPG- und PNG-Dateien sind erlaubt")]
-    )
+        
+    submit_bttn = SubmitField('Stellenanzeige erstellen')
