@@ -3,6 +3,7 @@ from flask_wtf.file import FileField, FileAllowed
 from wtforms import StringField, PasswordField, SubmitField, SelectField, EmailField, ValidationError
 from wtforms.validators import DataRequired, Email, Length, Optional
 from db import User
+from wtforms import HiddenField
 
 class StudentRegistrationForm(FlaskForm):
     email = EmailField(
@@ -154,3 +155,10 @@ class EditStudentProfile(FlaskForm):
         'Biografie',
         validators=[Length(max=500, message="Biografie darf maximal 500 Zeichen lang sein")]
     )
+
+class ApplyForm(FlaskForm):
+    submit_bttn = SubmitField('Bewerbung absenden')
+
+class ChangeStatusForm(FlaskForm):
+    status = HiddenField()
+
