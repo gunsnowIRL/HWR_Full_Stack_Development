@@ -7,7 +7,7 @@ bp = Blueprint('stellen_verwalten', __name__, url_prefix='/unternehmen/stellen')
 
 @bp.route('/')
 @login_required
-def meine_anzeigen():
+def meine_stellen():
     if current_user.role != 'company':
         abort(403)
 
@@ -22,7 +22,7 @@ def meine_anzeigen():
     ).all()
 
     return render_template(
-        'meine_anzeigen.html',
+        'meine_stellen.html',
         aktive_stellen=aktive_stellen,
         archivierte_stellen=archivierte_stellen
     )
@@ -56,11 +56,11 @@ def stellen_erstellen():
 
         flash('Stellenanzeige erfolgreich erstellt.', 'success')
 
-        return redirect(url_for('stellen_verwalten.meine_anzeigen'))
+        return redirect(url_for('stellen_verwalten.meine_stellen'))
 
     return render_template('stellen_erstellen.html', form=form)
 
-@bp.route('/<int:stellen_id>/bearbeiten', methods=['GET', 'POST'])
+@bp.route('/int:stellen_id/bearbeiten', methods=['GET', 'POST'])
 @login_required
 def stellen_bearbeiten(stellen_id):
     if current_user.role != 'company':
@@ -81,11 +81,11 @@ def stellen_bearbeiten(stellen_id):
         stelle.website_link = form.website_link.data
         db.session.commit()
         flash('Stellenanzeige erfolgreich aktualisiert.', 'success')
-        return redirect(url_for('stellen_verwalten.meine_anzeigen'))
+        return redirect(url_for('stellen_verwalten.meine_stellen'))
 
     return render_template('stellen_bearbeiten.html', form=form, stellen_id=stellen_id)
 
-@bp.route('/<int:stellen_id>/archivieren', methods=['POST'])
+@bp.route('/int:stellen_id/archivieren', methods=['POST'])
 @login_required
 def stellen_archivieren(stellen_id):
     if current_user.role != 'company':
@@ -96,9 +96,9 @@ def stellen_archivieren(stellen_id):
     
     flash('Stellenanzeige erfolgreich archiviert.', 'success')
     
-    return redirect(url_for('stellen_verwalten.meine_anzeigen'))
+    return redirect(url_for('stellen_verwalten.meine_stellen'))
 
-@bp.route('/<int:stellen_id>/wiederherstellen', methods=['POST'])
+@bp.route('/int:stellen_id/wiederherstellen', methods=['POST'])
 @login_required
 def stellen_wiederherstellen(stellen_id):
     if current_user.role != 'company':
@@ -109,4 +109,4 @@ def stellen_wiederherstellen(stellen_id):
     
     flash('Stellenanzeige erfolgreich wiederhergestellt.', 'success')
     
-    return redirect(url_for('stellen_verwalten.meine_anzeigen'))
+    return redirect(url_for('stellen_verwalten.meine_stellen'))
