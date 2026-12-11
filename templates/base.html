@@ -33,7 +33,13 @@
                 href="{{ url_for('stellen.index') }}">Startseite</a>
               <a class="nav-link" href="#">Gespeichert</a>
               <a class="nav-link" href="#">Nachrichten</a>
+              <!-- hier ähnliche logik eingebaut mit if, wie bei profiles company und students bei den avatars;
+               mir ist während des "testens" der seite aufgefallen, dass ich in der Navbar für profil NUR Studenten Profil verlinkt habe, muss aber nach rolle geprcft werden-->
+              {%if current_user.role=="student"%}
               <a class="nav-link" href="{{ url_for('auth.student_profile') }}">Profil</a>
+              {%elif current_user.role == "company"%}
+               <a class="nav-link" href="{{ url_for('auth.company_profile') }}">Profil</a>
+              {%endif%}
               <a class="nav-link" href="{{ url_for('auth.logout') }}">Logout</a>
             </div>
             <form class="d-flex ms-auto" role="search">

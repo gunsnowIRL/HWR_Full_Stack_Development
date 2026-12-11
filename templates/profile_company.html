@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{%block content%}
+{%with messages = get_flashed_messages(with_categories=true)%}
+{%if messages%}
+<div class="alert alert-danger" role="alert">
+  <ul class="mb-0">
+    {%for category, message in messages%}
+    <li>{{ message }}</li>
+    {%endfor%}
+  </ul>
+</div>
+{%endif%}
+{%endwith%}
+
+<div class="mx-auto mt-4 p-5" style="max-width: 600px;">
+<h2 class="text-center mb-10">Mein Unternehmensprofil</h2>
+
+<div class="card" style="max-width: 500px;">
+<div class="d-flex align-items-center">
+{% if company.avatar %}
+  <img class="avatar-img m-5" src="{{ url_for('static', filename='images/' + company.avatar) }}" alt="Profilbild" width="50" height="50">
+{% else %}
+  <img class="avatar-img m-5" src="https://github.com/mdo.png" alt="mdo" width="50" height="50"> <!--das Bild erstmal als standard-->
+{% endif %}
+  <h4 class="card-title m-5">{{ company.company_name }}</h4>
+  </div>
+  <p class="m-1"> <b>Branche:</b>{{ company.industry }} </p>
+  <p class="m-1"> <b>Webseite:</b> {{ company.website_url }} </p>
+
+  <hr>
+
+  <h5>Über das Unternehmen</h5>
+    <p class="card-text">{{ company.company_description }}</p>
+    <a class="btn-outline theme-danger m-3" href="{{ url_for('auth.edit_company_profile') }}">Profil bearbeiten</a>
+    </div>
+  
+{% endblock %}

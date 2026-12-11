@@ -27,7 +27,7 @@
   <p class="m-1"> <b>Telefonnummer:</b> {{ student.phone_number }} </p>
   <p class="m-1"> <b>E-Mail:</b>{{ current_user.email }} </p>
   <p class="m-1"> <b>LinkedIn:</b> {{ student.linked_in_url }} </p>
-  <p class="m-1"> <b>Studiengang:</b> {{ student.study_program }} </p>
+  <p class="m-1"> <b>Studiengang:</b> {{ student.study_program.name if student.study_program else 'Noch nicht angegeben'}} </p>
   <p class="m-1"> <b>Semester:</b> {{ student.semester }} </p>
   <p class="m-1"> <b>Lebenslauf:</b> {{ student.documents }} </p>
 
