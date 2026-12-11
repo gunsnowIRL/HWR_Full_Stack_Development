@@ -9,22 +9,18 @@
         <h5 class="drawer-title" id="invokerDrawerLabel">Filter</h5>
         <button type="button" class="btn-close" commandfor="invokerDrawer" command="close" aria-label="Close"></button>
       </div>
-      <!-- hier wurden drei checkboxes erstellt nur als beispiel, bitte später löschen und im backend anpassen: je nach ancklicken des Filters soll die Liste der Praktikumsplätze angepasst werden -->
-      <div class="form-field ms-5">
-        <input type="checkbox" id="checkLabel1" class="check" />
-        <label for="checkLabel1">Beispiel Filter 1</label>
-      </div>
-      <div class="form-field ms-5">
-        <input type="checkbox" id="checkLabel2" class="check" />
-        <label for="checkLabel2">Beispiel Filter 2</label>
-      </div>
-      <div class="form-field ms-5">
-        <input type="checkbox" id="checkLabel3" class="check" />
-        <label for="checkLabel3">Beispiel Filter 3</label>
-      </div>
-      <button class="btn-outline shadow-lg p-3 rounded theme-danger  btn-lg m-7" type="submit">Praktika filtern</button>
-      </dialog>
-  </div>
+      <form method="get" action="{{ url_for('stellen.index') }}">
+        {% for ort in orte %}
+        <div class="form-field ms-5">
+          <input type="checkbox" id="ort-{{ loop.index }}" class="check" name="location" value="{{ ort }}"
+            {% if ort in gewaehlte_orte %}checked{% endif %} />
+          <label for="ort-{{ loop.index }}">{{ ort }}</label>
+        </div>
+        {% endfor %}
+        <button class="btn-outline shadow-lg p-3 rounded theme-danger btn-lg m-7" type="submit">Praktika filtern</button>
+        <a class="ms-5" href="{{ url_for('stellen.index') }}">Filter zurücksetzen</a>
+      </form>
+    </dialog>
   
   <!-- hier wurden drei cards erstellt nur als beispiel, bitte löschen und im backend anpassen: jeder neue Praktikumsplatz soll eine neue card bekommen, die dann mit den Daten aus der Datenbank gefüllt wird -->
   {% for stelle in stellen %}
