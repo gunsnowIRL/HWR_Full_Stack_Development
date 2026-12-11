@@ -2,7 +2,7 @@ import os
 
 from flask import (Blueprint, current_app, render_template, redirect, url_for, flash, request)
 from flask_login import login_user, logout_user, login_required, current_user
-from db import db, User, Students, Businesses
+from db import db, User, Students, Businesses, StudyProgram
 from werkzeug.security import generate_password_hash, check_password_hash
 from werkzeug.utils import secure_filename
 
@@ -121,14 +121,16 @@ def edit_student_profile():
         return redirect(url_for('stellen.index'))  # Redirect to the index page or any other appropriate page
 
     form = EditStudentProfile(obj=student_profile)
-
+    form.study_program_id.choices = [(sp.id, sp.name) for sp in StudyProgram.query.all()]
     
     if form.validate_on_submit():
         student_profile.username = form.username.data.strip()
         student_profile.phone_number = form.phone_number.data.strip()
+        student_profile.study_program_id = form.study_program_id.data if form.study_program_id.data != 0 else None
         student_profile.semester = form.semester.data
         student_profile.linked_in_url = form.linked_in_url.data
         student_profile.bio_text = form.bio_text.data.strip()
+        
 
 # nicht vergessen: https://flask-wtf.readthedocs.io/en/1.2.x/form/ hier infomiert für FileUpload mit WTForms für Avatar und Dokumente
         avatar_file = form.avatar.data 

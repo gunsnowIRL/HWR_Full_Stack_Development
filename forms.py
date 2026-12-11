@@ -24,12 +24,7 @@ class StudentRegistrationForm(FlaskForm):
         validators=[DataRequired(message="Vor- und Nachname ist erforderlich")]
     )
     
-    #study_program_id = SelectField(
-    #   'Studiengang',
-    #    coerce=int, 
-    #    validators=[DataRequired(message="Bitte wählen Sie einen Studiengang aus")]
-    #)
-    #submit_bttn = SubmitField('Registrieren')
+    submit_bttn = SubmitField('Registrieren')
 
     def validate_email(self, email):
         email=email.data.strip()
@@ -83,12 +78,6 @@ class StudentProfile(FlaskForm):
         'Vor- und Nachname',
         validators=[DataRequired(message="Vor- und Nachname ist erforderlich")]
     )
-        
-    study_program_id = SelectField(
-        'Studiengang',
-        coerce=int, 
-        validators=[DataRequired(message="Bitte wählen Sie einen Studiengang aus")]
-    )
 
     phone_number = StringField(
         'Telefonnummer',
@@ -100,6 +89,12 @@ class StudentProfile(FlaskForm):
         validators = [DataRequired(message="E-Mail-Adresse ist erforderlich"), 
                       Email(message="Ungültige E-Mail-Adresse")]
     )
+
+    study_program_id = SelectField(
+           'Studiengang',
+            coerce=int, 
+            validators=[DataRequired(message="Bitte wählen Sie einen Studiengang aus")]
+        )
 
     semester = StringField(
         'Semester',
@@ -125,6 +120,12 @@ class EditStudentProfile(FlaskForm):
     username = StringField(
         'Vor- und Nachname',
         validators=[DataRequired(message="Vor- und Nachname ist erforderlich")]
+    )
+
+    study_program_id = SelectField(
+        'Studiengang',
+        coerce=int, 
+        validators=[DataRequired(message="Bitte wählen Sie einen Studiengang aus")]
     )
     
     phone_number = StringField(
