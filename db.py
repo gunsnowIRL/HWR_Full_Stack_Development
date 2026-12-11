@@ -84,6 +84,16 @@ class JobPosts(db.Model):
     
     company = db.relationship('Businesses', backref='job_posts')
     study_program = db.relationship('StudyProgram', backref='job_posts')
+
+#Umwandlung der Objekte in ein Dictionary, HSON kann DB-Objekte nicht direkt verwenden
+    def to_dict(self):
+        return {
+            'id': self.id,
+            'title': self.title,
+            'company': self.company.company_name,
+            'location': self.location,
+            'description': self.description,
+        }
     
     
 class LikedJobPosts(db.Model):
