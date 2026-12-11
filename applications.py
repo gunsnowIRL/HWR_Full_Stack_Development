@@ -26,7 +26,7 @@ def apply(job_post_id):
         abort(403)
 
     job_post = db.session.get(JobPosts, job_post_id)
-    if not job_post:
+    if not job_post or job_post.status != 'active':
         abort(404)
 
     student_profile = Students.query.filter_by(user_id=current_user.id).first()
@@ -116,7 +116,7 @@ def change_status(application_id):
             db.session.commit()
             flash('Status geändert: ' + STATUS_LABELS[new_status] + '.', 'success')
         else: 
-          flash ('Ungültiger Satuswechsel.', 'danger')
+          flash ('Ungültiger Statuswechsel.', 'danger')
     else:
         flash('Der Status konnte nicht geändert werden.', 'danger')
 
