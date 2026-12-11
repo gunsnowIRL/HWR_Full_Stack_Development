@@ -3,29 +3,22 @@ from db import db, JobPosts
 
 bp = Blueprint('stellen', __name__)
 
-#Testdaten, um die Business Logik auszutesten. Werden später durch echte Datenbankeinnträge ersetzt.
-STELLEN = [
-    {'id': 1, 'titel': 'Praktikum Fotografie', 'firma': 'Test GmbH',
-     'ort': 'Berlin', 'beschreibung': 'Probieren von Proben.'},
-    {'id': 2, 'titel': 'Praktikum Modelling', 'firma': 'RateMal AG',
-     'ort': 'Hamburg', 'beschreibung': 'Testen von Tests.'},
-]
-
 def stellen_filtern(gewaehlte_orte):
+    alle = db.session.execute(db.select(JobPosts)).scalars().all()
     if not gewaehlte_orte:
-        return STELLEN
+        return alle
     ergebnis = []
-    for s in STELLEN:
-        if s['ort'] in gewaehlte_orte:
+    for s in alle:
+        if s.ort in gewaehlte_orte:
             ergebnis.append(s)
     return ergebnis
 
 @bp.route('/')
 def index():
     orte = []
-    for s in STELLEN:
-        if s['ort'] not in orte:
-            orte.append(s['ort'])
+    for s in stellen_filtern([]):
+        if s.ort not in orte:
+            orte.append(s.ort)
     orte.sort()
     gewaehlte_orte = request.args.getlist('ort')
     stellen = stellen_filtern(gewaehlte_orte)
@@ -42,7 +35,7 @@ def detail(stelle_id):
 def api_stellen():
     gewaehlte_orte = request.args.getlist('ort')
     #return jsonify(STELLEN)
-    return jsonify(stellen_filtern(gewaehlte_orte))
+    return jsonify([s.to_dict() for s in stellen_filtern(gewaehlte_orte)])
 
 #hier holen wir die Daten jetzt aus der DB, statt aus dem Beispieldatensatz
 @bp.route('/api/stellen/<int:stelle_id>')
