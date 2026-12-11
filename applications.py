@@ -38,6 +38,10 @@ def apply(job_post_id):
         flash('Sie haben sich bereits auf diese Stelle beworben.', 'warning')
         return redirect(url_for('applications.my_applications'))
 
+    if not student_profile.documents:
+        flash('Bitte laden Sie zuerst Ihren Lebenslauf hoch.', 'warning')
+        return redirect(url_for('auth.edit_student_profile'))
+
     form = ApplyForm()
     if form.validate_on_submit():
         new_application = Applicants(
