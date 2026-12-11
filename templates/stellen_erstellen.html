@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Neue Stellenanzeige erstellen</h2>
+</div>
+<form action="{{ url_for('stellen_verwalten.stellen_erstellen') }}" method="post">
+ {{ form.hidden_tag() }}
+    <div class="mb-3">
+        <label for="title" class="form-label">Titel</label>
+        <input type="text" class="form-control" id="title" name="title" required>
+    </div>
+    <div class="mb-3">
+        <label for="description" class="form-label">Beschreibung</label>
+        <textarea class="form-control" id="description" name="description" rows="5" required></textarea>
+    </div>
+    <div class="mb-3">
+        <label for="requirements" class="form-label">Anforderungen</label>
+        <textarea class="form-control" id="requirements" name="requirements" rows="5" required></textarea>
+    </div>
+    <div class="mb-3">
+        <label for="employment_type" class="form-label">Beschäftigungsart</label>
+            {{ form.employment_type(class="form-select") }}
+    </div>
+    <div class="mb-3">
+        <label for="salary" class="form-label">Gehalt in EUR</label>
+        <input type="text" class="form-control" id="salary" name="salary" required>
+    </div>
+
+    <div class="mb-3">
+        <label for="duration_months" class="form-label">Dauer in Monaten</label>
+        <input type="number" class="form-control" id="duration_months" name="duration_months" required>
+    </div>
+
+    <div class="mb-3">
+    <label for="study_program_id" class="form-label">Studiengang</label>
+    {{ form.study_program_id(class="form-select") }}
+</div>
+    <div class="mb-3">
+        <label for="website_link" class="form-label">Website Link</label>
+        <input type="url" class="form-control" id="website_link" name="website_link">
+    </div>
+    <div class="mb-3">
+        <label for="location" class="form-label">Standort</label>
+        <input type="text" class="form-control" id="location" name="location" required>
+    </div>
+
+   <div class="mb-3">
+    <button type="submit" class="btn btn-primary">
+        Stellenanzeige erstellen
+    </button>
+</div>
+</form>
+{%endblock %}

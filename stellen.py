@@ -9,7 +9,7 @@ def stellen_filtern(gewaehlte_orte):
         return alle
     ergebnis = []
     for s in alle:
-        if s.ort in gewaehlte_orte:
+        if s.location in gewaehlte_orte:
             ergebnis.append(s)
     return ergebnis
 
@@ -17,10 +17,10 @@ def stellen_filtern(gewaehlte_orte):
 def index():
     orte = []
     for s in stellen_filtern([]):
-        if s.ort not in orte:
-            orte.append(s.ort)
+        if s.location not in orte:
+            orte.append(s.location)
     orte.sort()
-    gewaehlte_orte = request.args.getlist('ort')
+    gewaehlte_orte = request.args.getlist('location')
     stellen = stellen_filtern(gewaehlte_orte)
     return render_template('index.html', stellen=stellen, orte=orte, gewaehlte_orte=gewaehlte_orte)
 
@@ -33,8 +33,7 @@ def detail(stelle_id):
 
 @bp.route('/api/stellen/')
 def api_stellen():
-    gewaehlte_orte = request.args.getlist('ort')
-    #return jsonify(STELLEN)
+    gewaehlte_orte = request.args.getlist('location')
     return jsonify([s.to_dict() for s in stellen_filtern(gewaehlte_orte)])
 
 #hier holen wir die Daten jetzt aus der DB, statt aus dem Beispieldatensatz

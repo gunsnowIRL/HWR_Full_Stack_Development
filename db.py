@@ -79,8 +79,9 @@ class JobPosts(db.Model):
     website_link = db.Column(db.String)
     duration_months = db.Column(db.Integer)
     study_program_id = db.Column(db.Integer, db.ForeignKey('study_programs.id'), nullable=False)
-    ort = db.Column(db.String(120), nullable=False)
-
+    location = db.Column(db.String(120), nullable=False)
+    status = db.Column(db.String, default='active')  
+    
     company = db.relationship('Businesses', backref='job_posts')
     study_program = db.relationship('StudyProgram', backref='job_posts')
 
@@ -90,7 +91,7 @@ class JobPosts(db.Model):
             'id': self.id,
             'title': self.title,
             'company': self.company.company_name,
-            'ort': self.ort,
+            'location': self.location,
             'description': self.description,
         }
     
@@ -143,13 +144,13 @@ def insert_sample():
     student1 = Students(user_id=user3.id, username='Max Mustermann', study_program_id=wi.id, semester=4)
     db.session.add_all([firma1, firma2, student1])
 
-    stelle1 = JobPosts(title='Praktikum Data Analytics', ort='Berlin',
-                       description='Dings, hier, Kaffeekochen',
+    stelle1 = JobPosts(title='Praktikum Data Analytics', location='Berlin',
+                       description='Dashboards und Datenanalyse im Vertrieb.',
                        requirements='Erste Erfahrung mit Excel oder Python.',
                        employment_type='Pflichtpraktikum', duration_months=6,
                        company_id=user1.id, study_program_id=wi.id)
-    stelle2 = JobPosts(title='Praktikum Marketing', ort='Hamburg',
-                       description='Vielleicht kannste hin und wieder mal Aktenschubsen.',
+    stelle2 = JobPosts(title='Praktikum Marketing', location='Hamburg',
+                       description='Mitarbeit an Social Media Kampagnen.',
                        requirements='Interesse an Kommunikation.',
                        employment_type='Pflichtpraktikum', duration_months=3,
                        company_id=user2.id, study_program_id=bwl.id)
