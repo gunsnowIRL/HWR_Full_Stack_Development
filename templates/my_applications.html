@@ -1,0 +1,49 @@
+{% extends "base.html"%}
+{% block content %}
+<div class="container my-4">
+    <h2>Meine Bewerbungen</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    {% for category, message in messages %}
+    <div class="alert alert-{{ category }}">{{ message  }}</div>
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    {% if entries %}
+    <table class="table mt-3">
+        <thead>
+            <tr>
+                <th>Stelle</th>
+                <th>Unternehmen</th>
+                <th>Beworben am</th>
+                <th>Status</th>
+                <th>Kontakt</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for entry in entries %}
+            <tr>
+                <td>{{ entry.application.job_post.title }}</td>
+                <td>{{ entry.application.job_post.company.company_name }}</td>
+                <td>{{ entry.application.application_date.strftime('%d.%m.%Y') }}</td>
+                <td>{{ status_labels[entry.application.status] }}</td>
+                <td>
+                    {% if entry.application.status == 'invited' %}
+                    <a href="mailto:{{ entry.company_email }}" id="btn-company-contact-{{ entry.application.id }}">E-Mail schreiben</a>
+                    {% else %}
+                    
+                    {% endif %}
+            
+                </td>
+            </tr>
+            {%endfor%}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="mt-3">Sie haben sich noch auf keine Stelle beworben.</p>
+    {% endif %}
+    </div>
+    {% endblock %}
+
