@@ -3,7 +3,7 @@
 <div class="container my-4">
   <a href="{{ url_for('stellen.index') }}">← Zurück zur Übersicht</a>
   <h2 class="mt-3">{{ stelle.titel }}</h2>
-  <p class="fg-3">{{ stelle.firma }} , {{ stelle.ort }}</p>
+  <p class="fg-3">{{ stelle.firma }} , {{ stelle.location }}</p>
   <p>{{ stelle.beschreibung }}</p>
 </div>
 {% endblock %}

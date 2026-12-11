@@ -23,10 +23,17 @@ def create_app():
         db.create_all()
 
     # Blueprints importieren und registrieren
+    from applications import bp as applications_bp
+    app.register_blueprint(applications_bp)
     from stellen import bp as stellen_bp
     from auth import bp as auth_bp
     app.register_blueprint(auth_bp)
     app.register_blueprint(stellen_bp)
+    
+    from stellen_verwalten import bp as stellen_verwalten_bp
+    app.register_blueprint(stellen_verwalten_bp)
+    
+    
 
    # @app.route('/')
    # def index():
