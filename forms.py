@@ -25,12 +25,7 @@ class StudentRegistrationForm(FlaskForm):
         validators=[DataRequired(message="Vor- und Nachname ist erforderlich")]
     )
     
-    #study_program_id = SelectField(
-    #   'Studiengang',
-    #    coerce=int, 
-    #    validators=[DataRequired(message="Bitte wählen Sie einen Studiengang aus")]
-    #)
-    #submit_bttn = SubmitField('Registrieren')
+    submit_bttn = SubmitField('Registrieren')
 
     def validate_email(self, email):
         email=email.data.strip()
@@ -84,12 +79,6 @@ class StudentProfile(FlaskForm):
         'Vor- und Nachname',
         validators=[DataRequired(message="Vor- und Nachname ist erforderlich")]
     )
-        
-    study_program_id = SelectField(
-        'Studiengang',
-        coerce=int, 
-        validators=[DataRequired(message="Bitte wählen Sie einen Studiengang aus")]
-    )
 
     phone_number = StringField(
         'Telefonnummer',
@@ -101,6 +90,12 @@ class StudentProfile(FlaskForm):
         validators = [DataRequired(message="E-Mail-Adresse ist erforderlich"), 
                       Email(message="Ungültige E-Mail-Adresse")]
     )
+
+    study_program_id = SelectField(
+           'Studiengang',
+            coerce=int, 
+            validators=[DataRequired(message="Bitte wählen Sie einen Studiengang aus")]
+        )
 
     semester = StringField(
         'Semester',
@@ -126,6 +121,12 @@ class EditStudentProfile(FlaskForm):
     username = StringField(
         'Vor- und Nachname',
         validators=[DataRequired(message="Vor- und Nachname ist erforderlich")]
+    )
+
+    study_program_id = SelectField(
+        'Studiengang',
+        coerce=int, 
+        validators=[DataRequired(message="Bitte wählen Sie einen Studiengang aus")]
     )
     
     phone_number = StringField(
@@ -164,6 +165,57 @@ class ApplyForm(FlaskForm):
 class ChangeStatusForm(FlaskForm):
     status = HiddenField()
 
+class CompanyProfile(FlaskForm):
+    company_name = StringField(
+        'Unternehmensname',
+        validators=[DataRequired(message="Unternehmensname ist erforderlich")]
+    )
+
+    industry = StringField(
+        'Branche des Unternehmens',
+        validators=[DataRequired(message="Unternehmensbranche ist erforderlich")]
+    )
+
+    website_url = StringField(
+        'Webseite',
+        validators=[Length(max=500, message="Webseiten-Link darf maximal 500 Zeichen lang sein")]
+    )
+
+    company_description = StringField(
+        'Über das Unternehmen',
+        validators=[Length(max=500,message="Unternehmensbeschreibung darf maximal 500 Zeichen lang sein")]
+    )
+
+    avatar = FileField(
+        'Profilbild',
+        validators=[FileAllowed(['jpg', 'png'], message="Nur JPG- und PNG-Dateien sind erlaubt")]
+    )
+
+class EditCompanyProfile(FlaskForm):
+    company_name = StringField(
+        'Unternehmensname',
+        validators=[DataRequired(message="Unternehmensname ist erforderlich")]
+    )
+
+    industry = StringField(
+        'Branche des Unternehmens',
+        validators=[DataRequired(message="Unternehmensbranche ist erforderlich")]
+    )
+
+    website_url = StringField(
+        'Webseite',
+        validators=[Length(max=500, message="Webseiten-Link darf maximal 500 Zeichen lang sein")]
+    )
+
+    company_description = StringField(
+        'Über das Unternehmen',
+        validators=[Length(max=500,message="Unternehmensbeschreibung darf maximal 500 Zeichen lang sein")]
+    )
+
+    avatar = FileField(
+        'Profilbild',
+        validators=[FileAllowed(['jpg', 'png'], message="Nur JPG- und PNG-Dateien sind erlaubt")]
+    )
     
 class JobPostForm(FlaskForm): # Formular für die Erstellung von Stellenanzeigen
     title = StringField(

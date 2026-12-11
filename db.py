@@ -39,6 +39,8 @@ class Students(db.Model):
     bio_text=db.Column(db.String(500), nullable=True) 
     avatar=db.Column(db.String(500), nullable=True) 
     documents=db.Column(db.String(500), nullable=True) #--> versuche es so zu implemnentieren, dass man mehrere Dokumente hochladen kann
+
+    study_program = db.relationship('StudyProgram', backref='student_profiles')
     
 class Businesses(db.Model):
     __tablename__ = 'company_profiles'

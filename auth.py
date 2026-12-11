@@ -2,11 +2,11 @@ import os
 
 from flask import (Blueprint, current_app, render_template, redirect, url_for, flash, request)
 from flask_login import login_user, logout_user, login_required, current_user
-from db import db, User, Students, Businesses
+from db import db, User, Students, Businesses, StudyProgram
 from werkzeug.security import generate_password_hash, check_password_hash
 from werkzeug.utils import secure_filename
 
-from forms import LoginForm, StudentRegistrationForm, CompanyRegistrationForm, EditStudentProfile, StudentProfile
+from forms import LoginForm, StudentRegistrationForm, CompanyRegistrationForm, EditStudentProfile, EditCompanyProfile
 
 bp = Blueprint('auth', __name__)
 
@@ -103,6 +103,15 @@ def student_profile():
 
     return render_template('profile_student.html', student=student_profile)
 
+@bp.route('/company_profile')
+@login_required
+def company_profile():
+    company_profile = Businesses.query.filter_by(user_id=current_user.id).first()
+    if not company_profile:
+        flash('Unternehmensprofil nicht gefunden','danger')
+        return redirect(url_for('stellen.index'))
+    return render_template('profile_company.html', company=company_profile)
+
 @bp.route('/edit_student_profile', methods=['GET', 'POST'])
 @login_required
 def edit_student_profile():
@@ -112,14 +121,16 @@ def edit_student_profile():
         return redirect(url_for('stellen.index'))  # Redirect to the index page or any other appropriate page
 
     form = EditStudentProfile(obj=student_profile)
-
+    form.study_program_id.choices = [(sp.id, sp.name) for sp in StudyProgram.query.all()]
     
     if form.validate_on_submit():
         student_profile.username = form.username.data.strip()
         student_profile.phone_number = form.phone_number.data.strip()
+        student_profile.study_program_id = form.study_program_id.data if form.study_program_id.data != 0 else None
         student_profile.semester = form.semester.data
         student_profile.linked_in_url = form.linked_in_url.data
         student_profile.bio_text = form.bio_text.data.strip()
+        
 
 # nicht vergessen: https://flask-wtf.readthedocs.io/en/1.2.x/form/ hier infomiert für FileUpload mit WTForms für Avatar und Dokumente
         avatar_file = form.avatar.data 
@@ -143,3 +154,32 @@ def edit_student_profile():
         flash('Profil erfolgreich aktualisiert!', 'success')
         return redirect(url_for('auth.student_profile'))
     return render_template('edit_student_profile.html', form=form, student=student_profile)
+
+@bp.route('/edit_company_profile', methods=['GET', 'POST'])
+@login_required
+def edit_company_profile():
+    company_profile = Businesses.query.filter_by(user_id=current_user.id).first()
+    if not company_profile:
+        flash('Unternehmensprofil nicht gefunden','danger')
+        return redirect(url_for('stellen.index'))
+
+    form = EditCompanyProfile()
+
+    if form.validate_on_submit():
+        company_profile.company_name = form.company_name.data.strip()
+        student_profile.industry = form.industry.data.strip()
+        student_profile.website_url = form.website_url.data
+        student_profile.company_description = form.company_description.strip()
+
+    avatar_file = form.avatar.data 
+    if avatar_file and hasattr(avatar_file, 'filename') and avatar_file.filename:
+        avatar_name = secure_filename(avatar_file.filename)  # Sicherstellen, dass der Dateiname sicher ist
+        avatar_file.save(os.path.join(
+            current_app.root_path, 'static', 'images', avatar_name 
+        ))  # Speichern der Datei im gewünschten Verzeichnis
+        company_profile.avatar = avatar_name
+
+        db.session.commit()
+        flash('Profil erfolgreich aktualisiert!', 'success')
+        return redirect(url_for('auth.company_profile'))
+    return render_template('edit_company_profile.html', form=form, company=company_profile)

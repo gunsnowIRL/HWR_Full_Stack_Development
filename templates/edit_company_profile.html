@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{%block content%}
+{%with messages = get_flashed_messages(with_categories=true)%}
+{%if messages%}
+<div class="alert alert-danger" role="alert">
+  <ul class="mb-0">
+    {%for category, message in messages%}
+    <li>{{ message }}</li>
+    {%endfor%}
+  </ul>
+</div>
+{%endif%}
+{%endwith%}
+
+<form method="POST" enctype="multipart/form-data">
+{{ form.hidden_tag() }}
+
+<div class="mx-auto mt-4 p-5" style="max-width: 600px;">
+<h2 class="text-center mb-10">Mein Unternehmensrofil</h2>
+
+<div class="card" style="max-width: 500px;">
+<div class="d-flex align-items-center">
+{% if company.avatar %}
+  <img class="avatar-img m-5" src="{{ url_for('static', filename='images/' + company.avatar) }}" alt="Profilbild" width="50" height="50">
+{% else %}
+  <img class="avatar-img m-5" src="https://github.com/mdo.png" alt="mdo" width="50" height="50"> <!--das Bild erstmal als standard-->
+{% endif %}
+  <h4 class="card-title m-5">{{ form.company_name(class="form-control w-100", placeholder='Beispiel AG') }}</h4>
+  </div>
+  
+  <p class="m-1"> <b>Branche:</b> {{ form.industry(class="form-control w-100", placeholder='Branche') }} </p>
+  <p class="m-1"> <b>Webseite:</b> {{ form.website_url(class="form-control w-100", placeholder='Webseite URL') }} </p>
+  
+  <hr>
+
+  <h5>Über das Unternehmen</h5>
+    <p class="card-text">{{ form.company_description(class="form-control w-100", placeholder='Über das Unternehmen') }}</p>
+    <button class="btn-outline theme-danger m-3" type="submit">Speichern</button>
+    </div>
+</div>
+  </form>
+{% endblock %}
