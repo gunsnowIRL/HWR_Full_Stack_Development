@@ -3,23 +3,16 @@ from db import db, JobPosts
 
 bp = Blueprint('stellen', __name__)
 
+#könnte man auch mittels SQLAlchelmy filtern
 def stellen_filtern(gewaehlte_orte):
-    alle = db.session.execute(db.select(JobPosts)).scalars().all()
-    if not gewaehlte_orte:
-        return alle
-    ergebnis = []
-    for s in alle:
-        if s.ort in gewaehlte_orte:
-            ergebnis.append(s)
-    return ergebnis
+    abfrage = db.select(JobPosts)
+    if gewaehlte_orte:
+        abfrage = abfrage.where(JobPosts.ort.in_(gewaehlte_orte))
+    return db.session.execute(abfrage).scalars().all()
 
 @bp.route('/')
 def index():
-    orte = []
-    for s in stellen_filtern([]):
-        if s.ort not in orte:
-            orte.append(s.ort)
-    orte.sort()
+    orte = db.session.execute(db.select(JobPosts.ort).distinct().order_by(JobPosts.ort)).scalars().all()
     gewaehlte_orte = request.args.getlist('ort')
     stellen = stellen_filtern(gewaehlte_orte)
     return render_template('index.html', stellen=stellen, orte=orte, gewaehlte_orte=gewaehlte_orte)
