@@ -59,6 +59,17 @@
     </nav>
     {%endblock%}
 <main>
+{%with messages = get_flashed_messages(with_categories=true)%}
+{%if messages%}
+<div class="alert alert-danger" role="alert">
+  <ul class="mb-0">
+    {%for category, message in messages%}
+    <li>{{ message }}</li>
+    {%endfor%}
+  </ul>
+</div>
+{%endif%}
+{%endwith%}
   {% block content %}
   {% endblock %}
 </main>
