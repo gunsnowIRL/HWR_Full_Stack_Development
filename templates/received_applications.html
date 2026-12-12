@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container my-4">
+    <h2>Eingegangene Bewerbungen</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    {% for category, message in messages %}
+    <div class="alert theme-{{ category }}">{{ message }}</div>
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    {% if entries %}
+    <table class="table mt-3">
+      <thead>
+        <tr>
+            <th>Stelle</th>
+            <th>Bewerber</th>
+            <th>Beworben am</th>
+            <th>Lebenslauf</th>
+            <th>Status</th>
+            <th>Aktion</th>
+            <th>Kontakt</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for entry in entries %}
+    <tr>
+        <td>{{ entry.application.job_post.title }}</td>
+        <td>{{ entry.application.student.username }}</td>
+        <td>{{ entry.application.application_date.strftime('%d.%m.%Y') }}</td>
+        <td>
+            <a href="{{ url_for('static', filename='documents_upload/' + entry.application.cv_url) }}" target="_blank">Lebenslauf öffnen</a>
+        </td>
+        <td>{{ status_labels[entry.application.status] }}</td>
+        <td>
+            {% if 'invited' in allowed_transitions[entry.application.status] %}
+            <form method="post" action="{{ url_for('applications.change_status', application_id=entry.application.id) }}">
+                {{ form.csrf_token }}
+                <input type="hidden" name="status" value="invited">
+                <button type="submit" class="btn-outline theme-success" id="btn-application-invite-{{ entry.application.id }}">Einladen</button>
+            </form>
+            {% endif %}
+            {% if 'rejected' in allowed_transitions[entry.application.status] %}
+            <form method="post" action="{{ url_for('applications.change_status', application_id=entry.application.id) }}">
+                {{ form.csrf_token }}
+                <input type="hidden" name="status" value="rejected">
+                <button type="submit" class="btn-outline theme-danger" id="btn-application-reject-{{ entry.application.id }}">Ablehnen</button>
+            </form>
+            {% endif %}
+        </td>
+        <td>
+            <a href="mailto:{{ entry.student_email }}" id="btn-student-contact-{{ entry.application.id }}">E-Mail schreiben</a>
+        </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+    </table>
+    {% else %}
+    <p class="mt-3">Für Ihre Stelle sind noch keine Bewerbungen eingegangen.</p>
+    {% endif %}
+</div>
+{% endblock %}

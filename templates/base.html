@@ -32,7 +32,12 @@
               <a class="nav-link active shadow-lg theme-danger" aria-current="page" style=" color: var(--bs-white)"
                 href="{{ url_for('stellen.index') }}">Startseite</a>
               <a class="nav-link" href="#">Gespeichert</a>
-              <a class="nav-link" href="#">Nachrichten</a>
+              {% if current_user.is_authenticated and current_user.role == 'student' %}
+              <a class="nav-link" id="nav-my-applications" href="{{ url_for('applications.my_applications') }}">Meine Bewerbungen</a>
+              {% endif %}
+              {% if current_user.is_authenticated and current_user.role == 'company' %}
+              <a class="nav-link" id="nav-received-applications" href="{{ url_for('applications.received_applications') }}">Bewerbungen</a>
+              {% endif %}
               <!-- hier ähnliche logik eingebaut mit if, wie bei profiles company und students bei den avatars;
                mir ist während des "testens" der seite aufgefallen, dass ich in der Navbar für profil NUR Studenten Profil verlinkt habe, muss aber nach rolle geprcft werden-->
               {%if current_user.role=="student"%}

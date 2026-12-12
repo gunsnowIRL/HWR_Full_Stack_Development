@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container my-4">
+    <a href="{{ url_for('stellen.detail', stelle_id=job_post.id) }}">Zurück zur Stelle</a>
+    <h2 class="mt-3">Bewerbung</h2>
+<div class="card mt-3 p-4">
+    <h4>{{ job_post.title }}</h4>
+    <p class="fg-3">{{ job_post.company.company_name }}, {{ job_post.location }}</p>
+</div>
+<div class="card mt-3 p-4">
+    <h5>Ihre Angaben</h5>
+    <p>Name: {{ student.username }}</p>
+    <p>E-Mail: {{ current_user.email }}</p>
+    
+    <p>Lebenslauf: {{ student.documents }}</p>
+    
+</div>
+<form method="post" class="mt-3">
+{{ form.hidden_tag() }}
+{{ form.submit_bttn(class="btn-outline theme-danger", id="btn-application-submit") }}
+</form>
+</div>
+{% endblock %}
