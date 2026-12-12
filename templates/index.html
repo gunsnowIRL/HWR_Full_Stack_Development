@@ -28,7 +28,12 @@
   <div class="card-body">
     <h4 class="card-title"><a href="{{ url_for('stellen.detail', stelle_id=stelle.id) }}">{{ stelle.title }}</a></h4>
     <p class="card-subtitle fg-3">{{ stelle.company.company_name }}, {{ stelle.location }}</p>
-    <p class="card-text">{{ stelle.description }}</p>
+    <p class="card-text m-0">
+      {{ stelle.employment_type }}, {{ stelle.study_program.name }}
+      {%- if stelle.duration_months is not none %}, {{ stelle.duration_months }} Monate{% endif %}
+      {%- if stelle.salary is not none %}, {{ "%.2f"|format(stelle.salary) }} Euro pro Monat{% endif %}
+    </p>
+    <p class="card-text">{{ stelle.description|truncate(150) }}</p>
   </div>
 </div>
 {% else %}
