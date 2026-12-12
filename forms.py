@@ -199,7 +199,7 @@ class EditCompanyProfile(FlaskForm):
 
     industry = StringField(
         'Branche des Unternehmens',
-        validators=[DataRequired(message="Unternehmensbranche ist erforderlich")]
+        validators=[Optional()]
     )
 
     website_url = StringField(

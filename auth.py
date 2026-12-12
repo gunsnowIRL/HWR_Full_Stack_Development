@@ -163,21 +163,21 @@ def edit_company_profile():
         flash('Unternehmensprofil nicht gefunden','danger')
         return redirect(url_for('stellen.index'))
 
-    form = EditCompanyProfile()
+    form = EditCompanyProfile(obj=company_profile)
 
     if form.validate_on_submit():
         company_profile.company_name = form.company_name.data.strip()
-        student_profile.industry = form.industry.data.strip()
-        student_profile.website_url = form.website_url.data
-        student_profile.company_description = form.company_description.data.strip()
+        company_profile.industry = form.industry.data.strip()
+        company_profile.website_url = form.website_url.data
+        company_profile.company_description = form.company_description.data.strip()
 
-    avatar_file = form.avatar.data 
-    if avatar_file and hasattr(avatar_file, 'filename') and avatar_file.filename:
-        avatar_name = secure_filename(avatar_file.filename)  # Sicherstellen, dass der Dateiname sicher ist
-        avatar_file.save(os.path.join(
-            current_app.root_path, 'static', 'images', avatar_name 
-        ))  # Speichern der Datei im gewünschten Verzeichnis
-        company_profile.avatar = avatar_name
+        avatar_file = form.avatar.data 
+        if avatar_file and hasattr(avatar_file, 'filename') and avatar_file.filename:
+            avatar_name = secure_filename(avatar_file.filename)  # Sicherstellen, dass der Dateiname sicher ist
+            avatar_file.save(os.path.join(
+                current_app.root_path, 'static', 'images', avatar_name 
+                ))  # Speichern der Datei im gewünschten Verzeichnis
+            company_profile.avatar = avatar_name
 
         db.session.commit()
         flash('Profil erfolgreich aktualisiert!', 'success')
