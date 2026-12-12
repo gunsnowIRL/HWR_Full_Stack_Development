@@ -4,7 +4,7 @@ from db import db, JobPosts
 bp = Blueprint('stellen', __name__)
 
 def stellen_filtern(gewaehlte_orte):
-    alle = db.session.execute(db.select(JobPosts)).scalars().all()
+    alle = db.session.execute(db.select(JobPosts).where(JobPosts.status == 'active')).scalars().all()
     if not gewaehlte_orte:
         return alle
     ergebnis = []
@@ -27,7 +27,7 @@ def index():
 @bp.route('/stellen/<int:stelle_id>')
 def detail(stelle_id):
     stelle = db.session.get(JobPosts, stelle_id)
-    if stelle is None:
+    if stelle is None or stelle.status != 'active':
         abort(404)
     return render_template('stelle_detail.html', stelle=stelle)
 
@@ -40,6 +40,6 @@ def api_stellen():
 @bp.route('/api/stellen/<int:stelle_id>')
 def api_stelle(stelle_id):
     stelle = db.session.get(JobPosts, stelle_id)
-    if stelle is None:
+    if stelle is None or stelle.status != 'active':
         return jsonify({'fehler': 'Stelle nicht gefunden'}), 404
     return jsonify(stelle.to_dict())
