@@ -3,26 +3,32 @@ from db import db, JobPosts
 
 bp = Blueprint('stellen', __name__)
 
-def stellen_filtern(gewaehlte_orte):
-    alle = db.session.execute(db.select(JobPosts).where(JobPosts.status == 'active')).scalars().all()
-    if not gewaehlte_orte:
-        return alle
-    ergebnis = []
-    for s in alle:
-        if s.location in gewaehlte_orte:
-            ergebnis.append(s)
-    return ergebnis
+def stellen_filtern(orte=None, arten=None, studiengaenge=None):
+    abfrage = db.select(JobPosts).where(JobPosts.status == 'active')
+    if orte:
+        abfrage = abfrage.where(JobPosts.location.in_(orte))
+    if arten:
+        abfrage = abfrage.where(JobPosts.employment_type.in_(arten))
+    if studiengaenge:
+        abfrage = abfrage.where(JobPosts.study_program_id.in_(studiengaenge))
+    return db.session.execute(abfrage).scalars().all()
+
+def filter_aus_anfrage():
+    return {
+        'orte': request.args.getlist('location'),
+        'arten': request.args.getlist('employment_type'),
+        'studiengaenge': request.args.getlist('study_program', type=int),
+    }
 
 @bp.route('/')
 def index():
-    orte = []
-    for s in stellen_filtern([]):
-        if s.location not in orte:
-            orte.append(s.location)
-    orte.sort()
-    gewaehlte_orte = request.args.getlist('location')
-    stellen = stellen_filtern(gewaehlte_orte)
-    return render_template('index.html', stellen=stellen, orte=orte, gewaehlte_orte=gewaehlte_orte)
+    alle = stellen_filtern()
+    orte = sorted({s.location for s in alle})
+    arten = sorted({s.employment_type for s in alle})
+    studiengaenge = sorted({s.study_program for s in alle}, key=lambda sp: sp.name)
+    gewaehlt = filter_aus_anfrage()
+    stellen = stellen_filtern(**gewaehlt)
+    return render_template('index.html', stellen=stellen, orte=orte, arten=arten, studiengaenge=studiengaenge, gewaehlt=gewaehlt)
 
 @bp.route('/stellen/<int:stelle_id>')
 def detail(stelle_id):
@@ -33,8 +39,7 @@ def detail(stelle_id):
 
 @bp.route('/api/stellen/')
 def api_stellen():
-    gewaehlte_orte = request.args.getlist('location')
-    return jsonify([s.to_dict() for s in stellen_filtern(gewaehlte_orte)])
+    return jsonify([s.to_dict() for s in stellen_filtern(**filter_aus_anfrage())])
 
 #hier holen wir die Daten jetzt aus der DB, statt aus dem Beispieldatensatz
 @bp.route('/api/stellen/<int:stelle_id>')
