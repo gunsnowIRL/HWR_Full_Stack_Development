@@ -10,11 +10,28 @@
         <button type="button" class="btn-close" commandfor="invokerDrawer" command="close" aria-label="Close"></button>
       </div>
       <form method="get" action="{{ url_for('stellen.index') }}">
+        <h6 class="ms-5 mt-3">Ort</h6>        
         {% for ort in orte %}
         <div class="form-field ms-5">
           <input type="checkbox" id="ort-{{ loop.index }}" class="check" name="location" value="{{ ort }}"
-            {% if ort in gewaehlte_orte %}checked{% endif %} />
-          <label for="ort-{{ loop.index }}">{{ ort }}</label>
+            {% if ort in gewaehlt.orte %}checked{% endif %} />          <label for="ort-{{ loop.index }}">{{ ort }}</label>
+        </div>
+        {% endfor %}
+                <h6 class="ms-5 mt-3">Art der Anstellung</h6>
+        {% for art in arten %}
+        <div class="form-field ms-5">
+          <input type="checkbox" id="art-{{ loop.index }}" class="check" name="employment_type" value="{{ art }}"
+            {% if art in gewaehlt.arten %}checked{% endif %} />
+          <label for="art-{{ loop.index }}">{{ art }}</label>
+        </div>
+        {% endfor %}
+        <h6 class="ms-5 mt-3">Studiengang</h6>
+        <!-- Wert ist die id, weil in stellen.py nach JobPosts.study_program_id gefiltert wird -->
+        {% for sp in studiengaenge %}
+        <div class="form-field ms-5">
+          <input type="checkbox" id="sp-{{ sp.id }}" class="check" name="study_program" value="{{ sp.id }}"
+            {% if sp.id in gewaehlt.studiengaenge %}checked{% endif %} />
+          <label for="sp-{{ sp.id }}">{{ sp.name }}</label>
         </div>
         {% endfor %}
         <button class="btn-outline shadow-lg p-3 rounded theme-danger btn-lg m-7" type="submit">Praktika filtern</button>
@@ -28,7 +45,12 @@
   <div class="card-body">
     <h4 class="card-title"><a href="{{ url_for('stellen.detail', stelle_id=stelle.id) }}">{{ stelle.title }}</a></h4>
     <p class="card-subtitle fg-3">{{ stelle.company.company_name }}, {{ stelle.location }}</p>
-    <p class="card-text">{{ stelle.description }}</p>
+    <p class="card-text m-0">
+      {{ stelle.employment_type }}, {{ stelle.study_program.name }}
+      {%- if stelle.duration_months is not none %}, {{ stelle.duration_months }} Monate{% endif %}
+      {%- if stelle.salary is not none %}, {{ "%.2f"|format(stelle.salary) }} Euro pro Monat{% endif %}
+    </p>
+    <p class="card-text">{{ stelle.description|truncate(150) }}</p>
   </div>
 </div>
 {% else %}

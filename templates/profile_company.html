@@ -1,16 +1,6 @@
 {% extends "base.html" %}
 {%block content%}
-{%with messages = get_flashed_messages(with_categories=true)%}
-{%if messages%}
-<div class="alert alert-danger" role="alert">
-  <ul class="mb-0">
-    {%for category, message in messages%}
-    <li>{{ message }}</li>
-    {%endfor%}
-  </ul>
-</div>
-{%endif%}
-{%endwith%}
+
 
 <div class="mx-auto mt-4 p-5" style="max-width: 600px;">
 <h2 class="text-center mb-10">Mein Unternehmensprofil</h2>
@@ -32,6 +22,12 @@
   <h5>Über das Unternehmen</h5>
     <p class="card-text">{{ company.company_description }}</p>
     <a class="btn-outline theme-danger m-3" href="{{ url_for('auth.edit_company_profile') }}">Profil bearbeiten</a>
+    
+    <h5 class="mt-5">Anzeige erstellen</h5>
+    
+    <a class="btn-outline theme-danger m-3" href="{{ url_for('stellen_verwalten.meine_stellen') }}">Anzeige erstellen</a>
+    </div>
+    
     </div>
   
 {% endblock %}
