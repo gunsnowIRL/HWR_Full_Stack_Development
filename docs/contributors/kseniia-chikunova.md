@@ -73,8 +73,8 @@ Next, provide a **step-by-step walkthrough** of owned vertical feature(s) that e
 
 ## Design Decisions that I led
 
-- [00: Title](../design-decisions/dd-00.md)
-- [01: How to access the database - SQL or SQLAlchemy](../design-decisions/dd-01.md)
+- [dd-03](../design-decisions/dd-03.md)
+- [dd-04](../design-decisions/dd-04.md)
 
 ---
 
