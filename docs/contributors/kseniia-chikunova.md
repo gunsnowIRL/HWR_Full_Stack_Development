@@ -84,6 +84,31 @@ Next, provide a **step-by-step walkthrough** of owned vertical feature(s) that e
 
 | #   | AI Tool | Purpose of Use | Affected Sections (Code + Docs) | Remarks, Procedure, Prompts |
 | :-- | :--     | :--            | :--                             | :--                         |
-| 01  |         |                |                                 |                             |
-| 02  |         |                |                                 |                             |
-| ... |         |                |                                 |                             |
+| 01  | Gemini (Chat) | Verwendung mehrerer Bootstrap-Klassen in einem class-Attribut und Trennzeichen | HTML-/Jinja-Templates (Styling von Elementen) | Prompt (sinngemäß): „wenn ich mehrere Bootstrap"eigenschaften" für ein Element anwenden möchte, wie zum beispiel hier: class="btn-solid theme-primary m-4 shadow p-3 bg-body rounded" - wie mach ich das am besten? durch ; trennen oder iwie anders“ – Geklärt, dass CSS-Klassen in class durch Leerzeichen getrennt werden (nicht durch Semikolon). |
+| 02  | Gemini (Chat) | Grundlagen zu Flask-Forms, SECRET_KEY, Flash-Messages und db.session.flush() vs. commit() | app.py / Konfiguration, Templates (get_flashed_messages()), Datenbank-Session-Handling | Prompt (sinngemäß): Fragen zu render_template() vs. redirect(), Flash-Messages, lokalem SECRET_KEY und dem Unterschied zwischen db.session.flush() und db.session.commit(). |
+| 03 | Gemini (Chat) | Strukturierung von WTForms-Klassen (forms.py vs. Routen-Dateien vs. request.form) | 	Formulardefinitionen & Routen-Dateien (forms.py, auth.py) | Prompt: „also braucht man auch eine forms.py? bitte schreib mir hier kein Code mehr rein“ – Konzeptuelle Einordnung ohne Code-Ausgabe. |
+| 04  | Gemini (Chat) | Analyse von "ModuleNotFoundError: No module named 'email_validator'" bei der Registrierung | Registrierungs-Route & Formular-Validierung (auth.py, Registrierungsformular) | Prompt: Traceback der /register-Route + „ich habe getestet, ob man sich registrieren kann und diese exceptions bekommen, wo soll ich schauen wo der fehler liegt?“ – Ursache auf fehlendes Paket email_validator zurückgeführt. |
+| 05  | Gemini (Chat) | Konzeption teilweiser Profil-Updates (nullable=True und Erhalt bestehender Werte) |  SQLAlchemy-Model (Students) & Profil-Bearbeitungslogik |  Prompt: „ich möchte ein Studentenprofil erstellen. dabei möchte ich, dass wenn die Person ihr Profil bearbeitet, nicht alles auf einamal ausgefüllt wird: also man kann nur ein Teil ausfüllen und später weiter machen.recht es wenn ich dafür in der db für diese nicht ausgefüllten werte nullable=true setze, oder muss ich es anders umsetzen?“ |
+| 06 | Gemini (Chat) | Bewertung von PDF-Speicheroptionen mit SQLite (BLOB vs. externe/lokale Ablage in WebApps) | Dokumenten-Handling im Studentenprofil & Datenbankschema | „ist es überhaupt möglich, wenn wir SQLite als db verwenden, dass wir pdf dateien speichern können?“ |
+| 07  | Gemini (Chat) | Anpassung der Größe eines Textfelds unter form.username im Card-Layout | Studentenprofil-Template (profile_student.html / Bearbeiten-Template) |  HTML-Snippet der Card + „ich möchte, dass unter form.username eine Textfeld erscheint in welches man Einträge machen kann. dabei möchte ich aber vorerst die größe des Textfeldes anpassen, wie kann ich es machen?“  |
+| 08  | Gemini (Chat) | Planung dynamischer Avatar-Uploads ohne Code-Vorgaben | Avatar-Upload-Ablauf | ich habe jetzt in meiner WebApp ein Bild hinterlegt aber gehardcoded (...) ich möchte es dynamisch machen: also dass der User das Foto ändern kann, aus seinem lokalen Ordner dann hochladen zum beispiel. lässt sich das mithilfe von Forms gestalten? oder muss etwas anderes passieren? ich brauche kein code, gib mir einfach Vorschläge, wie sich das realisieren lässt bzw. womit“ |
+| 09 | Gemini (Chat) | Behebung von OperationalError: no such column: student_profiles.avatar  | SQLAlchemy-Model (Students) & SQLite-Datenbankschema (student_profiles)  | Traceback der /student_profile-Route + „was genau passt nicht?“ – Geklärt, dass db.create_all() bestehende SQLite-Tabellen nicht nachträglich um neue Spalten erweitert. |
+| 10 | Gemini (Chat)| Behebung des Jinja-TypeError bei student.avatar (NoneType statt str) | Profilansicht-Template (profile_student.html)  | Jinja-Traceback (TypeError: can only concatenate str (not "NoneType") to str) + „was ist das problem“ – Fehlenden Fallback bei None identifiziert |
+| 11 | Gemini (Chat)| Behebung von AttributeError: 'str' object has no attribute 'filename' & Upload-Prüfung in WTForms | Profil-Bearbeiten-Route (edit_student_profile in auth.py)  | Traceback der /edit_student_profile-Route; (...) „gib mir einen Vorschlag (ohne code) wie ich die Überprüfung durchführen kann“ |
+
+## weitere Quellen
+
+Während der Bearbeitung des projektes stützte ich mich in erster Linie auf die Quellen aus öffentlich zugänglichen Dokumentationen und Blog-Einträgen (Liste s.u.). Die Nutzung der KI erfolgte unterstützend dazu. Die Quellen wurden außerdem im Code verlinkt, an den Stellen, wo ich diese während der bearbeitung genutzt habe.
+
++ **Flask Grundlage und Sessions:** https://flask.palletsprojects.com/en/latest/quickstart/#sessions
++ **Flask Blueprints:** https://flask.palletsprojects.com/en/stable/blueprints/
++ **Secret Key Konfiguration:** https://flask.palletsprojects.com/en/stable/config/#SECRET_KEY
++ **Login:** https://flask-login.readthedocs.io/en/latest/#flask-login ; https://blog.miguelgrinberg.com/post/the-flask-mega-tutorial-part-v-user-logins
++ **Nutzung von UserMixin:** https://stackoverflow.com/questions/63231163/what-is-the-usermixin-in-flask
++ **Logout:** https://blog.miguelgrinberg.com/post/the-flask-mega-tutorial-part-v-user-logins
++ **Password-Hashing**: https://werkzeug.palletsprojects.com/en/stable/utils/#werkzeug.security.generate_password_hash
++ **Formulare und Validierung (WTF/Flask-WTForms):** https://flask.palletsprojects.com/en/stable/patterns/wtforms/ ; https://wtforms.readthedocs.io/en/2.3.x/validators/ ; https://flask-wtf.readthedocs.io/en/1.0.x/api/
++ **SelectField:** https://wtforms.readthedocs.io/en/2.3.x/fields/#wtforms.fields.SelectField
++ **Datei-Uploads (FileField und secure_filename):** https://flask-wtf.readthedocs.io/en/1.2.x/form/ ; https://blog.miguelgrinberg.com/post/handling-file-uploads-with-flask
++ **Attributprüfung mit hasattr():** https://stackabuse.com/bytes/check-if-an-object-has-an-attribute-in-python/
++ **frontend-Styling & Komponente:** https://getbootstrap.com/
