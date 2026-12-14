@@ -35,9 +35,9 @@ def create_app():
     
     
 
-   # @app.route('/')
-   # def index():
-   #    return render_template('index.html') #temporäre Startseite, bis Stellenanzeigen implementiert sind
+    #@app.route('/')
+    #def index():
+    #   return render_template('auth.register') #temporäre Startseite, bis Stellenanzeigen implementiert sind
 
     return app
 
