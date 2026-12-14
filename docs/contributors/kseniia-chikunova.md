@@ -86,7 +86,7 @@ In unserem Team habe ich das Protfolio D gemacht.
 **In addition**, supply ample proof of ownership, primarily through work diary entries, git commit traces, and other useful artifacts. Maintain a table like this.]
 
 | Portfolio Task | Explanation | Proof |
-| :-- | :-- |
+| :-- | :-- | :-- |
 | **Product Rules** | |
 | Identify shared product rules | zentrale Rollen- und Zugriffsregeln festgelegt (role="student" und role="company"), HWR-Domain ist Pflicht für Studierende (@stud.hwr-berlin.de), sowie Zugriffsschutz geschützter Bereiche über @login_required (auth.py, db.py) |[dbae49f](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/dbae49f13a451fc0ac8f9b06a66ad5c54f3374b8) , [cc2ab69](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/cc2ab691c568ce688a3eeefddb375d544ba4e4dc) |
 | Integrate domain behavior | einheitliche Umsetzung der Rollentrennung in der zentralen Navigationsstruktur (base.html) und die initiale Anlage des Grundlayouts (base.html, index.html)| [652f9ce](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/652f9ce9a9641a86699229435d3dbf955fb353c9) , [a70493a](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/a70493a88a6b669c560a2d6e3476ed7994cc4c0c#diff-690b81fad8df2a1f1ce37c846641d9247e3472d244f17039d2910a5ed0c98d5e)|
