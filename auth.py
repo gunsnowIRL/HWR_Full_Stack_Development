@@ -1,6 +1,6 @@
 import os
 
-from flask import (Blueprint, current_app, render_template, redirect, url_for, flash, request)
+from flask import Blueprint, current_app, render_template, redirect, url_for, flash
 from flask_login import login_user, logout_user, login_required, current_user
 from db import db, User, Students, Businesses, StudyProgram
 from werkzeug.security import generate_password_hash, check_password_hash
@@ -8,6 +8,7 @@ from werkzeug.utils import secure_filename
 
 from forms import LoginForm, StudentRegistrationForm, CompanyRegistrationForm, EditStudentProfile, EditCompanyProfile
 
+#Informiert u.a hier: https://flask.palletsprojects.com/en/stable/blueprints/
 bp = Blueprint('auth', __name__)
 
 @bp.route('/register')
@@ -70,7 +71,8 @@ def register_students():
 
     return render_template('register_student.html', form=form)
 
-
+#Informiert u.a hier: https://flask-login.readthedocs.io/en/latest/#flask-login ;
+#https://blog.miguelgrinberg.com/post/the-flask-mega-tutorial-part-v-user-logins
 @bp.route('/login', methods=['GET', 'POST'])
 def login():
     if current_user.is_authenticated:
@@ -86,12 +88,12 @@ def login():
             flash('Erfolgreich eingeloggt!', 'success')
             return redirect(url_for('stellen.index')) #soll eig zu stellen weitergeleitet werden, da aber stellen noch nicht gemerged, erstmal auf Startseite weiterleiten
     return render_template('login.html', form=form)
-
+#Informiert u.a hier: https://blog.miguelgrinberg.com/post/the-flask-mega-tutorial-part-v-user-logins
 @bp.route("/logout")
 @login_required
 def logout():
     logout_user()
-    return redirect(url_for('auth.login'))  # Redirect to the login page after logout
+    return redirect(url_for('auth.login')) 
 
 @bp.route('/student_profile')
 @login_required
@@ -121,6 +123,7 @@ def edit_student_profile():
         return redirect(url_for('stellen.index'))  # Redirect to the index page or any other appropriate page
 
     form = EditStudentProfile(obj=student_profile)
+    #Informiert u.a hier (bezüglich choices):https://wtforms.readthedocs.io/en/2.3.x/fields/#wtforms.fields.SelectField
     form.study_program_id.choices = [(sp.id, sp.name) for sp in StudyProgram.query.all()]
     
     if form.validate_on_submit():
@@ -131,24 +134,22 @@ def edit_student_profile():
         student_profile.linked_in_url = form.linked_in_url.data
         student_profile.bio_text = form.bio_text.data.strip()
         
-
-# nicht vergessen: https://flask-wtf.readthedocs.io/en/1.2.x/form/ hier infomiert für FileUpload mit WTForms für Avatar und Dokumente
         avatar_file = form.avatar.data 
         if avatar_file and hasattr(avatar_file, 'filename') and avatar_file.filename:
+            #Informiert u.a hier (auch bezüglich secure_filename() und save()):https://flask-wtf.readthedocs.io/en/1.2.x/form/ ; https://blog.miguelgrinberg.com/post/handling-file-uploads-with-flask
             avatar_name = secure_filename(avatar_file.filename)  # Sicherstellen, dass der Dateiname sicher ist
             avatar_file.save(os.path.join(
                 current_app.root_path, 'static', 'images', avatar_name 
             ))  # Speichern der Datei im gewünschten Verzeichnis
             student_profile.avatar = avatar_name  # Speichern des Avatar-Dateinamens in der Datenbank
-        #wenn zeit ist überlegen ob nicht doch MultipleFileField möglich ist, um mehrere Dokumente hochzuladen
         documents_file = form.documents.data 
-        #https://stackabuse.com/bytes/check-if-an-object-has-an-attribute-in-python/ wenn man nicht überprüft ob documents_file.filename existiert, kommt es zu einem AttributError, wenn kein Dokument hochgeladen wurde + Rheinfolge von abfragen beachten, sonst kommt auch eine AttrubuteError
+        #Informiert u.a hier (bezüglich hasattr()):https://stackabuse.com/bytes/check-if-an-object-has-an-attribute-in-python/ 
         if documents_file and hasattr(documents_file, 'filename') and documents_file.filename : 
-            documents_name = secure_filename(documents_file.filename)  # Sicherstellen, dass der Dateiname sicher ist
+            documents_name = secure_filename(documents_file.filename)
             documents_file.save(os.path.join(
                 current_app.root_path, 'static', 'documents_upload', documents_name 
-            ))  # Speichern der Datei im gewünschten Verzeichnis
-            student_profile.documents = documents_name  # Speichern des Dokument-Dateinamens in der Datenbank
+            )) 
+            student_profile.documents = documents_name 
 
         db.session.commit()
         flash('Profil erfolgreich aktualisiert!', 'success')

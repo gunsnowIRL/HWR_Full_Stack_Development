@@ -15,7 +15,77 @@ PraFi ist eine zentrale Praktikumsplattform, die die Unternehmen und die Studier
 
 ## Installation
 
-**hier kommt die beschreibung der "Installation" der WebApp**
+Voraussetzungen: Python 3.10 oder neuer
+
+1. Repository clone und in den Ordner wechseln
+
+```bash
+git clone https://github.com/gunsnowIRL/HWR_Full_Stack_Development.git
+cd HWR_Full_Stack_Development
+```
+
+2. Venv anlegen und aktivieren
+
+MacOS:
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
+
+Windows:
+```bash
+py -m venv venv
+source venv\Scripts\Activate.ps1
+```
+
+3. Requirements insttallieren
+```bash
+pip install -r requirements.txt
+```
+
+4. DB mit Testdaten neu anlegen / Zurücksetzen vonn instance/prafi.sqlite
+```bash
+flask init-db
+```
+
+5. App starten
+
+Im Browser http://127.0.0.1:5000 öffnen
+
+```bash
+flask run
+```
+
+## Unsere Testzugänge:
+
+Passwort für alle Testkonten: test1234
+
+| Rolle | E-Mail |
+|---|---|
+| Unternehmen | kontakt@muster-gmbh.de |
+| Unternehmen | jobs@beispiel-ag.de |
+| Studierende | max@stud.hwr-berlin.de |
+
+## Happy Path
+
+1. Als Unternehmen anmelden (s. Tabelle oberhalb)
+2. Unter http://127.0.0.1:5000/unternehmen/stellen/ eine neue Stelle anlegen
+3. Als Studierende/r anmelden (s. Tabelle oberhalb)
+4. Auf "Profil", "Profil bearbeiten" --> Lebenslauf einstellen und speichern
+5. Auf die Startseite (http://127.0.0.1:5000/) gehen und mit dem Filter nach Ort filtern
+6. Stelle öffnen und Details ansehen
+7. "Bewerben" und "Bewerbung absenden"
+8. Ausloggen, wieder als Unternehmen einloggen (s. Tabelle oben)
+9. Unter "Bewerbungen" die Bewerbung ansehen und auf "Einladen" klicken
+10. Wieder ausloggen und als Studierende/r (s. Tabelle oben) einloggen
+11. Unter "Meine Bewerbungen" den Status "eingeladen" undn den Mail-Link zum Unternehmen ansehen
+
+## REST-API
+
+| Methode | Pfad | Beschreibung |
+|---|---|---|
+| GET | /api/stellen/ | Alle aktiven Stellen als JSON. Filter kombinierbar: ?location=Berlin&employment_type=Pflichtpraktikum&study_program=1 |
+| GET | /api/stellen/<id> | Eine aktive Stelle als JSON, sonst 404 mit {"fehler": "Stelle nicht gefunden"} |
 
 ## Refinements since Submission
 [List (a) which refinements or improvements you have promised during Oral Examination and (b) to which extent you managed to implement them with the Refined Submission (and reasons for deviations, if any).]
