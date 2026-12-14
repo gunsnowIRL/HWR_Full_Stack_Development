@@ -87,6 +87,8 @@ def login():
             login_user(user)
             flash('Erfolgreich eingeloggt!', 'success')
             return redirect(url_for('stellen.index')) #soll eig zu stellen weitergeleitet werden, da aber stellen noch nicht gemerged, erstmal auf Startseite weiterleiten
+        else:
+            flash('Email-Adresse oder Passwort ist ungültig!', 'danger')
     return render_template('login.html', form=form)
 #Informiert u.a hier: https://blog.miguelgrinberg.com/post/the-flask-mega-tutorial-part-v-user-logins
 @bp.route("/logout")
@@ -138,17 +140,18 @@ def edit_student_profile():
         if avatar_file and hasattr(avatar_file, 'filename') and avatar_file.filename:
             #Informiert u.a hier (auch bezüglich secure_filename() und save()):https://flask-wtf.readthedocs.io/en/1.2.x/form/ ; https://blog.miguelgrinberg.com/post/handling-file-uploads-with-flask
             avatar_name = secure_filename(avatar_file.filename)  # Sicherstellen, dass der Dateiname sicher ist
-            avatar_file.save(os.path.join(
-                current_app.root_path, 'static', 'images', avatar_name 
-            ))  # Speichern der Datei im gewünschten Verzeichnis
+            #Informiert u.a hier: https://www.geeksforgeeks.org/python/how-to-create-directory-if-it-does-not-exist-using-python/ ; https://www.w3schools.com/python/ref_os_makedirs.asp
+            images_folder = os.path.join(current_app.root_path, 'static', 'images')
+            os.makedirs(images_folder, exist_ok=True)
+            avatar_file.save(os.path.join(images_folder, avatar_name))  
             student_profile.avatar = avatar_name  # Speichern des Avatar-Dateinamens in der Datenbank
         documents_file = form.documents.data 
         #Informiert u.a hier (bezüglich hasattr()):https://stackabuse.com/bytes/check-if-an-object-has-an-attribute-in-python/ 
         if documents_file and hasattr(documents_file, 'filename') and documents_file.filename : 
             documents_name = secure_filename(documents_file.filename)
-            documents_file.save(os.path.join(
-                current_app.root_path, 'static', 'documents_upload', documents_name 
-            )) 
+            docs_folder =os.path.join(current_app.root_path, 'static', 'documents_upload', documents_name )
+            os.makedirs(docs_folder, exist_ok=True) 
+            documents_file.save(os.path.join(docs_folder, documents_name))
             student_profile.documents = documents_name 
 
         db.session.commit()
@@ -175,9 +178,9 @@ def edit_company_profile():
         avatar_file = form.avatar.data 
         if avatar_file and hasattr(avatar_file, 'filename') and avatar_file.filename:
             avatar_name = secure_filename(avatar_file.filename)  # Sicherstellen, dass der Dateiname sicher ist
-            avatar_file.save(os.path.join(
-                current_app.root_path, 'static', 'images', avatar_name 
-                ))  # Speichern der Datei im gewünschten Verzeichnis
+            images_folder= os.path.join(current_app.root_path, 'static', 'images', avatar_name )
+            os.makedirs(images_folder, exist_ok=True)
+            avatar_file.save(os.path.join(images_folder, avatar_name))
             company_profile.avatar = avatar_name
 
         db.session.commit()
