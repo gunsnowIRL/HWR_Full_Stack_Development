@@ -52,19 +52,7 @@ class Businesses(db.Model):
     company_description=db.Column(db.String(500), nullable=True)
     logo_url=db.Column(db.String(500), nullable=True) 
     website_url=db.Column(db.String(500), nullable=True)
-      
-class Message(db.Model):
-    __tablename__ = 'messages'
 
-    id = db.Column(db.Integer, primary_key=True)
-    sender_id = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=False)
-    receiver_id = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=False)
-    content = db.Column(db.Text, nullable=False)
-    status = db.Column(db.String, default='unread')
-    created_at = db.Column(db.DateTime, default=db.func.current_timestamp())
-
-    sender = db.relationship('User', foreign_keys=[sender_id], backref='sent_messages')
-    receiver = db.relationship('User', foreign_keys=[receiver_id], backref='received_messages')
     
 
 class JobPosts(db.Model):
