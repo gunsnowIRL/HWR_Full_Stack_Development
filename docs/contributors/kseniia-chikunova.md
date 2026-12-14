@@ -74,7 +74,7 @@ Next, provide a **step-by-step walkthrough** of owned vertical feature(s) that e
 ## Design Decisions that I led
 
 - [dd-03](../design-decisions/dd-03.md)
-- [dd-04](../design-decisions/dd-04.md)
+- [dd-05](../design-decisions/dd-05.md)
 
 ---
 
