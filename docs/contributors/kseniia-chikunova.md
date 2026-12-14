@@ -81,20 +81,21 @@ In dem Projekt "PraFi" verantworte ich das vertikale Feature Authentifizierung u
 
 ## Portfolio Ownership
 
-[Indicate your [Portfolio Ownership](https://hwrberlin.github.io/fswd/assessment.html#vertical-feature-and-portfolio-ownership). Usually, it will be sufficicent to just write something like: "I owned Portfolio **B** in our **4-person** team."
+In unserem Team habe ich das Protfolio D gemacht.
 
 **In addition**, supply ample proof of ownership, primarily through work diary entries, git commit traces, and other useful artifacts. Maintain a table like this.]
 
-| Portfolio Task | Proof |
+| Portfolio Task | Explanation | Proof |
 | :-- | :-- |
-| **Discovery Process** | |
-| Plan discovery activities | [Discovery Plan](../product-discovery/material/02-up/.todo) |
-| Maintain discovery evidence | *01.11.:* I reminded everybody to upload their discovery evidence |
-| | *05.11.:* I checked all uploads for completeness |
-**API** | |
-| Integrate API behavior | [74a6b7](https://github.com/hwrberlin/fswd/commit/74a6b7) |
-| | |
-| | |
+| **Product Rules** | |
+| Identify shared product rules | zentrale Rollen- und Zugriffsregeln festgelegt (role="student" und role="company"), HWR-Domain ist Pflicht für Studierende (@stud.hwr-berlin.de), sowie Zugriffsschutz geschützter Bereiche über @login_required (auth.py, db.py) |[dbae49f](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/dbae49f13a451fc0ac8f9b06a66ad5c54f3374b8) , [cc2ab69](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/cc2ab691c568ce688a3eeefddb375d544ba4e4dc) |
+| Integrate domain behavior | einheitliche Umsetzung der Rollentrennung in der zentralen Navigationsstruktur (base.html) und die initiale Anlage des Grundlayouts (base.html, index.html)| [652f9ce](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/652f9ce9a9641a86699229435d3dbf955fb353c9) , [a70493a](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/a70493a88a6b669c560a2d6e3476ed7994cc4c0c#diff-690b81fad8df2a1f1ce37c846641d9247e3472d244f17039d2910a5ed0c98d5e)|
+| Align HTML and API behavior | Abgrenzung zwischen geschützten personenbezogenen HTML_Bereichen (@login_required) und dem öffentlich lesenden REST-API-Endpunkt in Abstimmung mit API Verantwortlichen | [a216712](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/a2167126a39052341941e89d909e9f1dc77d12e6) (hier beispielsweise die @login_required implementiert) |
+| **Documentation Quality** | |
+| Maintain documentation structure | Pflege und Strukturierung der Projektdokumentation im Ordner docs/ sowie der persönlichen Contributor-Dokumentation | Durchgehende persönliche Kommunikation mit Teammitgliedern bezüglich der Dokumentation , [4b67ad0](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/4b67ad04c67265494e752397b53792584cae1765) , [UI-Scribbles erstellt -> diese sind ursprünglich im Figma Link zu sehen und jetzt im repository unter "Value Proposition"](https://www.figma.com/design/mNUL20xoICYd0ZvvsiPgz0/AppDevelopment?node-id=0-1&p=f&t=wrRFWj0ddMC6KJ3H-0)|
+| Coordinate documentation quality | Vereinheitlichung der deutschsprachigen Fachbegriffe, Code-Referenzen und Quellenverweise über App und Markdown-Dateien hinweg| z.Bsp: in Teambesprechungen die teammitglieder darauf aufmerksam gemacht|
+| Review design decisions | teils Ausarbeitung und durchgängige Strukturprüfung der Design Decisions nach Vorlage | [f1db28c](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/f1db28c81eff0a2228eb52828dd11a3d1556e455#diff-fd79377255f8b92877125d7bc93a28e822070e660f35ddba9a5d22d3eed8eddd) , Design Decision der Teammitglieder kontrolliert|
+| Verify contribution documentation | Kontrolle der Dokumentation auf vollständigkeit | durchgehende Kommunikation mit dem Team bezüglich des ausfüllens der Dokumentation|
 
 ---
 
