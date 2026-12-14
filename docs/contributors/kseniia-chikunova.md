@@ -36,19 +36,46 @@ Mir ist weiterhin bewusst, dass ich, sofern ich zur Erstellung dieser Arbeit KI-
 
 ## Vertical Feature Ownership
 
-[First, briefly describe the vertical feature(s) that you owned.
+In dem Projekt "PraFi" verantworte ich das vertikale Feature Authentifizierung und Benutzerprofile für Studierende und Unternehmen. Dieses Feature umfasst eine rollenbasierte Registrierung (getrennt nach Studierenden mit HWR-E-Mail-Vlidierung und Unternehmen), passwortgeschützten Login und Logout über Flask-Login, den Zugriffsschutz geschützter Seiten (also mit @login_required) sowie die Ansicht und Bearbeitung der jeweiligen Profile inklusive Datei-Upload für Profilbilder, Unternehmenslogos (JPG, PNG) und Bewerbungsdokumente (PDF,DOC).
 
-Next, provide a **step-by-step walkthrough** of owned vertical feature(s) that examiner can follow in app. Ensure this matches actually implemented functionality.
+### Step-by-step walkthrough** 
+**1. Registrierung aus Sicht der Studierenden und Unternehmen**
++ auf der Startseite in der Navigationsleiste auf "Login" drücken
++ da noch kein Konto Angelegt ist auf den Button "Registriere" drücken
++ nach wunsch wählen, ob man Studierendenkonto (Button "Ich registriere mich als Studierender der HWR Berlin") oder Unternehmenskonto (Button "Ich registriere mich als Unternehmen") anlegen möchte
++ **Als Studierender:** Vor- und Nachnamen, gültige HWR-Email-Adresse (muss auf @stud.hwr-berlin.de enden) und ein Passwort (8-20 Zeichen) eingeben und auf Button "Registrieren" klicken
++ **Als Unternehmen:** Unternehmensnamen, Email-Adresse und ein Passwort (8-20 Zeichen) eingeben und auf Button "Registrieren" klicken
++ nach erfolgreicher Validierung wird ein Accoount (inkl. Password in Hash und zugehörigem Profil-Datensatz) in der Datenbank angelegt und an wird automatisch zur Login-Seite weitergeleitet
+
+**2. Login**
++ registrierte Email-Adresse und Passwort eingeben (alternativ mit den Test-Accounts aus flask init-db, z. B. max@stud.hwr-berlin.de / test1234 oder kontakt@muster-gmbh.de / test1234)
++ nach dem Login wird man automatisch auf die Startseite weitergeleitet
+
+**3. Studentenprofil einsehen und bearbeiten (NUR wenn man sich als Student eingelogt hat)**
++ in der Navigationsleiste auf "Profil" klicken. Dort werden die Stammdaten, gewählter Studiengang, Semester, LinkedIn-Link, Beschreibungstext, Profilbild und hochgeladenes Dokument angezeigt.
++ klickt man auf den Button "Profil bearbeiten" öfnnet sich das Fenster zum Bearbeiten des Profils. Das Formular wird automatisch mit den bisherigen Werten aus der Datenbank vorausgefüllt.
++ man kann nun die Felder ergänzen oder aktualisieren 
++ optional kann man ein Avatar hochladen (zu beachten: nur .jpg oder .png Format) und ein Lebenslauf (zu beachten: pdf oder .doc). Hat man alles ausgefüllt und hochgeladen, was man wollte, kann man auf den Button "Speichern" klicken
+
+**4. Untternehmensprofil einsehen und bearbeiten (NUR wenn man sich als Unternehmen eingelogt hat)**
++ in der Navigationsleiste auf "Profil" klicken. Dort werden die Stammdaten, Unternehmensbranche, Webseite, Beschreibung und Profilbild angezeigt.
++ klickt man auf den Button "Profil bearbeiten" öfnnet sich das Fenster zum Bearbeiten des Profils. Das Formular wird automatisch mit den bisherigen Werten aus der Datenbank vorausgefüllt.
++ man kann nun die Felder ergänzen oder aktualisieren. Optional kann man ein Avatar hochladen (zu beachten: nur .jpg oder .png Format). Hat man alles ausgefüllt und hochgeladen, was man wollte, kann man auf den Button "Speichern" klicken
+
+**5. Logout**
++ in der Navigationsleiste zum Ausloggen "Logout" klicken. Benutzersitzung wird beendet und man wird auf dei Login-Seite geleitet
+
 
 **In addition**, supply ample proof of ownership, primarily through exemplary git commit traces. For every vertical feature you owned, maintain a table like this.]
 
 | Activities | Proof, e.g., git commits | Sources used |
 | :-- | :-- | :-- |
-| [Design Challenge research] | [Research traces](../product-discovery/01-design-challenge.md#raw-materia) | See left |
-| [Refactor to use Flask Blueprints] | [d816e4](https://github.com/hwrberlin/fswd/commit/d816e4), [75a6c1](https://github.com/hwrberlin/fswd/commit/75a6c1) | [Flask Documentation](https://flask.palletsprojects.com/en/stable/blueprints/#the-concept-of-blueprints) |
-|  |  |  |
-|  |  |  |
-|  |  |  |
+| Trennung aller Authentifizierungs- und Profilrouten (bp = Blueprint('auth', __name__)) von der Hauptanwendung (app.py)| [1970c09](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/1970c094a9c23026ef8730e46cb41bdc03eff3ad) | [Flask Documentation- Blueprints](https://flask.palletsprojects.com/en/stable/blueprints/) |
+| Rollenbasierte Registrierung (/register/students, /register/company)| [dbae49f](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/dbae49f13a451fc0ac8f9b06a66ad5c54f3374b8) , [cc2ab69](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/cc2ab691c568ce688a3eeefddb375d544ba4e4dc) , [64bee85](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/64bee856e5287e1738acfff54c0a638e833bb455) , [03468d8](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/03468d84aca97a88f2f1dffd15416388c0ce4056) , [8715d18](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/8715d18e37090905827347daf45bb59fee03df17)| [Flask WTForms](https://flask.palletsprojects.com/en/stable/blueprints/) [Flask WTForms Validators](https://wtforms.readthedocs.io/en/2.3.x/validators/)|
+| Login (mit Speicherung des Passworts, Login-Steuerung über Flask-Login)| [8715d18](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/8715d18e37090905827347daf45bb59fee03df17) , [e9b5e6e](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/e9b5e6ec47e189e8bf7fa4cb79d4b85ba5767bf9) | [Flask Login](https://flask-login.readthedocs.io/en/latest/#flask-login) [Werkzeug Security](https://werkzeug.palletsprojects.com/en/stable/utils/#werkzeug.security.generate_password_hash) |
+| Studentenprofil und Studentenprofil bearbeiten + Studiengangauswahl| [56cc071](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/56cc0715d80ff2b04a774f7d193ccb6618b90195) , [26d9d09](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/26d9d0905bfc8d81bc01adbfcfcdbc421431e8e9) , [4a07596](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/4a075963924c44c003c7f576213fb64ca0044835) | [Flask Documentation- Blueprints](https://flask.palletsprojects.com/en/stable/blueprints/) [449a8e5](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/449a8e5b64c39e77807d7e9298f782ee1f2805d3)|
+| Logout| [23ba46a](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/23ba46a59208baab5bf194c0ce64e75dc5c1870f) | [Logout](https://blog.miguelgrinberg.com/post/the-flask-mega-tutorial-part-v-user-logins) |
+| Unternehmensprofil + Unternehmensprofil bearbeiten| [e633911](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/e633911b4bc17459681bd909afe77285887ec951) | Quellen wie bei "Studentenprofil und Studentenprofil bearbeiten + Studiengangauswahl" |
 
 ---
 
@@ -75,8 +102,6 @@ Next, provide a **step-by-step walkthrough** of owned vertical feature(s) that e
 
 - [dd-03](../design-decisions/dd-03.md)
 - [dd-05](../design-decisions/dd-05.md)
-
----
 
 ## AI Directory
 
