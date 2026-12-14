@@ -38,19 +38,41 @@ Mir ist weiterhin bewusst, dass ich, sofern ich zur Erstellung dieser Arbeit KI-
 
 ## Vertical Feature Ownership
 
-[First, briefly describe the vertical feature(s) that you owned.
+**Verwaltung von Stellenanzeigen**
 
-Next, provide a **step-by-step walkthrough** of owned vertical feature(s) that examiner can follow in app. Ensure this matches actually implemented functionality.
+Ich war für das Feature zur Verwaltung Stellenanzeigen aus der Unternehmenssicht verantwortlich, sodass Unternehmen ihre Angebote auf der Plattform erstellen und verwalten können.
 
-**In addition**, supply ample proof of ownership, primarily through exemplary git commit traces. For every vertical feature you owned, maintain a table like this.]
+Die Unternehmen können ihre eigenen Stellenanzeigen erstellen, bearbeiten, archivieren und wiederherstellen.
+Statt Stellenanzeigen dauerhaft zu löschen, können die Unternehmen dadurch sie archivieren und bei bedarf wiederherstellen.
+
+Zudem hatte ich eine Zugriffskontrolle implementiert, die sicherstellt, dass nur angemeldete Unternehmensnutzer Stellenanzeigen verwalten können und dass Unternehmen nur auf ihre eigenen Stellenanzeigen zugreifen und auch ändern können. 
+
+**Schritt für Schritt Anleitung**
+1. Anwendung starten.
+2. Mit einem Unternehmenskonto anmelden.
+3. In der Navigationsleiste auf "Profil" klicken.
+4. Runter scrollen und auf "Meine Anzeigen" klicken.
+5. Auf der Seite zur Verwaltung der Stellenanzeigen auf "Neue Stellenanzeige erstellen" klicken.
+6. Pflichtangaben ausfüllen: Titel, Beschreibung, Anforderungen, Beschäftigungsart, Gehalt in EUR, Dauer in Monaten, Studiengang und Standort. Der Link zur Webseite ist optional.
+7. Auf "Stellenanzeige erstellen" klicken, um das Formular abzusenden. Nach dem erfolgreichen Absenden wird man zur Seite zur Verwaltung der Stellenanzeigen weitergeleitet.
+8. Die neue Stellenanzeige erscheint anschließend unter "Aktive Stellenanzeigen".
+9. Anschließend Auf "Bearbeiten" klicken, um eine aktive Stellenanzeige zu bearbeiten. Die Angaben ändern und mit "Stellenanzeige bearbeiten" speichern.
+10. Auf "Archivieren" klicken, um eine aktive Stellenanzeige in den Bereich "Archivierte Stellenanzeigen" zu verschieben.
+11. Auf "Wiederherstellen" klicken, um eine archivierte Stellenanzeige wiederherzustellen und zurück in die Liste der aktiven Stellenanzeigen zu verschieben.
+
 
 | Activities | Proof, e.g., git commits | Sources used |
 | :-- | :-- | :-- |
-| [Design Challenge research] | [Research traces](../product-discovery/01-design-challenge.md#raw-materia) | See left |
-| [Refactor to use Flask Blueprints] | [d816e4](https://github.com/hwrberlin/fswd/commit/d816e4), [75a6c1](https://github.com/hwrberlin/fswd/commit/75a6c1) | [Flask Documentation](https://flask.palletsprojects.com/en/stable/blueprints/#the-concept-of-blueprints) |
-|  |  |  |
-|  |  |  |
-|  |  |  |
+| Erstellung / Registrierung des Blueprints für die Stellenanzeigenverwaltung in der Flask-Anwendung | [a6154d9](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/a6154d9), [1177e91](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/1177e91) | [Flask-Dokumentation – Blueprints](https://flask.palletsprojects.com/en/stable/blueprints/), AI Directory |
+| Implementierung des Formulars, des HTML-Templates und der Backend-Logik zum Erstellen von Stellenanzeigen | [a6154d9](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/a6154d9), [1177e91](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/1177e91), [6647cce](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/6647cce), [06777da](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/06777da) | [User Interfaces](https://hwrberlin.github.io/fswd/user-interfaces.html), [Flask routing + requests](https://hwrberlin.github.io/fswd/flask.html), [SQLAlchemy](https://hwrberlin.github.io/fswd/sqlalchemy.html), [Flask-SQLAlchemy – Legacy Query Interface](https://flask-sqlalchemy.readthedocs.io/en/stable/legacy-query/), AI Directory |
+| Anpassung der Formularfelder an das Datenbankmodell und Implementierung der Auswahlfelder für Beschäftigungsart und Studiengang| [362c3e3](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/362c3e3), [6647cce](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/6647cce), [ed5da60](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/ed5da60) | [User Interfaces](https://hwrberlin.github.io/fswd/user-interfaces.html), [SQLAlchemy](https://hwrberlin.github.io/fswd/sqlalchemy.html), [Flask-SQLAlchemy – Legacy Query Interface](https://flask-sqlalchemy.readthedocs.io/en/stable/legacy-query/), AI Directory |
+| Implementierung der Login-Pflicht und der Zugriffskontrolle für unternehmenseigene Stellenanzeigen | [6647cce](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/6647cce) | [Flask routing + requests](https://hwrberlin.github.io/fswd/flask.html), [Flask-SQLAlchemy – Legacy Query Interface](https://flask-sqlalchemy.readthedocs.io/en/stable/legacy-query/), AI Directory |
+| Implementierung der Datenbankabfragen und der getrennten Darstellung aktiver und archivierter Stellenanzeigen | [6647cce](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/6647cce), [8f82ee6](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/8f82ee6), [06777da](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/06777da) | [SQLAlchemy](https://hwrberlin.github.io/fswd/sqlalchemy.html), [Flask-SQLAlchemy – Legacy Query Interface](https://flask-sqlalchemy.readthedocs.io/en/stable/legacy-query/), [Full-stack web development](https://hwrberlin.github.io/fswd/fswd-intro.html), [HTML + CSS](https://hwrberlin.github.io/fswd/html-css.html), AI Directory |
+| Implementierung der Bearbeitungsfunktion für Stellenanzeigen mit vorausgefüllten Formularfeldern | [6647cce](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/6647cce), [06777da](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/06777da) | [User Interfaces](https://hwrberlin.github.io/fswd/user-interfaces.html), [SQLAlchemy](https://hwrberlin.github.io/fswd/sqlalchemy.html), [Flask-SQLAlchemy – Legacy Query Interface](https://flask-sqlalchemy.readthedocs.io/en/stable/legacy-query/), AI Directory |
+| Implementierung der statusbasierten Archivierung und Wiederherstellung von Stellenanzeigen | [6647cce](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/6647cce), [ed5da60](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/ed5da60), [06777da](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/06777da) | Eigene Designentscheidung ([DD-04](../design-decisions/dd-04.md)), [SQLAlchemy](https://hwrberlin.github.io/fswd/sqlalchemy.html), [Flask-SQLAlchemy – Legacy Query Interface](https://flask-sqlalchemy.readthedocs.io/en/stable/legacy-query/), AI Directory |
+| Gestaltung der Templates und Formulare mit Bootstrap | [8f82ee6](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/8f82ee6), [06777da](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/06777da) | [User Interfaces](https://hwrberlin.github.io/fswd/user-interfaces.html), AI Directory |
+| Anpassung des Modells `JobPosts` (Foreign Keys, Relationships, Status und Standort) | [b6d6247](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/b6d6247), [ed5da60](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/ed5da60), [06777da](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/06777da) | [SQLAlchemy](https://hwrberlin.github.io/fswd/sqlalchemy.html), AI Directory |
+
 
 ---
 
