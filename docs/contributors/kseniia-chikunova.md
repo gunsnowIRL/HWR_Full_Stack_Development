@@ -104,11 +104,11 @@ Während der Bearbeitung des projektes stützte ich mich in erster Linie auf die
 + **Flask Blueprints:** https://flask.palletsprojects.com/en/stable/blueprints/
 + **Secret Key Konfiguration:** https://flask.palletsprojects.com/en/stable/config/#SECRET_KEY
 + **Login:** https://flask-login.readthedocs.io/en/latest/#flask-login ; https://blog.miguelgrinberg.com/post/the-flask-mega-tutorial-part-v-user-logins
-+ **Nutzung von UserMixin:** https://stackoverflow.com/questions/63231163/what-is-the-usermixin-in-flask
++ **Nutzung von UserMixin:** https://stackoverflow.com/questions/63231163/what-is-the-usermixin-in-flask ; https://flask-login.readthedocs.io/en/latest/#flask_login.UserMixin
 + **Logout:** https://blog.miguelgrinberg.com/post/the-flask-mega-tutorial-part-v-user-logins
 + **Password-Hashing**: https://werkzeug.palletsprojects.com/en/stable/utils/#werkzeug.security.generate_password_hash
 + **Formulare und Validierung (WTF/Flask-WTForms):** https://flask.palletsprojects.com/en/stable/patterns/wtforms/ ; https://wtforms.readthedocs.io/en/2.3.x/validators/ ; https://flask-wtf.readthedocs.io/en/1.0.x/api/
-+ **SelectField:** https://wtforms.readthedocs.io/en/2.3.x/fields/#wtforms.fields.SelectField
++ **SelectField & choices:** https://wtforms.readthedocs.io/en/2.3.x/fields/#wtforms.fields.SelectField
 + **Datei-Uploads (FileField und secure_filename):** https://flask-wtf.readthedocs.io/en/1.2.x/form/ ; https://blog.miguelgrinberg.com/post/handling-file-uploads-with-flask
 + **Attributprüfung mit hasattr():** https://stackabuse.com/bytes/check-if-an-object-has-an-attribute-in-python/
-+ **frontend-Styling & Komponente:** https://getbootstrap.com/
++ **Frontend-Styling & Komponente:** https://getbootstrap.com/

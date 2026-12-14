@@ -7,6 +7,8 @@ from wtforms.validators import DataRequired, Email, Length, Optional
 from db import User
 from wtforms import HiddenField
 
+#Informiert u.a hier (bezüglich der Registrationform und Loginform): https://flask.palletsprojects.com/en/stable/patterns/wtforms/ ;
+# https://wtforms.readthedocs.io/en/2.3.x/validators/ ; https://flask-wtf.readthedocs.io/en/1.0.x/api/
 class StudentRegistrationForm(FlaskForm):
     email = EmailField(
         'E-Mail-Adresse', 
@@ -29,7 +31,7 @@ class StudentRegistrationForm(FlaskForm):
 
     def validate_email(self, email):
         email=email.data.strip()
-        if User.query.filter_by(email=email).first(): #erstes email ist Spalte in der db, zweite ist Variable mit Eingabe aus dem Formular; first--> erster Treffer als Objekt zurückgeben, wenn es existiert, sonst None
+        if User.query.filter_by(email=email).first(): #erste email ist Spalte in der db, zweite ist Variable mit Eingabe aus dem Formular; first--> erster Treffer als Objekt zurückgeben, wenn es existiert, sonst None
             raise ValidationError('Diese E-Mail-Adresse ist bereits vergeben.')
 
         if not email.endswith('@stud.hwr-berlin.de'):
@@ -57,7 +59,7 @@ class CompanyRegistrationForm(FlaskForm):
 
     def validate_email(self, email):
         email=email.data.strip()
-        if User.query.filter_by(email=email).first(): #erstes email ist Spalte in der db, zweite ist Variable mit Eingabe aus dem Formular; first--> erster Treffer als Objekt zurückgeben, wenn es existiert, sonst None
+        if User.query.filter_by(email=email).first(): #erste email ist Spalte in der db, zweite ist Variable mit Eingabe aus dem Formular; first--> erster Treffer als Objekt zurückgeben, wenn es existiert, sonst None
             raise ValidationError('Diese E-Mail-Adresse ist bereits vergeben.')
 
 class LoginForm(FlaskForm):
@@ -90,7 +92,7 @@ class StudentProfile(FlaskForm):
         validators = [DataRequired(message="E-Mail-Adresse ist erforderlich"), 
                       Email(message="Ungültige E-Mail-Adresse")]
     )
-
+    # Informiert u.a hier: https://wtforms.readthedocs.io/en/2.3.x/fields/#wtforms.fields.SelectField
     study_program_id = SelectField(
            'Studiengang',
             coerce=int, 
@@ -101,7 +103,8 @@ class StudentProfile(FlaskForm):
         'Semester',
         validators=[Length(max=10, message="Semester darf maximal 10 Zeichen lang sein")]
     )
-
+    # Informiert u.a hier (bezüglich Avatar und Dokumente hochladen): https://flask-wtf.readthedocs.io/en/1.2.x/form/ ;
+    # https://blog.miguelgrinberg.com/post/handling-file-uploads-with-flask
     avatar = FileField(
         'Profilbild',
         validators=[FileAllowed(['jpg', 'png'], message="Nur JPG- und PNG-Dateien sind erlaubt")]
@@ -122,7 +125,7 @@ class EditStudentProfile(FlaskForm):
         'Vor- und Nachname',
         validators=[DataRequired(message="Vor- und Nachname ist erforderlich")]
     )
-
+    
     study_program_id = SelectField(
         'Studiengang',
         coerce=int, 
