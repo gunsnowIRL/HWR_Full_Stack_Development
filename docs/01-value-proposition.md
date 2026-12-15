@@ -55,7 +55,9 @@ Für die Angebotsseite werden sowohl von den Studierenden als auch von den Unter
 
 Die Praktikumsplattform "PraFi" verbindet Unternehmen und Studierende, indem sie eine zentrale Schnittstelle für die Vermittlung von Praktikumsangeboten bereitstellt. Außerdem ermöglicht die Plattform eine Kontaktaufnahme zwischen den beiden Nutzergruppen. Studierende können passende Praktikumsangebote entdecken, während Unternehmen ihre Angebote veröffentlichen und potenzielle Bewerber erreichen können. Die Funktionen, wie beispielsweise Jobangebote, Favoriten und Bewerber unterstützen den gesamten Vermittlngsprozess.
 
-### Demand-Side Happy Path
+### Happy Path (as per Submission)
+[Happy-Path im Repository](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/blob/main/docs/assets/html/Happy_Path_Submission.jpg)
+### Demand-Side Happy Path (as per Assignment)
 
 <img width="930" height="604" alt="image" src="https://github.com/user-attachments/assets/940ee470-93c3-46b7-8e2f-b1bdb523dbf0" />
 
