@@ -3,10 +3,6 @@
 <div class="container my-4">
     <h2>Meine Favoriten</h2>
 
-    {% for category, message in get_flashed_messages(with_categories=true) %}
-    <div class="alert theme-{{ category }}">{{ message }}</div>
-    {% endfor %}
-
     {% if favorites %}
     <table class="table">
         <thead>
@@ -40,7 +36,7 @@
         </tbody>
     </table>
     {% else %}
-    <p>Sie haben noch keine Stellenanzeige zu Ihren Favoriten hinzugefügt</p>
+    <p>Sie haben noch keine Stellenanzeige zu Ihren Favoriten hinzugefügt.</p>
     {% endif %}
     </div>
     {% endblock %}
