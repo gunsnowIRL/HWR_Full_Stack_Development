@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Startseite</title>
+  <title>PraFi-Dein Praktikumsportal</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet"
     integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
 </head>
@@ -27,9 +27,8 @@
             <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
           </div>
           <div class="drawer-body">
-            <div class="nav nav-pills navbar-nav">
-              <!-- aria current muss irgendwie nicht gehardcoded sein -->
-              <a class="nav-link active shadow-lg theme-danger" id="nav-home" aria-current="page" style=" color: var(--bs-white)"
+            <div class="nav  navbar-nav">
+              <a class="nav-link text-white" aria-current="page"
                 href="{{ url_for('stellen.index') }}">Startseite</a>
               {% if current_user.is_authenticated and current_user.role == 'student' %}
               <a class="nav-link" id="nav-favorites" href="{{ url_for('favorites.my_favorites') }}">Favoriten</a>
@@ -37,13 +36,14 @@
               {% endif %}
               {% if current_user.is_authenticated and current_user.role == 'company' %}
               <a class="nav-link" id="nav-received-applications" href="{{ url_for('applications.received_applications') }}">Bewerbungen</a>
+              <a class="nav-link" id="nav-received-applications" href="{{ url_for('stellen_verwalten.meine_stellen') }}">Meine Anzeigen</a>
               {% endif %}
               <!-- hier ähnliche logik eingebaut mit if, wie bei profiles company und students bei den avatars;
                mir ist während des "testens" der seite aufgefallen, dass ich in der Navbar für profil NUR Studenten Profil verlinkt habe, muss aber nach rolle geprcft werden-->
-              {%if current_user.role=="student"%}
-              <a class="nav-link" id="nav-profile" href="{{ url_for('auth.student_profile') }}">Profil</a>
-              {%elif current_user.role == "company"%}
-               <a class="nav-link" id="nav-profile" href="{{ url_for('auth.company_profile') }}">Profil</a>
+              {%if current_user.is_authenticated and current_user.role == 'student'%}
+              <a class="nav-link" href="{{ url_for('auth.student_profile') }}">Profil</a>
+              {%elif current_user.is_authenticated and current_user.role == 'company' %}
+               <a class="nav-link" href="{{ url_for('auth.company_profile') }}">Profil</a>
               {%endif%}
               {% if current_user.is_authenticated %}
               <a class="nav-link" id="nav-logout" href="{{ url_for('auth.logout') }}">Logout</a>
@@ -52,13 +52,12 @@
               {% endif %}
             </div>
             <!-- GET an die Startseite, damit die Suche dieselbe Route und dieselbe Filterfunktion nutzt -->
-            <form class="d-flex ms-auto" role="search" method="get" action="{{ url_for('stellen.index') }}">
-              <!-- name="q" liest filter_aus_anfrage() in stellen.py aus, value behält den Begriff nach dem Suchen -->
-              <input class="form-control me-2 shadow p-3 bg-body rounded" type="search" name="q"
-                value="{{ request.args.get('q', '') }}" placeholder="Suchbegriffe eingeben" aria-label="Search" />
-              <button class="btn-outline shadow-lg p-3 rounded theme-danger" type="submit">Suchen</button>
-              <!-- hier überlegen, ob nicht besser noch eigene CSS (siehe style) -->
-            </form>
+    <form class="d-flex ms-auto" role="search" method="get" action="{{ url_for('stellen.index') }}">
+    <!-- name="q" liest filter_aus_anfrage() in stellen.py aus, value behält den Begriff nach dem Suchen -->
+    <input class="form-control me-2 shadow p-3 bg-body rounded" type="search" name="q"
+      value="{{ request.args.get('q', '') }}" placeholder="Suchbegriffe eingeben" aria-label="Search" />
+    <button class="btn-outline shadow-lg p-3 rounded theme-danger" type="submit">Suchen</button>
+   </form>
           </div>
           </dialog>
       </div>
