@@ -3,15 +3,7 @@
 <div class="container my-4">
     <h2>Eingegangene Bewerbungen</h2>
 
-    {% with messages = get_flashed_messages(with_categories=true) %}
-    {% if messages %}
-    {% for category, message in messages %}
-    <div class="alert theme-{{ category }}">{{ message }}</div>
-    {% endfor %}
-    {% endif %}
-    {% endwith %}
-
-    {% if entries %}
+{% if entries %}
     <table class="table mt-3">
       <thead>
         <tr>

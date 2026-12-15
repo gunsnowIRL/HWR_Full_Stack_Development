@@ -14,6 +14,8 @@ def create_app():
     #Informiert u.a hier: https://flask-login.readthedocs.io/en/latest/#flask-login ; https://blog.miguelgrinberg.com/post/the-flask-mega-tutorial-part-v-user-logins
     login_manager = LoginManager()
     login_manager.login_view = 'auth.login' #Wohin nicht eingeloggte User weitergeleitet werden
+    login_manager.login_message = 'Bitte melden Sie sich an, um diese Seite aufzurufen.'
+    login_manager.login_message_category = 'warning'
     login_manager.init_app(app)
     app.cli.add_command(init_db)
 
