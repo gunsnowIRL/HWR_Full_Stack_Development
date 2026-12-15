@@ -10,11 +10,9 @@
 
 ### Personal goals
 
-My main goal for this module is to get a good grade.
+Ich möchte die Grundlagen der Full-Stack-Webentwicklung und insbesondere Python richtig verstehen. Als Wirtschaftsinformatikstudent sehe ich das auch als einen wichtigen Bestandteil meines Studiums.
 
-I want to properly understand the basics of full-stack web development and especially Python. As an information systems student, I see it as part of my degree.
-
-Personally, I'm hoping for a smooth workflow, good group work and a good time together.
+Persönlich wünsche ich mir einen reibungslosen Arbeitsablauf, eine gute Zusammenarbeit in der Gruppe und eine angenehme gemeinsame Zeit.
 
 ## Eidesstattliche Erklärung
 
@@ -71,7 +69,7 @@ Zudem hatte ich eine Zugriffskontrolle implementiert, die sicherstellt, dass nur
 | Implementierung der Bearbeitungsfunktion für Stellenanzeigen mit vorausgefüllten Formularfeldern | [6647cce](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/6647cce), [06777da](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/06777da) | [User Interfaces](https://hwrberlin.github.io/fswd/user-interfaces.html), [SQLAlchemy](https://hwrberlin.github.io/fswd/sqlalchemy.html), [Flask-SQLAlchemy – Legacy Query Interface](https://flask-sqlalchemy.readthedocs.io/en/stable/legacy-query/), AI Directory |
 | Implementierung der statusbasierten Archivierung und Wiederherstellung von Stellenanzeigen | [6647cce](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/6647cce), [ed5da60](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/ed5da60), [06777da](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/06777da) | Eigene Designentscheidung ([DD-04](../design-decisions/dd-04.md)), [SQLAlchemy](https://hwrberlin.github.io/fswd/sqlalchemy.html), [Flask-SQLAlchemy – Legacy Query Interface](https://flask-sqlalchemy.readthedocs.io/en/stable/legacy-query/), AI Directory |
 | Gestaltung der Templates und Formulare mit Bootstrap | [8f82ee6](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/8f82ee6), [06777da](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/06777da) | [User Interfaces](https://hwrberlin.github.io/fswd/user-interfaces.html), AI Directory |
-| Anpassung des Modells `JobPosts` (Foreign Keys, Relationships, Status und Standort) | [b6d6247](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/b6d6247), [ed5da60](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/ed5da60), [06777da](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/06777da) | [SQLAlchemy](https://hwrberlin.github.io/fswd/sqlalchemy.html), AI Directory |
+| Anpassung des Modells `JobPosts` `LikedJobPosts` und `Applicants` (Foreign Keys, Relationships, Status und Standort) | [b6d6247](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/b6d6247), [ed5da60](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/ed5da60), [06777da](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/06777da) | [SQLAlchemy](https://hwrberlin.github.io/fswd/sqlalchemy.html), AI Directory |
 
 
 ---
@@ -97,9 +95,9 @@ Dieses umfasst die Bereiche App Scope und Data Integration.
 
 ## Design Decisions that I led
 
-- [00: Title](../design-decisions/dd-00.md)
-- [01: How to access the database - SQL or SQLAlchemy](../design-decisions/dd-01.md)
-
+- [01: Bestimmung der Datenbankmodelle für Benutzer und Profile](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/blob/main/docs/design-decisions/dd-01.md)
+- [02: Getrennte Darstellung aktiver und archivierter Stellenanzeigen](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/blob/main/docs/design-decisions/dd-02.md#02-getrennte-darstellung-aktiver-und-archivierter-stellenanzeigen)
+- [04: Archivieren statt Löschen von Stellenanzeigen](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/blob/main/docs/design-decisions/dd-04.md)
 ---
 
 ## AI Directory
@@ -115,10 +113,10 @@ Dieses umfasst die Bereiche App Scope und Data Integration.
 | 05 | ChatGPT (Chat) | Fehleranalyse und Korrektur des Stellenanzeigenformulars | `stellen_verwalten.py`, `forms.py`, HTML-/Jinja-Templates | **10.12.2026:** Bereitstellung des bestehenden Backend- und Frontend-Codes sowie der Terminalausgaben. Analyse des fehlerhaften Formular-Submits und Codevorschläge zur Formularanbindung, Validierung und Verwendung von `form.hidden_tag()`. |
 | 06 | ChatGPT (Chat) | Überprüfung und Anpassung der Darstellung von aktiven und archivierten Stellenanzeigen | HTML-/Jinja-Templates von V2 | **10.12.2026:** Bereitstellung der bestehenden Templates zur Stellenanzeigenverwaltung. Korrekturvorschläge zur Darstellung der Stellenanzeigen und zur Einbindung der Archivierungs- und Wiederherstellungsfunktionen mittels POST-Formularen. |
 | 07 | ChatGPT (Chat) | Verständnis der Datenbankinitialisierung und Datenbankpersistenz | `db.py`, `app.py`, lokale SQLite-Datenbank | **10.–11.12.2026:** Fragen zum Verhalten der Datenbank beim Neustart der Anwendung und zur Wiederherstellung der Testdaten. Erklärung des bestehenden CLI-Befehls `flask --app app init-db` und des Unterschieds zwischen einem Neustart und einer erneuten Datenbankinitialisierung. |
-| 08 | ChatGPT (Chat) | Analyse des Login-Verhaltens und Verständnis von HTTP-Statuscodes | Authentifizierung | **12.12.2026:** „ich habe mich angemeldet und aber lande wieder im Login Screen (...) Das heißt doch, dass ich angemeldet bin oder nicht“ – Erklärung des HTTP-Statuscodes 200 und Analyse des Verhaltens beim Absenden des Login-Formulars. |
+| 08 | ChatGPT (Chat) | Analyse des Login-Verhaltens und Verständnis von HTTP-Statuscodes | Authentifizierung | **12.12.2026:** „ich habe mich angemeldet und aber lande wieder im Login Screen (...) Das heißt doch, dass ich angemeldet bin oder nicht“ – Erklärung des HTTP-Statuscodes 200, bzw. 304 und Analyse des Verhaltens beim Absenden des Login-Formulars. |
 | 09 | ChatGPT (Chat) | Überprüfung der Mermaid-ERD-Syntax | Data-Model-Dokumentation | **14.–15.12.2026:** Fragen zur korrekten Darstellung von Kardinalitäten, Primär- und Fremdschlüsseln sowie zur Abbildung der Beziehungen zwischen Benutzerkonten und Profilen. |
 | 10 | ChatGPT (Chat) | Fachliche und sprachliche Überprüfung der Datenmodelldokumentation | Data-Model-Dokumentation | **14.–15.12.2026:** Bereitstellung der Dokumentationsabschnitte zur Überprüfung ihrer fachlichen Richtigkeit und Verständlichkeit. Überprüfung der Beschreibungen zu Benutzerrollen, Profilen, Studiengängen, Stellenanzeigen, Favoriten und Bewerbungen. |
-| 11 | ChatGPT (Chat) | Unterstützung bei der Formulierung der eigenen Verantwortlichkeiten | Ownership-Dokumentation | **15.12.2026:** Unterstützung bei der Formulierung, Strukturierung und Angabe geeigneter Nachweise. |
+| 11 | ChatGPT (Chat) | Unterstützung bei der Formulierung der eigenen Verantwortlichkeiten | Portfolio-Ownership | **15.12.2026:** Unterstützung bei der Formulierung, Strukturierung und Angabe geeigneter Nachweise. |
 | 13 | GitHub Copilot (Inline Code Completion) | Autovervollständigung bei der Backend-Implementierung | `stellen_verwalten.py` | Autovervollständigung beim Schreiben von Routen und Funktionen in VS Code. Keine expliziten Chat-Prompts. |
 | 14 | GitHub Copilot (Inline Code Completion) | Autovervollständigung bei der Formularimplementierung | `forms.py` (`JobPostForm`) | Autovervollständigung bei der Definition von Formularfeldern in VS Code. Keine expliziten Chat-Prompts. |
 | 15 | GitHub Copilot (Inline Code Completion) | Autovervollständigung bei der Frontend-Implementierung | HTML-/Jinja-Templates von V2 | Autovervollständigung beim Schreiben von HTML- und Jinja-Code in VS Code. Keine expliziten Chat-Prompts. |
