@@ -33,8 +33,8 @@ PraFi ist die perfekte Lösung für sie und das Unternehmen! Mit PraFi erstellt 
 
 ### 1. Mailwechsel mit der Praxisberatung FB1 (Yasin)
 
-- **Anfrage** (12.10.2026, Yasin an die Praxisberatung FB1): ob Unternehmen bestimmte Kriterien erfüllen müssen, um auf GOPraktikum gelistet zu werden. [Screenshot](material/02-up/2026-10-12-mail-anfrage-praxisberatung.jpg)
-- **Antwort** (eingegangen bis 15.10.2026, Fachkoordination Praxisberatung FB1): [Screenshot](material/02-up/2026-10-15-mail-antwort-praxisberatung.jpg)
+- **Anfrage** (12.10.2026, Yasin an die Praxisberatung FB1): ob Unternehmen bestimmte Kriterien erfüllen müssen, um auf GOPraktikum gelistet zu werden. [Screenshot](material/01-design-challenge/WhatsAppImage2026-12-14at17.01.59.jpeg)
+- **Antwort** (eingegangen bis 15.10.2026, Fachkoordination Praxisberatung FB1): [Screenshot](material/01-design-challenge/WhatsAppImage2026-12-14at17.01.43.jpeg)
   - Verweis auf GOPraktikum: https://gopraktikum.hwr-berlin.de/de/vacancies/new
   - "GOPraktikum ist ein Teil des Stelletickets der HWR, quasi der kleine Bruder."
   - Idee 1: "wenn auch suchende Studierende etwas posten könnten"

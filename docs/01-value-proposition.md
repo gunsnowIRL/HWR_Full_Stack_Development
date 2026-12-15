@@ -45,7 +45,7 @@ Unser Ziel ist es eine Praktikumsplattform für die HWR Berlin zu entwickeln, di
 
 ### Solution for the Demand Side
 
-Auf der Demand-Seite werden sowohl die Studierenden, die sich auf der Seite als Praktikanten anbieten, als auch die Unternehmen, deren Arbeitsplätze benötigt werden, mit einem Profil abgedeckt. So können sowohl die Studierenden als auch die Unternehmen auf der Supply-Seite eine schnelle Vorauswahl treffen, ob entsprechende Angebote auf ihr persönliches Interessenprofil passen. Außerdem werden für die Studierenden Möglichkeiten geboten, das Angebot auf der Seite zu sortieren, etwa nach Studiengang, um eine Eignung der Praktikumsgeber für das eigene Fertigkeitsprofil sicherzustellen. Für die Übersichtlichkeit wird zudem eine Favoriten-Funktion bereitgestellt, die es erlaubt, mehrere Praktikumsgeber abzuspeichern und später erneut aufzurufen. Dadurch wird die Suche nach Praktika auf eine Webapp beschränkt. 
+Auf der Demand-Seite werden sowohl die Studierenden, die sich auf der Seite als Praktikanten anbieten, als auch die Unternehmen, deren Arbeitsplätze benötigt werden, mit einem Profil abgedeckt. So können sowohl die Studierenden als auch die Unternehmen auf der Supply-Seite eine schnelle Vorauswahl treffen, ob entsprechende Angebote auf ihr persönliches Interessenprofil passen. Außerdem werden für die Studierenden Möglichkeiten geboten, das Angebot auf der Seite zu sortieren, etwa nach Studiengang, um eine Eignung der Praktikumsgeber für das eigene Fertigkeitsprofil sicherzustellen. Für die Übersichtlichkeit wird zudem eine Favoriten-Funktion bereitgestellt, die es erlaubt, mehrere Praktikumsstellen abzuspeichern und später erneut aufzurufen. Dadurch wird die Suche nach Praktika auf eine Webapp beschränkt. 
 
 ### Solution for the Supply Side
 
@@ -57,6 +57,8 @@ Die Praktikumsplattform "PraFi" verbindet Unternehmen und Studierende, indem sie
 
 ### Happy Path (as per Submission)
 [Happy-Path im Repository](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/blob/main/docs/assets/html/Happy_Path_Submission.jpg)
+
+![Happy Path](assets/html/Happy_Path_Submission.jpg)
 ### Demand-Side Happy Path (as per Assignment)
 
 <img width="930" height="604" alt="image" src="https://github.com/user-attachments/assets/940ee470-93c3-46b7-8e2f-b1bdb523dbf0" />
@@ -109,6 +111,6 @@ Chat: <img width="1185" height="842" alt="image" src="https://github.com/user-at
 Meine Stellenanzeigen: <img width="1187" height="841" alt="image" src="https://github.com/user-attachments/assets/1baf09ea-bb13-439d-9167-0d25b3f66ae2" />
 
 
-- SVG-Visualisierung im Repo: [Visualisierung als SVG](assets/images/Happy_Paths.svg)
+- SVG-Visualisierung im Repo: [Visualisierung als SVG](assets/html/Happy_Paths.svg)
 - Link zum Figma-Projekt: [Erst-Visualisierung der Web-App](https://www.figma.com/design/mNUL20xoICYd0ZvvsiPgz0/AppDevelopment?node-id=0-1&p=f&t=wrRFWj0ddMC6KJ3H-0)
 

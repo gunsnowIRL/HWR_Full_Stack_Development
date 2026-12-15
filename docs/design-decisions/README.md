@@ -2,11 +2,14 @@
 
 # Design Decisions
 
-- [00: Nicht-Implementierung der hochschulseitigen Prüfung der Angebote direkt auf der Plattform](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/blob/main/docs/design-decisions/dd-00.md) (Hannes Gantzkow)
-- [01: Bestimmung der Datenbankmodelle für Benutzer und Profile](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/blob/main/docs/design-decisions/dd-01.md) (Yasin Bektas)
-- [02: Getrennte Darstellung aktiver und archivierter Stellenanzeigen](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/blob/main/docs/design-decisions/dd-02.md) (Yasin Bektas)
-- [03: Flask Blueprint vs app.py](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/blob/main/docs/design-decisions/dd-03.md) (Kseniia Chikunova)
-- [04: Archivieren statt Löschen von Stellenanzeigen](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/blob/main/docs/design-decisions/dd-04.md) (Yasin Bektas)
-- [05: Einsatz von Flask-WTForms](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/blob/main/docs/design-decisions/dd-05.md) (Kseniia Chikunova)
-- [06: Ortsfilter in Python statt als DB-Abfrage](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/blob/main/docs/design-decisions/dd-06.md) (Hannes Gantzkow)
-- [07: Kombinierbare Filter in der Datenbankabfrage statt in Python](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/blob/main/docs/design-decisions/dd-07.md) (Hannes Gantzkow)
+- [00: Nicht-Implementierung der hochschulseitigen Prüfung der Angebote direkt auf der Plattform](dd-00.md) (Hannes Gantzkow)
+- [01: Bestimmung der Datenbankmodelle für Benutzer und Profile](dd-01.md) (Yasin Bektas)
+- [02: Getrennte Darstellung aktiver und archivierter Stellenanzeigen](dd-02.md) (Yasin Bektas)
+- [03: Flask Blueprints statt einer einzigen app.py](dd-03.md) (Kseniia Chikunova)
+- [04: Archivieren statt Löschen von Stellenanzeigen](dd-04.md) (Yasin Bektas)
+- [05: TITEL AUS dd-05.md](dd-05.md) (Kseniia Chikunova)
+- [06: Ortsfilter in Python statt in der Datenbankabfrage](dd-06.md) (Hannes Gantzkow), obsolete, ersetzt durch 07
+- [07: Kombinierbare Filter in der Datenbankabfrage statt in Python](dd-07.md) (Hannes Gantzkow)
+- [08: Kontakt per E-Mail statt eigenem Chat](dd-08.md) (Mert Karadag)
+- [09: Bewerbungsstatus als feste Zustände mit erlaubten Übergängen](dd-09.md) (Mert Karadag)
+- [10: Favoriten per POST-Formular mit CSRF-Schutz statt GET-Link](dd-10.md) (Mert Karadag)

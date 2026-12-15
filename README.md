@@ -1,8 +1,8 @@
 # PraFi - Praktikumsfinder
 ## Beschreibung
-[Include a short project description. Below, include a representative, attractive screenshot of your final web app.]
+![PraFi Startseite](docs/assets/html/Startseite-Studentensicht.png)
 
-PraFi ist eine zentrale Praktikumsplattform, die die Unternehmen und die Studierenden der HWR Berlin zusammenbringt. Die Plattform verfolgt das Ziel, die Praktikumssuche und -vermittlung übersichtlicher und effizienter zu gestalten. Die Studierenden der HWR Berlin können über die Pattform passende Praktikumsangebote entdecken, nach verschiedenen Kriterien filtern, Unternehmen als favoriten markieren und eigenes Profil erstellen und gestalten. Die Unetrnehmen erhalten wiederum die Möglichkeit, ihre Praktikumsstellen zu veröffentllichen, Unternehmensprofile anzulegen und gezielt qualifizierte Studierende zu finden. Die Plattform schafft mithilfe ihrer Features eine Schnittstelle, die den Vermittlungsprozess sowohl für die Studierenden der HWR Berlin, als auch für die Unternehmen, vereinfacht.
+PraFi ist eine zentrale Praktikumsplattform, die die Unternehmen und die Studierenden der HWR Berlin zusammenbringt. Die Plattform verfolgt das Ziel, die Praktikumssuche und -vermittlung übersichtlicher und effizienter zu gestalten. Die Studierenden der HWR Berlin können über die Pattform passende Praktikumsangebote entdecken, nach verschiedenen Kriterien filtern, Unternehmen als favoriten markieren und eigenes Profil erstellen und gestalten. Die Unetrnehmen erhalten wiederum die Möglichkeit, ihre Praktikumsstellen zu veröffentllichen, Unternehmensprofile anzulegen und eingehende Bewerbungen mit Lebenslauf an einem Ort sehen. Die Plattform schafft mithilfe ihrer Features eine Schnittstelle, die den Vermittlungsprozess sowohl für die Studierenden der HWR Berlin, als auch für die Unternehmen, vereinfacht.
 
 ## Tech Stack
 
@@ -35,7 +35,7 @@ source venv/bin/activate
 Windows:
 ```bash
 py -m venv venv
-source venv\Scripts\Activate.ps1
+venv\Scripts\Activate.ps1
 ```
 
 3. Requirements insttallieren
@@ -43,18 +43,19 @@ source venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
 
-4. DB mit Testdaten neu anlegen / Zurücksetzen vonn instance/prafi.sqlite
+4. (optional, nach einchecken der prafi.sqlite nicht mehr nötig):
+DB mit Testdaten neu anlegen / Zurücksetzen vonn instance/prafi.sqlite
 ```bash
 flask init-db
 ```
+Achtung: Danach gibt es nur noch die Testzugänge, die sich in der db.py finden (kontakt@muster-gmbh.de, jobs@beispiel-ag.de, max@stud.hwr-berlin.de jeweils mit Passwort test1234). Für den Happy Path ist tdieser Schritt nicht nötig. 
 
 5. App starten
-
-Im Browser http://127.0.0.1:5000 öffnen
-
 ```bash
 flask run
 ```
+Im Browser http://127.0.0.1:5000 öffnen
+
 
 ## Unsere Testzugänge:
 
@@ -97,7 +98,7 @@ Passwort für alle Testkonten: **test1234**
 
 | Methode | Pfad | Beschreibung |
 |---|---|---|
-| GET | /api/stellen/ | Alle aktiven Stellen als JSON. Filter kombinierbar: ?location=Berlin&employment_type=Pflichtpraktikum&study_program=1 |
+| GET | /api/stellen/ | Alle aktiven Stellen als JSON. Filter kombinierbar: ?location=Berlin&employment_type=Pflichtpraktikum&study_program=1. Suche in Titel, Beschreibung und Ort: ?q=z.B.Berlin |
 | GET | /api/stellen/<id> | Eine aktive Stelle als JSON, sonst 404 mit {"fehler": "Stelle nicht gefunden"} |
 
 ## Refinements since Submission

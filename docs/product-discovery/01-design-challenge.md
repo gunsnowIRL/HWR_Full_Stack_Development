@@ -7,7 +7,7 @@
 
 ## Raw Material
 
-### Ablauf (belegt)
+### Ablauf
 
 | Datum | Was | Beleg |
 | :-- | :-- | :-- |

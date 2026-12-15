@@ -10,7 +10,7 @@ Stand der Umsetzung laut Repo am 14.12.2026 (Commit `fe1b456`), Suche und Merkli
 | :-- | :-- | :-- |
 | Zentrale Stellenbörse: Unternehmen veröffentlichen Praktikumsstellen | Canvas 12.10. ("Praktikumsplattform"), README 26.10. | Umgesetzt (V2 Stellen verwalten, Yasin. V3 Stellen finden, Hannes) |
 | Filter nach Ort, Art der Anstellung und Studiengang, kombinierbar | Canvas 12.10. ("Filterfunktion (?)"), Vorschläge im Team 11.12. (Studiengang, Gehalt, Semester) | Umgesetzt, siehe [DD-06](../design-decisions/dd-06.md) |
-| Freie Suche (Suchfeld) | README 26.10. ("Such- und Filterfunktion") | Im Nutzertest am 14.12. ohne Funktion (Issue #42). Danach umgesetzt: Suchbegriff läuft über dieselbe Route und Filterfunktion wie die Filter (`stellen.py`, `base.html`). Commit nachtragen |
+| Freie Suche (Suchfeld) | README 26.10. ("Such- und Filterfunktion") | Im Nutzertest am 14.12. ohne Funktion (Issue #42). Danach umgesetzt: Suchbegriff läuft über dieselbe Route und Filterfunktion wie die Filter (`stellen.py`, `base.html`). [4390055](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/4390055) |
 | Zugang für Studierende nur mit Uni-Mail | Canvas 12.10. ("Anmeldung nur mit Uni-Konto", "Leadqualifizierung") | Umgesetzt (`forms.py`, Prüfung auf `@stud.hwr-berlin.de`) |
 | Studiengang im Profil | Canvas 12.10. ("Studiengangsabfrage") | Umgesetzt (Studierendenprofil, V1 Kseniia) |
 | Geprüfte Praktikumsstellen durch die Hochschule | Canvas 12.10. ("von der Uni zertifizierte Praktikumsstellen") | Bewusst nicht in der Plattform, siehe [DD-00](../design-decisions/dd-00.md) |
@@ -32,7 +32,7 @@ Stand der Umsetzung laut Repo am 14.12.2026 (Commit `fe1b456`), Suche und Merkli
 
 ### 2. Ideen der Praxisberatung (15.10.2026)
 
-Gesuche von Studierenden und Kennzeichnung favorisierter Praktikumsgeber. [Anfrage-Mail](material/01-design-decision/WhatsAppImage2026-12-14at17.01.59.jpeg), [Antwort-Mail](material/01-design-decision/WhatsAppImage2026-12-14at17.01.43.jpeg). Beide Ideen haben wir in die Value Proposition übernommen ("Schwarzes Brett", Bewertungsfunktion), aber noch nicht umgesetzt.
+Gesuche von Studierenden und Kennzeichnung favorisierter Praktikumsgeber. [Anfrage-Mail](material/01-design-decision/WhatsAppImage2026-12-14at17.01.59.jpeg), [Antwort-Mail](material/01-design-decision/WhatsAppImage2026-12-14at17.01.43.jpeg). Beide Ideen waren in der ersten Fassung der README, [Commit 71f4b5a](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/71f4b5a), ("Schwarzes Brett", Bewertungsfunktion), sind aber noch nicht umgesetzt.
 
 ### 3. Low-Res-Prototypen
 
