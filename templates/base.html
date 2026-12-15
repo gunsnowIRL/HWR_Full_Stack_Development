@@ -75,6 +75,14 @@
 </div>
 {%endif%}
 {%endwith%}
+{% if not current_user.is_authenticated and request.endpoint == 'stellen.index'%}
+<div class="alert alert-info text-center mx-auto mt-3" style="max-width: 700px;" role="alert">
+    Um alle Funktionen der PraFi Plattform zu nutzen, bitte
+    <a href="{{ url_for('auth.login') }}" class="alert-link">einloggen</a>
+    oder
+    <a href="{{ url_for('auth.register') }}" class="alert-link">registrieren</a>
+  </div>
+{% endif %}
   {% block content %}
   {% endblock %}
 </main>
