@@ -78,21 +78,21 @@ Zudem hatte ich eine Zugriffskontrolle implementiert, die sicherstellt, dass nur
 
 ## Portfolio Ownership
 
-[Indicate your [Portfolio Ownership](https://hwrberlin.github.io/fswd/assessment.html#vertical-feature-and-portfolio-ownership). Usually, it will be sufficicent to just write something like: "I owned Portfolio **B** in our **4-person** team."
+In unserem Team war ich für Portfolio **B** zuständig.
+Dieses umfasst die Bereiche App Scope und Data Integration.
 
-**In addition**, supply ample proof of ownership, primarily through work diary entries, git commit traces, and other useful artifacts. Maintain a table like this.]
-
-| Portfolio Task | Proof |
-| :-- | :-- |
-| **Discovery Process** | |
-| Plan discovery activities | [Discovery Plan](../product-discovery/material/02-up/.todo) |
-| Maintain discovery evidence | *01.11.:* I reminded everybody to upload their discovery evidence |
-| | *05.11.:* I checked all uploads for completeness |
-**API** | |
-| Integrate API behavior | [74a6b7](https://github.com/hwrberlin/fswd/commit/74a6b7) |
-| | |
-| | |
-
+| **Portfolio Task** | **Explanation** | **Proof** |
+| --- | --- | --- |
+| **App Scope** | | |
+| Synthesize discovery findings | Auswertung der Discovery-Ergebnisse und gemeinsame Ableitung der zentralen Anforderungen an die Plattform. | Gemeinsame Teambesprechungen und Ausarbeitung der Product Discovery |
+| Maintain the value proposition | Sicherstellen, dass die implementierten Funktionen mit der ursprünglichen Value Proposition übereinstimmen. | Abstimmungen mit den Teammitgliedern bezüglich der Funktionalitäten |
+| Control project scope | Eingrenzung des Funktionsumfangs der Plattform auf die wesentlichen Funktionen für Studierende und Unternehmen sowie Vermeidung unnötiger Funktionalitäten. | Gemeinsame Abstimmungen und Entscheidungen innerhalb der Teambesprechungen |
+| Maintain feedback response | Berücksichtigung des erhaltenen Feedbacks bei der weiteren Planung und Umsetzung der Plattform. | Besprechung des erhaltenen Feedbacks innerhalb des Teams |
+| **Data Integration** | | |
+| Integrate the data model | Erstellung und Implementierung eines einheitlichen relationalen Datenmodells auf Grundlage des gemeinsam erstellten ER-Modells in Miro. | [68a9fd1](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/68a9fd1) |
+| Coordinate data constraints | Anpassung der Primär- und Fremdschlüssel sowie der Beziehungen zwischen den einzelnen Tabellen. | [35c4d37](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/35c4d37), [b6d6247](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/b6d6247) |
+| Review schema changes | Abstimmung des Datenmodells mit den Implementierungen der anderen Teammitglieder und Entfernung doppelt implementierter Modelle. | [d21fc4f](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/d21fc4f), [Pull Request #12](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/pull/12) |
+| Verify database readiness | Überprüfung der Übereinstimmung des implementierten Datenmodells mit der Dokumentation sowie Erstellung des ERD mit Mermaid. | [Data Model Documentation](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/blob/main/docs/02-data-model.md) |
 ---
 
 ## Design Decisions that I led
