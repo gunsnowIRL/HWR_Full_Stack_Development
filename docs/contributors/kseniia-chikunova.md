@@ -122,6 +122,7 @@ In unserem Team habe ich das Protfolio D übernommen.
 | 09 | Gemini (Chat) | Behebung von OperationalError: no such column: student_profiles.avatar  | SQLAlchemy-Model (Students) & SQLite-Datenbankschema (student_profiles)  | Traceback der /student_profile-Route + „was genau passt nicht?“ – Geklärt, dass db.create_all() bestehende SQLite-Tabellen nicht nachträglich um neue Spalten erweitert. |
 | 10 | Gemini (Chat)| Behebung des Jinja-TypeError bei student.avatar (NoneType statt str) | Profilansicht-Template (profile_student.html)  | Jinja-Traceback (TypeError: can only concatenate str (not "NoneType") to str) + „was ist das problem“ – Fehlenden Fallback bei None identifiziert |
 | 11 | Gemini (Chat)| Behebung von AttributeError: 'str' object has no attribute 'filename' & Upload-Prüfung in WTForms | Profil-Bearbeiten-Route (edit_student_profile in auth.py)  | Traceback der /edit_student_profile-Route; (...) „gib mir einen Vorschlag (ohne code) wie ich die Überprüfung durchführen kann“ |
+| 12 | GitHub Copilot (Inline Code Completion)| Autovervollständigung bei der Vervollständigung ausschließlich kleiner Codesnipplets (nur wenige zeilen Code) an versch. Stellen | hauptsächlich in forms.py  | Autovervollständigung bei der Definition von Formularfeldern  in VS Code. Keine expliziten Chat-Prompts. |
 
 ## weitere Quellen
 
