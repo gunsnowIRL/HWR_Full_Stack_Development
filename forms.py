@@ -269,3 +269,7 @@ class JobPostForm(FlaskForm): # Formular für die Erstellung von Stellenanzeigen
     )
         
     submit_bttn = SubmitField('Stellenanzeige erstellen')
+
+
+class FavoriteForm(FlaskForm):
+    pass
