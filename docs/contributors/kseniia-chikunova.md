@@ -66,8 +66,6 @@ In dem Projekt "PraFi" verantworte ich das vertikale Feature Authentifizierung u
 + in der Navigationsleiste zum Ausloggen "Logout" klicken. Benutzersitzung wird beendet und man wird auf die Login-Seite geleitet
 
 
-**In addition**, supply ample proof of ownership, primarily through exemplary git commit traces. For every vertical feature you owned, maintain a table like this.]
-
 | Activities | Proof, e.g., git commits | Sources used |
 | :-- | :-- | :-- |
 | Trennung aller Authentifizierungs- und Profilrouten (bp = Blueprint('auth', __name__)) von der Hauptanwendung (app.py)| [1970c09](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/1970c094a9c23026ef8730e46cb41bdc03eff3ad) | [Flask Documentation- Blueprints](https://flask.palletsprojects.com/en/stable/blueprints/) |
@@ -81,7 +79,7 @@ In dem Projekt "PraFi" verantworte ich das vertikale Feature Authentifizierung u
 
 ## Portfolio Ownership
 
-In unserem Team habe ich das Protfolio D gemacht.
+In unserem Team habe ich das Protfolio D übernommen.
 
 **In addition**, supply ample proof of ownership, primarily through work diary entries, git commit traces, and other useful artifacts. Maintain a table like this.]
 
@@ -96,7 +94,7 @@ In unserem Team habe ich das Protfolio D gemacht.
 | Coordinate documentation quality | Vereinheitlichung der deutschsprachigen Fachbegriffe, Code-Referenzen und Quellenverweise über App und Markdown-Dateien hinweg| z.Bsp: in Teambesprechungen die teammitglieder darauf aufmerksam gemacht|
 | Review design decisions | teils Ausarbeitung und durchgängige Strukturprüfung der Design Decisions nach Vorlage | [f1db28c](https://github.com/gunsnowIRL/HWR_Full_Stack_Development/commit/f1db28c81eff0a2228eb52828dd11a3d1556e455#diff-fd79377255f8b92877125d7bc93a28e822070e660f35ddba9a5d22d3eed8eddd) , Design Decision der Teammitglieder kontrolliert|
 | Verify contribution documentation | Kontrolle der Dokumentation auf vollständigkeit | durchgehende Kommunikation mit dem Team bezüglich des ausfüllens der Dokumentation|
-| **Documentation Quality** | |
+| **Repository Delivery** | |
 | Coordinate release identification | Prüfen vor Abgabe, dass alle branches in main gemerged sind, und .gitignore korrekt ausgefüllt ist | *14.12.:* Finaler Check des `main`-Branches|
 | Verify readme instructions | Überprüfung und Vervollständigung der Installations- und Startanleitung ind der README.md | *14.12.:* letzte Überarbeitung von Hannes kontrolliert|
 
@@ -129,6 +127,7 @@ In unserem Team habe ich das Protfolio D gemacht.
 
 Während der Bearbeitung des projektes stützte ich mich in erster Linie auf die Quellen aus öffentlich zugänglichen Dokumentationen und Blog-Einträgen (Liste s.u.). Die Nutzung der KI erfolgte unterstützend dazu. Die Quellen wurden außerdem im Code verlinkt, an den Stellen, wo ich diese während der bearbeitung genutzt habe.
 
++ **Directory erstellen in Python:** https://www.geeksforgeeks.org/python/how-to-create-directory-if-it-does-not-exist-using-python/ ; https://www.w3schools.com/python/ref_os_makedirs.asp
 + **Flask Grundlage und Sessions:** https://flask.palletsprojects.com/en/latest/quickstart/#sessions
 + **Flask Blueprints:** https://flask.palletsprojects.com/en/stable/blueprints/
 + **Secret Key Konfiguration:** https://flask.palletsprojects.com/en/stable/config/#SECRET_KEY

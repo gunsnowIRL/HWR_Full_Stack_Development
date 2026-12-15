@@ -29,10 +29,12 @@ def create_app():
     from stellen import bp as stellen_bp
     from auth import bp as auth_bp
     from stellen_verwalten import bp as stellen_verwalten_bp
+    from favorites import bp as favorites_bp
     app.register_blueprint(applications_bp)
     app.register_blueprint(stellen_bp)
     app.register_blueprint(auth_bp)
     app.register_blueprint(stellen_verwalten_bp)
+    app.register_blueprint(favorites_bp)
     
     return app
 

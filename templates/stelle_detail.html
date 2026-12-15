@@ -40,6 +40,18 @@
   </div>
   {% if current_user.is_authenticated and current_user.role == 'student' %}
   <a href="{{ url_for('applications.apply', job_post_id=stelle.id) }}" class="btn-outline theme-danger" id="btn-job-post-apply">Bewerben</a>
+  
+  {% if is_favorite %}
+  <form action="{{ url_for('favorites.remove_favorite', job_post_id=stelle.id) }}" method="post" style="display: inline;">
+    {{ favorite_form.csrf_token }}
+    <button type="submit" class="btn-outline theme-primary" id="btn-favorite-remove">Aus Favoriten entfernen</button>
+    </form>
+    {% else %}
+    <form action="{{ url_for('favorites.add_favorite', job_post_id=stelle.id) }}" method="post" style="display: inline;">
+      {{ favorite_form.csrf_token }}
+      <button type="submit" class="btn-outline theme-primary" id="btn-favorite-add">Zu Favoriten hinzufügen</button>
+      </form>
+      {% endif %}
   {% endif %}
 </div>
 {% endblock %}
