@@ -80,7 +80,6 @@ Detailansicht der Stellenausschreibung (Unternehmen): <img width="1917" height="
 Profil (Unternehmen): <img width="1897" height="1148" alt="Unternehmensprofil" src="https://github.com/user-attachments/assets/056a5e12-3d28-4569-ad76-029fc84e6b34" />
 Profil bearbeiten (Unternehmen): <img width="1906" height="1142" alt="Unternehemensprofil-bearbeiten" src="https://github.com/user-attachments/assets/a5b61ecf-3f88-47d8-b16c-e7e10a3b670f" />
 Einegangene Bewerbungen (Unternehmen): <img width="1870" height="1126" alt="Eingegangene-Bewerbungen" src="https://github.com/user-attachments/assets/329636eb-a320-4074-9dfc-c4c0ea9cf117" />
-src="https://github.com/gunsnowIRL/HWR_Full_Stack_Development/blob/main/docs/assets/html/Eingegangene-Bewerbungen.png />
 Meine Anzeigen (Unternehmen): <img width="1917" height="1136" alt="Meine-Anzeigen" src="https://github.com/user-attachments/assets/c1110939-0fab-4c74-b542-e39bfbc691bb" />
 Meine Anzeigen (archiviert): <img width="1895" height="1141" alt="Meine-Anzeigen-archiviert" src="https://github.com/user-attachments/assets/91b4b47f-19ea-4adc-b57e-5024e662252b" />
 Stellenanzeige erstellen (Unternehmen): <img width="1917" height="1131" alt="Stellenazeige-erstellen" src="https://github.com/user-attachments/assets/ef9e8c9b-c839-40c9-aad4-cec4e2f9285c" />
