@@ -40,7 +40,7 @@ def apply(job_post_id):
 
     if not student_profile.documents:
         flash('Bitte laden Sie zuerst Ihren Lebenslauf hoch.', 'warning')
-        return redirect(url_for('auth.edit_student_profile'))
+        return redirect(url_for('auth.edit_student_profile', job_post_id=job_post.id))
 
     form = ApplyForm()
     if form.validate_on_submit():
