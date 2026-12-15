@@ -3,7 +3,7 @@ from wtforms import StringField, PasswordField, SubmitField, SelectField, EmailF
 from wtforms.validators import DataRequired, NumberRange,  Email, Length, Optional
 from flask_wtf.file import FileField, FileAllowed
 from wtforms import StringField, PasswordField, SubmitField, SelectField, EmailField, ValidationError
-from wtforms.validators import DataRequired, Email, Length, Optional
+from wtforms.validators import DataRequired, Email, Length, Optional, Regexp
 from db import User
 from wtforms import HiddenField
 
@@ -19,7 +19,11 @@ class StudentRegistrationForm(FlaskForm):
     password = PasswordField(
             'Passwort', 
             validators = [DataRequired(message="Passwort ist erforderlich"), 
-                          Length(min=8, max=20, message="Passwort muss mindestens 8 und maximal 20 Zeichen lang sein")]
+                          Length(min=8, max=20, message="Passwort muss mindestens 8 und maximal 20 Zeichen lang sein"),
+                          Regexp(
+                            '^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$',
+                            message="Passwort muss mindestens eine Zahl enthalten."
+                          )]
         )
 
     username = StringField(
