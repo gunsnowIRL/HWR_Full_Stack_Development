@@ -26,3 +26,49 @@ Für die Arbeit in verschiedenen Projekten, besonders in Abteilungen HR/Recruiti
 Sabine wünscht sich einen direkten, unkomplizierten Zugang zu Studierenden, die durch das erlernte Wissen einen Beitrag zu den Projekten des Unternehmens leisten
 
 PraFi ist die perfekte Lösung für sie und das Unternehmen! Mit PraFi erstellt Sabine schnell ein Unternehmensprofil, veröffentlicht gezielt Praktikumsangebote für passende Studiengänge und sieht eingehende Bewerbungen inklusive Lebenslauf an einem Ort.
+
+---
+
+## Raw Material
+
+### 1. Mailwechsel mit der Praxisberatung FB1 (Yasin)
+
+- **Anfrage** (12.10.2026, Yasin an die Praxisberatung FB1): ob Unternehmen bestimmte Kriterien erfüllen müssen, um auf GOPraktikum gelistet zu werden. [Screenshot](material/02-up/2026-10-12-mail-anfrage-praxisberatung.jpg)
+- **Antwort** (eingegangen bis 15.10.2026, Fachkoordination Praxisberatung FB1): [Screenshot](material/02-up/2026-10-15-mail-antwort-praxisberatung.jpg)
+  - Verweis auf GOPraktikum: https://gopraktikum.hwr-berlin.de/de/vacancies/new
+  - "GOPraktikum ist ein Teil des Stelletickets der HWR, quasi der kleine Bruder."
+  - Idee 1: "wenn auch suchende Studierende etwas posten könnten"
+  - Idee 2: Studierende könnten "nach dem Praktikum Ihre favorisierten Praktikumsgeber kennzeichnen"
+  - Angebot, sich bei weiteren Fragen auszutauschen
+
+### 2. Value Proposition Canvas (12.10.2026)
+
+Siehe [Design Challenge](01-design-challenge.md).
+
+### 3. Rückmeldungen aus den Nutzertests (14. und 15.12.2026)
+
+Die einzigen Rückmeldungen von Personen außerhalb des Teams kamen erst nach der Umsetzung, siehe [Tests](04-tests.md). Für die Zielgruppe Studierende stützt Test 5 die Annahme, dass eine auf Praktika begrenzte Suche als Vorteil wahrgenommen wird.
+
+### Belege und Annahmen getrennt
+
+Die Aussagen stammen aus der [Value Proposition](../01-value-proposition.md), der README und den Personas oben.
+
+| Aussage | Status | Quelle |
+| :-- | :-- | :-- |
+| Die HWR betreibt mit GOPraktikum bereits ein Angebotsportal | **Beleg** | Mail Praxisberatung |
+| Die Praxisberatung wünscht sich Gesuche von Studierenden und eine Kennzeichnung guter Praktikumsgeber | **Beleg** | Mail Praxisberatung |
+| Angaben zu Gehalt, Ort und Aufgaben sind über viele Portale verstreut | **Annahme** (eigene Erfahrung) | Canvas "Medienbrüche" |
+| Es ist unklar, ob die Hochschule eine Stelle als Pflichtpraktikum anerkennt | **Annahme** (eigene Erfahrung) | Canvas "Rechtssicherheit" |
+| Attraktive Stellen sind schnell besetzt | **Annahme** | keine Quelle |
+| Studierende wissen oft nicht, welche Richtung sie einschlagen wollen | **Annahme** | keine Quelle |
+| Unternehmen erhalten viele unqualifizierte Bewerbungen und haben eine aufwendige Vorauswahl | **Annahme** | Canvas, kein Unternehmen befragt |
+| Unternehmen haben geringe Sichtbarkeit bei Studierenden | **Annahme** | keine Quelle |
+| Auf Stepstone und LinkedIn passen viele Anzeigen nicht zu einem Pflichtpraktikum (Berufserfahrung verlangt, Zeitraum passt nicht) | **Beobachtung** im Team, nicht dokumentiert | Plattformbeobachtung, siehe oben |
+| Für kleine Unternehmen sind Anzeigen auf großen Jobportalen teuer, und sie sind dort neben Großkonzernen wenig sichtbar | **Annahme** aus Plattformbeobachtung, kein Unternehmen befragt | Persona B |
+| Eine auf Praktika begrenzte Suche hilft Studierenden, sich zu fokussieren | **Beleg** | Nutzertest 2 |
+
+### Lücken
+
+- Kein Unternehmen befragt. Die gesamte Unternehmensseite beruht auf Annahmen des Teams.
+- Keine Befragung von Studierenden vor der Umsetzung. Die erste Rückmeldung von außen kam erst mit den Nutzertests am 14. und 15.12.2026 (siehe [Tests](04-tests.md)).
+- Die beiden Personas sind aus Annahmen abgeleitet, nicht aus Interviews. Sie stehen also für unsere Vermutung über die Zielgruppen, nicht für befragte Personen.
