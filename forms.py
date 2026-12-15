@@ -3,7 +3,7 @@ from wtforms import StringField, PasswordField, SubmitField, SelectField, EmailF
 from wtforms.validators import DataRequired, NumberRange,  Email, Length, Optional
 from flask_wtf.file import FileField, FileAllowed
 from wtforms import StringField, PasswordField, SubmitField, SelectField, EmailField, ValidationError
-from wtforms.validators import DataRequired, Email, Length, Optional, Regexp
+from wtforms.validators import DataRequired, Email, Length, Optional, Regexp, EqualTo
 from db import User
 from wtforms import HiddenField
 
@@ -25,7 +25,14 @@ class StudentRegistrationForm(FlaskForm):
                             message="Passwort muss mindestens eine Zahl enthalten."
                           )]
         )
-
+    
+    confirm_password= PasswordField(
+            'Passwort', 
+            validators = [DataRequired(message="Passwort bestätigen"),
+                          EqualTo('password',message="Die beiden Passwörter müssen übereinstimmen!")
+            ]
+    ) 
+                          
     username = StringField(
         'Vor- und Nachname',
         validators=[DataRequired(message="Vor- und Nachname ist erforderlich")]
@@ -53,6 +60,13 @@ class CompanyRegistrationForm(FlaskForm):
             validators = [DataRequired(message="Passwort ist erforderlich"), 
                           Length(min=8, max=20, message="Passwort muss mindestens 8 und maximal 20 Zeichen lang sein")]
         )
+    
+    confirm_password= PasswordField(
+                'Passwort', 
+                validators = [DataRequired(message="Passwort bestätigen"),
+                              EqualTo('password',message="Die beiden Passwörter müssen übereinstimmen!")
+                ]
+        ) 
 
     company_name = StringField(
         'Firmenname',
