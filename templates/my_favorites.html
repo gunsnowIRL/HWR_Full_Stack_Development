@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container my-4">
+    <h2>Meine Favoriten</h2>
+
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+    <div class="alert theme-{{ category }}">{{ message }}</div>
+    {% endfor %}
+
+    {% if favorites %}
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Stelle</th>
+                <th>Unternehmen</th>
+                <th>Ort</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for favorite in favorites %}
+            <tr>
+                <td>
+                    {% if favorite.job_post.status == 'active' %}
+                    <a href="{{ url_for('stellen.detail', stelle_id=favorite.job_post.id) }}">{{ favorite.job_post.title }}</a>
+                    {% else %}
+                    {{ favorite.job_post.title }} (nicht mehr verfügbar)
+                    {% endif %}
+                </td>
+                <td>{{ favorite.job_post.company.company_name }}</td>
+                <td>{{ favorite.job_post.location }} </td>
+                <td>
+                    <form action="{{ url_for('favorites.remove_favorite', job_post_id=favorite.job_post.id) }}" method="post">
+                        {{ form.csrf_token }}
+                        <button type="submit" class="btn-outline theme-primary" id="btn-favorite-remove-{{ favorite.job_post.id }}">Aus Favoriten entfernen</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>Sie haben noch keine Stellenanzeige zu Ihren Favoriten hinzugefügt</p>
+    {% endif %}
+    </div>
+    {% endblock %}

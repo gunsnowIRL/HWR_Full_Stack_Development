@@ -31,8 +31,8 @@
               <!-- aria current muss irgendwie nicht gehardcoded sein -->
               <a class="nav-link active shadow-lg theme-danger" aria-current="page" style=" color: var(--bs-white)"
                 href="{{ url_for('stellen.index') }}">Startseite</a>
-              <a class="nav-link" href="#">Gespeichert</a>
               {% if current_user.is_authenticated and current_user.role == 'student' %}
+              <a class="nav-link" id="nav-favorites" href="{{ url_for('favorites.my_favorites') }}">Favoriten</a>
               <a class="nav-link" id="nav-my-applications" href="{{ url_for('applications.my_applications') }}">Meine Bewerbungen</a>
               {% endif %}
               {% if current_user.is_authenticated and current_user.role == 'company' %}
