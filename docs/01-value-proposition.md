@@ -45,12 +45,11 @@ Unser Ziel ist es eine Praktikumsplattform für die HWR Berlin zu entwickeln, di
 
 ### Solution for the Demand Side
 
-Auf der Demand-Seite werden sowohl die Studierenden, die sich auf der Seite als Praktikanten anbieten, als auch die Unternehmen, deren Arbeitsplätze benötigt werden, mit einem Profil abgedeckt. So können sowohl die Studierenden als auch die Unternehmen auf der Supply-Seite eine schnelle Vorauswahl treffen, ob entsprechende Angebote auf ihr persönliches Interessenprofil passen. Außerdem werden für die Studierenden Möglichkeiten geboten, das Angebot auf der Seite zu sortieren, etwa nach Studiengang, um eine Eignung der Praktikumsgeber für das eigene Fertigkeitsprofil sicherzustellen. Weiterhin soll es eine Bewertungsfunktion ("von Studierenden ausgezeichnet") geben, die einen Praktikumsgeber schnell sichtbar als attraktiv für das eigene Praktikum markierenn. Für die Übersichtlichkeit wird zudem eine Favoriten-Funktion bereitgestellt, die es erlaubt, mehrere Praktikumsgeber abzuspeichern und später erneut aufzurufen. Dadurch wird die Suche nach Praktika auf eine Webapp beschränkt. 
+Auf der Demand-Seite werden sowohl die Studierenden, die sich auf der Seite als Praktikanten anbieten, als auch die Unternehmen, deren Arbeitsplätze benötigt werden, mit einem Profil abgedeckt. So können sowohl die Studierenden als auch die Unternehmen auf der Supply-Seite eine schnelle Vorauswahl treffen, ob entsprechende Angebote auf ihr persönliches Interessenprofil passen. Außerdem werden für die Studierenden Möglichkeiten geboten, das Angebot auf der Seite zu sortieren, etwa nach Studiengang, um eine Eignung der Praktikumsgeber für das eigene Fertigkeitsprofil sicherzustellen. Für die Übersichtlichkeit wird zudem eine Favoriten-Funktion bereitgestellt, die es erlaubt, mehrere Praktikumsgeber abzuspeichern und später erneut aufzurufen. Dadurch wird die Suche nach Praktika auf eine Webapp beschränkt. 
 
 ### Solution for the Supply Side
 
-Für die Angebotsseite werden sowohl von den Studierenden als auch von den Unternehmen Profile bereitgestellt, die eine Überprüfung des Angebots zulassen. Darin finden sich bei Studierenden Dokumente wie Lebennläufe, Zeugnisse oder Motivationsschreiben, sowie eine kurze Selbstbeschreibung mitsamt vorhandener Skills, sowie Kontaktmöglichkeiten. Auf der Unternehmensseite finden sich die angebotenen Stellenanzeigen sowie eine Beschreibung der Stelle, der Anforderungen und des Unternehmens. Um Fragen über das Angebot schnell und direkt abwickeln zu können, gibt es die Möglichkeit von Direkchats in der Seite. Außerdem ist eine Form eines "Schwarzen Bretts" geplant, in der Studierennde eigene Gesuche veröffentlichen können, auf die sich die Unternehmen melden können. 
-
+Für die Angebotsseite werden sowohl von den Studierenden als auch von den Unternehmen Profile bereitgestellt, die eine Überprüfung des Angebots zulassen. Darin finden sich bei Studierenden sowohl die Lebennläufe,als auch eine kurze Selbstbeschreibung. Auf der Unternehmensseite finden sich die angebotenen Stellenanzeigen sowie eine Beschreibung der Stelle, der Anforderungen und des Unternehmens. Um Fragen über das Angebot schnell und direkt abwickeln zu können, gibt es die Möglichkeit des Kontakts via Mail. 
 
 ## Happy Paths
 
@@ -67,6 +66,27 @@ Die Praktikumsplattform "PraFi" verbindet Unternehmen und Studierende, indem sie
 
 
 ---
+## Target Scope (as per Submission)
+Registirierung:<img width="1917" height="1137" alt="Register" src="https://github.com/user-attachments/assets/3e80315e-2869-4826-8e51-7c89fa9efd32" />
+Registrierung Studenten: <img width="1917" height="1140" alt="Register-Student" src="https://github.com/user-attachments/assets/272248f8-81f3-4187-899b-fcf3c4203b73" />
+Registrierung Unternehmen:<img width="1917" height="1137" alt="Register-Company" src="https://github.com/user-attachments/assets/a7a4a636-23ad-40e7-82ba-391aba4a596c" />
+Log-in: <img width="1906" height="1140" alt="Login" src="https://github.com/user-attachments/assets/082c4ad4-4255-4afe-80c5-39dab44e41e0" />
+Startseite: <img width="1917" height="1136" alt="Startseite-Studentensicht" src="https://github.com/user-attachments/assets/c7fe361c-2e98-4bc0-af12-d187a9e8d672" />
+Filteransicht: <img width="1886" height="1141" alt="Filter" src="https://github.com/user-attachments/assets/74ec708b-cfad-44f3-9512-c242c0c30952" />
+Detailansicht der Stellenausschreibung (Student): <img width="1916" height="982" alt="Detailansicht-Stellenausschreibung-Student" src="https://github.com/user-attachments/assets/a990a3ed-626c-41c0-bbe8-f3b317ae46e0" />
+Detailansicht der Stellenausschreibung (Unternehmen): <img width="1917" height="1131" alt="Detailansicht-Unternehmen" src="https://github.com/user-attachments/assets/d3f708fe-7aff-4fe3-b271-7440277a898e" />
+Profil (Unternehmen): <img width="1897" height="1148" alt="Unternehmensprofil" src="https://github.com/user-attachments/assets/056a5e12-3d28-4569-ad76-029fc84e6b34" />
+Profil bearbeiten (Unternehmen): <img width="1906" height="1142" alt="Unternehemensprofil-bearbeiten" src="https://github.com/user-attachments/assets/a5b61ecf-3f88-47d8-b16c-e7e10a3b670f" />
+Einegangene Bewerbungen (Unternehmen): <img width="1870" height="1126" alt="Eingegangene-Bewerbungen" src="https://github.com/user-attachments/assets/329636eb-a320-4074-9dfc-c4c0ea9cf117" />
+src="https://github.com/gunsnowIRL/HWR_Full_Stack_Development/blob/main/docs/assets/html/Eingegangene-Bewerbungen.png />
+Meine Anzeigen (Unternehmen): <img width="1917" height="1136" alt="Meine-Anzeigen" src="https://github.com/user-attachments/assets/c1110939-0fab-4c74-b542-e39bfbc691bb" />
+Meine Anzeigen (archiviert): <img width="1895" height="1141" alt="Meine-Anzeigen-archiviert" src="https://github.com/user-attachments/assets/91b4b47f-19ea-4adc-b57e-5024e662252b" />
+Stellenanzeige erstellen (Unternehmen): <img width="1917" height="1131" alt="Stellenazeige-erstellen" src="https://github.com/user-attachments/assets/ef9e8c9b-c839-40c9-aad4-cec4e2f9285c" />
+Stellenanzeige bearbeiten (Unternehmen): <img width="1916" height="1161" alt="Stellenanzeige-bearbeiten" src="https://github.com/user-attachments/assets/e4538e3f-fc80-4034-869b-1bd85cefb4f8" />
+Profil (Student):<img width="1912" height="1132" alt="Profil-Student" src="https://github.com/user-attachments/assets/11421705-cfce-4d06-ad23-9ce671160d57" />
+Profil bearbeiten (Student): <img width="1920" height="1125" alt="Profil bearbeiten-Student" src="https://github.com/user-attachments/assets/de33b1ea-3261-4703-810b-96bf1829a1cb" />
+Meine Bewerbungen (Student):<img width="1916" height="1137" alt="Meine-bewerbungen" src="https://github.com/user-attachments/assets/cd4a902d-95a5-42f2-8dc4-b9f9dab3f2d8" />
+Meine Favoriten (Student):  <img width="1912" height="1145" alt="Meine Favoriten" src="https://github.com/user-attachments/assets/bfbfec06-d136-4230-a999-5af23ab590d0" />
 
 ## Initial Target Scope (as per Assignment)
 
