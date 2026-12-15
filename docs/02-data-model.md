@@ -149,5 +149,3 @@ Unternehmen können Studierende über die Bewerbungsübersicht kontaktieren. Stu
 - [01: Bestimmung der Datenbankmodelle für Benutzer und Profile](design-decisions/dd-01.md)
 - [04: Archivieren statt Löschen von Stellenanzeigen](design-decisions/dd-04.md)
 - [05: Einsatz von Flask-WTForms](design-decisions/dd-05.md)
-
-[**Important:** The documented data model, including related Design Decisions, must reflect your app's actual implementation.]
