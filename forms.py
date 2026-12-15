@@ -262,12 +262,12 @@ class JobPostForm(FlaskForm): # Formular für die Erstellung von Stellenanzeigen
         
     salary = FloatField(
         'Gehalt',
-        validators=[Optional()]
+        validators=[DataRequired(message="Gehalt erforderlich")]
     )
         
     duration_months = IntegerField(
         'Dauer der Anstellung in Monaten',
-        validators=[Optional()]
+        validators=[DataRequired(message="Dauer des Praktikums erforderlich")]
     )   
         
     study_program_id = SelectField(
