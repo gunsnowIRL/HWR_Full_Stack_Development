@@ -1,5 +1,7 @@
 from flask import Blueprint, render_template, abort, request, jsonify
-from db import db, JobPosts
+from db import db, JobPosts, LikedJobPosts
+from flask_login import current_user
+from forms import FavoriteForm
 
 bp = Blueprint('stellen', __name__)
 
@@ -35,7 +37,15 @@ def detail(stelle_id):
     stelle = db.session.get(JobPosts, stelle_id)
     if stelle is None or stelle.status != 'active':
         abort(404)
-    return render_template('stelle_detail.html', stelle=stelle)
+
+    favorite_form = FavoriteForm()
+    is_favorite = False
+    if current_user.is_authenticated and current_user.role == 'student':
+        favorite = LikedJobPosts.query.filter_by(student_id=current_user.id, job_post_id=stelle.id).first()
+        if favorite:
+            is_favorite = True
+    
+    return render_template('stelle_detail.html', stelle=stelle, favorite_form=favorite_form, is_favorite=is_favorite)
 
 @bp.route('/api/stellen/')
 def api_stellen():
