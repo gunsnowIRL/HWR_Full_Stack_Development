@@ -1,6 +1,6 @@
 import os
 
-from flask import Blueprint, current_app, render_template, redirect, url_for, flash
+from flask import Blueprint, current_app, render_template, redirect, url_for, flash, request
 from flask_login import login_user, logout_user, login_required, current_user
 from db import db, User, Students, Businesses, StudyProgram
 from werkzeug.security import generate_password_hash, check_password_hash
@@ -156,6 +156,9 @@ def edit_student_profile():
 
         db.session.commit()
         flash('Profil erfolgreich aktualisiert!', 'success')
+        job_post_id = request.args.get('job_post_id', type=int)
+        if job_post_id:
+            return redirect(url_for('applications.apply', job_post_id=job_post_id))
         return redirect(url_for('auth.student_profile'))
     return render_template('edit_student_profile.html', form=form, student=student_profile)
 
