@@ -57,7 +57,6 @@ def stellen_erstellen():
         flash('Stellenanzeige erfolgreich erstellt.', 'success')
 
         return redirect(url_for('stellen_verwalten.meine_stellen'))
-    print("Formularfehler:", form.errors)
     return render_template('stellen_erstellen.html', form=form)
 
 @bp.route('/<int:stellen_id>/bearbeiten', methods=['GET', 'POST'])
