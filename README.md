@@ -58,13 +58,26 @@ flask run
 
 ## Unsere Testzugänge:
 
-Passwort für alle Testkonten: test1234
-
+Passwort für alle Testkonten: **test1234**
+### Unternehmen
 | Rolle | E-Mail |
 |---|---|
-| Unternehmen | kontakt@muster-gmbh.de |
-| Unternehmen | jobs@beispiel-ag.de |
-| Studierende | max@stud.hwr-berlin.de |
+| Unternehmen 1 | prafi-seed-firma1@example.com |
+| Unternehmen 2 | prafi-seed-firma2@example.com |
+| Unternehmen 3 | prafi-seed-firma3@example.com |
+| Unternehmen 4| kontakt@muster-gmbh.de |
+| Unternehmen 5| jobs@beispiel-ag.de |
+
+### Studenten
+| Rolle | E-Mail |
+|---|---|
+| Student 1 | prafi-seed-student1@stud.hwr-berlin.de |
+| Student 2 | prafi-seed-student2@stud.hwr-berlin.de |
+| Student 3 | prafi-seed-student3@stud.hwr-berlin.de |
+| Student 4 | max@stud.hwr-berlin.de|
+
+
+
 
 ## Happy Path
 
